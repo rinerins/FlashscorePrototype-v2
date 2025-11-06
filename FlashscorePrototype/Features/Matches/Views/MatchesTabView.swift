@@ -9,18 +9,90 @@ import SwiftUI
 
 struct MatchesTabView: View {
     var body: some View {
-        NavigationStack {
-            VStack(spacing: FSSpacing.md) {
-                Text("Matches")
-                    .font(.displayL)
-                    .foregroundColor(.brandSlateBlack500)
+        VStack(spacing: 0) {
+            // Header
+            FSSportHeader(
+                sportName: "Football",
+                onSportTap: {},
+                onGiftTap: {},
+                onSearchTap: {},
+                onProfileTap: {}
+            )
 
-                FSBadge(text: "Coming Soon", variant: .scheduled)
+            // Date carousel
+            FSDateCarousel()
+
+            Divider()
+                .background(Color.greyA300)
+
+            // All games header
+            HStack {
+                HStack(spacing: FSSpacing.xxs) {
+                    Image(systemName: "line.3.horizontal")
+                        .font(.system(size: 18))
+                        .foregroundColor(.brandSlateBlack500)
+
+                    Text("All games")
+                        .font(.headingM)
+                        .foregroundColor(.brandSlateBlack500)
+                }
+
+                Spacer()
+
+                HStack(spacing: FSSpacing.xs) {
+                    Image(systemName: "headphones")
+                        .font(.system(size: 16))
+                        .foregroundColor(.greyC500)
+
+                    Text("11")
+                        .font(.bodyMBold)
+                        .foregroundColor(.white)
+                        .frame(minWidth: 32)
+                        .padding(.vertical, FSSpacing.xxxs)
+                        .background(Color.brandRed500)
+                        .cornerRadius(4)
+
+                    Text("109")
+                        .font(.bodyMBold)
+                        .foregroundColor(.greyC500)
+                }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .padding(.horizontal, FSSpacing.xs)
+            .padding(.vertical, FSSpacing.xxs)
             .background(Color.white)
-            .navigationTitle("Matches")
+
+            Divider()
+                .background(Color.greyA300)
+
+            // Competitions header
+            HStack {
+                Text("COMPETITIONS [A-Z]")
+                    .font(.labelMBold)
+                    .foregroundColor(.greyC500)
+
+                Spacer()
+            }
+            .padding(.horizontal, FSSpacing.xs)
+            .padding(.vertical, FSSpacing.xxs)
+            .background(Color.greyA200)
+            
+            // Competition list
+            ScrollView {
+                VStack(spacing: 1) {
+                    ForEach(MockCompetitionData.footballCompetitions) { competition in
+                        FSCompetitionRow(
+                            logoName: competition.logoName,
+                            competitionName: competition.name,
+                            country: competition.country,
+                            matchCount: competition.matchCount,
+                            hasAudio: competition.hasAudio
+                        )
+                    }
+                }
+            }
+            .background(Color.greyA200)
         }
+        .ignoresSafeArea(edges: .top)
     }
 }
 

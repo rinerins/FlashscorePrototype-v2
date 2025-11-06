@@ -33,6 +33,7 @@ struct ContentView: View {
                 .tabItem {
                     Label("Standings", systemImage: "list.number")
                 }
+
         }
         .accentColor(.brandRed500)
     }
