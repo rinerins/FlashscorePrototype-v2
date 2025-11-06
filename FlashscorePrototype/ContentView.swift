@@ -2,20 +2,39 @@
 //  ContentView.swift
 //  FlashscorePrototype
 //
-//  Created by Petra Javorková on 06.11.2025.
+//  Root view with 4-tab navigation structure
 //
 
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            // Tab 1: Matches
+            MatchesTabView()
+                .tabItem {
+                    Label("Matches", systemImage: "sportscourt")
+                }
+
+            // Tab 2: Live
+            LiveTabView()
+                .tabItem {
+                    Label("Live", systemImage: "dot.radiowaves.left.and.right")
+                }
+
+            // Tab 3: Favorites
+            FavoritesTabView()
+                .tabItem {
+                    Label("Favorites", systemImage: "star")
+                }
+
+            // Tab 4: Standings
+            StandingsTabView()
+                .tabItem {
+                    Label("Standings", systemImage: "list.number")
+                }
         }
-        .padding()
+        .accentColor(.brandRed500)
     }
 }
 
