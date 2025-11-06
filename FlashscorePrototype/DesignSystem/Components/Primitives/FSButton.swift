@@ -27,14 +27,14 @@ struct FSButton: View {
         var backgroundColor: Color {
             switch self {
             case .primary: return .brandRed500
-            case .secondary: return .fsBackground
+            case .secondary: return .white
             case .ghost: return .clear
             }
         }
 
         var foregroundColor: Color {
             switch self {
-            case .primary: return .fsTextInverse
+            case .primary: return .white
             case .secondary: return .brandRed500
             case .ghost: return .brandRed500
             }
@@ -62,10 +62,10 @@ struct FSButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(FSTypography.buttonLabel)
+                .font(.actionPrimary)
                 .foregroundColor(style.foregroundColor)
-                .padding(.horizontal, FSSpacing.buttonPaddingHorizontal)
-                .padding(.vertical, FSSpacing.buttonPaddingVertical)
+                .padding(.horizontal, FSSpacing.xs)
+                .padding(.vertical, FSSpacing.xxs)
                 .background(style.backgroundColor)
                 .cornerRadius(8)
                 .overlay(

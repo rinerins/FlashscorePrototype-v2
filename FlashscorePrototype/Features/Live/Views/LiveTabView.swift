@@ -14,14 +14,15 @@ struct LiveTabView: View {
                 FSBadge(text: "LIVE", variant: .live)
 
                 Text("Live Matches")
-                    .font(FSTypography.headlineLarge)
+                    .font(.displayL)
+                    .foregroundColor(.brandSlateBlack500)
 
                 Text("Real-time updates coming soon")
-                    .font(FSTypography.bodyMedium)
-                    .foregroundColor(.fsTextSecondary)
+                    .font(.bodyMRegular)
+                    .foregroundColor(.greyC500)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.fsBackground)
+            .background(Color.white)
             .navigationTitle("Live")
         }
     }

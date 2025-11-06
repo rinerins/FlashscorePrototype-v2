@@ -12,12 +12,13 @@ struct MatchesTabView: View {
         NavigationStack {
             VStack(spacing: FSSpacing.md) {
                 Text("Matches")
-                    .font(FSTypography.headlineLarge)
+                    .font(.displayL)
+                    .foregroundColor(.brandSlateBlack500)
 
                 FSBadge(text: "Coming Soon", variant: .scheduled)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.fsBackground)
+            .background(Color.white)
             .navigationTitle("Matches")
         }
     }

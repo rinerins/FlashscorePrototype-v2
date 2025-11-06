@@ -26,8 +26,8 @@ struct FSBadge: View {
 
         var backgroundColor: Color {
             switch self {
-            case .live: return .fsLive
-            case .finished: return .fsFinished
+            case .live: return .brandRed500
+            case .finished: return .greyA500
             case .scheduled: return .brandSlateBlack500
             case .custom(let bg, _): return bg
             }
@@ -35,8 +35,7 @@ struct FSBadge: View {
 
         var textColor: Color {
             switch self {
-            case .live, .scheduled: return .fsTextInverse
-            case .finished: return .fsTextInverse
+            case .live, .scheduled, .finished: return .white
             case .custom(_, let text): return text
             }
         }
@@ -53,10 +52,10 @@ struct FSBadge: View {
 
     var body: some View {
         Text(text.uppercased())
-            .font(FSTypography.badgeLabel)
+            .font(.caption2)
             .foregroundColor(variant.textColor)
-            .padding(.horizontal, FSSpacing.xs)
-            .padding(.vertical, FSSpacing.badgePadding)
+            .padding(.horizontal, FSSpacing.Margin.small)
+            .padding(.vertical, FSSpacing.Margin.small)
             .background(variant.backgroundColor)
             .cornerRadius(4)
     }

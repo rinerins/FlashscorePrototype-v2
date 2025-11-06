@@ -12,18 +12,19 @@ struct StandingsTabView: View {
         NavigationStack {
             VStack(spacing: FSSpacing.md) {
                 Text("Standings")
-                    .font(FSTypography.headlineLarge)
+                    .font(.displayL)
+                    .foregroundColor(.brandSlateBlack500)
 
                 Text("League tables and rankings")
-                    .font(FSTypography.bodyMedium)
-                    .foregroundColor(.fsTextSecondary)
+                    .font(.bodyMRegular)
+                    .foregroundColor(.greyC500)
 
                 FSButton(title: "View Premier League", style: .secondary) {
                     // Action
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.fsBackground)
+            .background(Color.white)
             .navigationTitle("Standings")
         }
     }

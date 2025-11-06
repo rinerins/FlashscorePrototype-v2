@@ -12,18 +12,19 @@ struct FavoritesTabView: View {
         NavigationStack {
             VStack(spacing: FSSpacing.md) {
                 Text("Favorites")
-                    .font(FSTypography.headlineLarge)
+                    .font(.displayL)
+                    .foregroundColor(.brandSlateBlack500)
 
                 Text("Your favorite teams and matches")
-                    .font(FSTypography.bodyMedium)
-                    .foregroundColor(.fsTextSecondary)
+                    .font(.bodyMRegular)
+                    .foregroundColor(.greyC500)
 
                 FSButton(title: "Add Favorites", style: .primary) {
                     // Action
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.fsBackground)
+            .background(Color.white)
             .navigationTitle("Favorites")
         }
     }
