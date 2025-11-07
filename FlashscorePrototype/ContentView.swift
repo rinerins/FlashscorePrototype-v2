@@ -2,7 +2,7 @@
 //  ContentView.swift
 //  FlashscorePrototype
 //
-//  Root view with 4-tab navigation structure
+//  Root view with 5-tab navigation structure
 //
 
 import SwiftUI
@@ -28,7 +28,13 @@ struct ContentView: View {
                     Label("Favorites", systemImage: "star")
                 }
 
-            // Tab 4: Standings
+            // Tab 4: News
+            NewsTabView()
+                .tabItem {
+                    Label("News", systemImage: "newspaper")
+                }
+
+            // Tab 5: Standings
             StandingsTabView()
                 .tabItem {
                     Label("Standings", systemImage: "list.number")

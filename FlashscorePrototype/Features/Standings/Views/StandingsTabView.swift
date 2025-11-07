@@ -9,7 +9,17 @@ import SwiftUI
 
 struct StandingsTabView: View {
     var body: some View {
-        NavigationStack {
+        VStack(spacing: 0) {
+            // Navigation Bar
+            FSNavigationBar(
+                sportName: "Football",
+                hasNotification: false,
+                onSportTap: {},
+                onGiftTap: {},
+                onSearchTap: {},
+                onProfileTap: {}
+            )
+
             VStack(spacing: FSSpacing.md) {
                 Text("Standings")
                     .font(.displayL)
@@ -25,8 +35,8 @@ struct StandingsTabView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.white)
-            .navigationTitle("Standings")
         }
+        .ignoresSafeArea(edges: .top)
     }
 }
 

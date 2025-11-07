@@ -9,7 +9,17 @@ import SwiftUI
 
 struct LiveTabView: View {
     var body: some View {
-        NavigationStack {
+        VStack(spacing: 0) {
+            // Navigation Bar
+            FSNavigationBar(
+                sportName: "Football",
+                hasNotification: false,
+                onSportTap: {},
+                onGiftTap: {},
+                onSearchTap: {},
+                onProfileTap: {}
+            )
+
             VStack(spacing: FSSpacing.md) {
                 FSBadge(text: "LIVE", variant: .live)
 
@@ -23,8 +33,8 @@ struct LiveTabView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.white)
-            .navigationTitle("Live")
         }
+        .ignoresSafeArea(edges: .top)
     }
 }
 

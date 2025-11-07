@@ -1,0 +1,102 @@
+//
+//  NewsTabView.swift
+//  FlashscorePrototype
+//
+//  Feature: News tab - Latest sports news and articles
+//
+
+import SwiftUI
+
+struct NewsTabView: View {
+    @State private var selectedCategory: NewsCategory = .all
+
+    private var filteredArticles: [NewsArticle] {
+        MockNewsData.articles(for: selectedCategory)
+    }
+
+    private var featuredArticle: NewsArticle? {
+        filteredArticles.first { $0.isFeatured }
+    }
+
+    private var regularArticles: [NewsArticle] {
+        filteredArticles.filter { !$0.isFeatured }
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            // Navigation Bar
+            FSNavigationBar(
+                sportName: "Football",
+                hasNotification: false,
+                onSportTap: {},
+                onGiftTap: {},
+                onSearchTap: {},
+                onProfileTap: {}
+            )
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: FSSpacing.md) {
+                    // Header
+                    Text("News")
+                        .font(.displayL)
+                        .foregroundColor(.brandSlateBlack500)
+                        .padding(.horizontal, FSSpacing.xs)
+
+                    // Category tabs
+                    FSCategoryTabs(
+                        categories: NewsCategory.allCases,
+                        selectedCategory: $selectedCategory
+                    )
+
+                    // Top News section
+                    if let featured = featuredArticle {
+                        VStack(alignment: .leading, spacing: FSSpacing.xs) {
+                            Text("Top News")
+                                .font(.headingM)
+                                .foregroundColor(.brandSlateBlack500)
+                                .padding(.horizontal, FSSpacing.xs)
+
+                            FSNewsCard(
+                                imageName: featured.imageName,
+                                title: featured.title,
+                                isSponsored: featured.isSponsored,
+                                isFeatured: true,
+                                onTap: {}
+                            )
+                            .padding(.horizontal, FSSpacing.xs)
+                        }
+                    }
+
+                    // Regular news list
+                    VStack(spacing: FSSpacing.xs) {
+                        ForEach(regularArticles) { article in
+                            FSNewsCard(
+                                imageName: article.imageName,
+                                title: article.title,
+                                isSponsored: article.isSponsored,
+                                isFeatured: false,
+                                onTap: {}
+                            )
+                            .padding(.horizontal, FSSpacing.xs)
+
+                            if article.id != regularArticles.last?.id {
+                                Divider()
+                                    .padding(.horizontal, FSSpacing.xs)
+                            }
+                        }
+                    }
+
+                    // Bottom spacing
+                    Color.clear.frame(height: FSSpacing.xl)
+                }
+                .padding(.top, FSSpacing.md)
+            }
+            .background(Color.white)
+        }
+        .ignoresSafeArea(edges: .top)
+    }
+}
+
+#Preview {
+    NewsTabView()
+}

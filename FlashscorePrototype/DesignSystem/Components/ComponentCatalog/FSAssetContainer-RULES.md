@@ -1,9 +1,11 @@
 # FSAssetContainer - Usage Rules & Documentation
 
 ## Overview
-FSAssetContainer is the **ONLY** component used to display player photos, team logos, tournament logos, and sport icons in the FlashScore app.
+FSAssetContainer is the **PRIMARY** component used to display player photos, team logos, tournament logos, and sport icons in the FlashScore app.
 
 **CRITICAL RULE**: Never display images directly. Always wrap them in FSAssetContainer.
+
+**EXCEPTION**: Match rows in lists (home vs away) may display logos directly with white background - this is the ONLY exception.
 
 ---
 
@@ -14,7 +16,11 @@ Assets.xcassets/
 ├── PlayerPhotos/           # Player headshots and portraits
 ├── TeamLogos/              # Club and national team logos
 ├── TournamentLogos/        # League and competition badges
-└── Icons/                  # Sport and UI icons
+├── Icons/                  # Sport and UI icons
+└── Placeholders/           # Fallback images when assets missing
+    ├── Logo.imageset       # Generic team/tournament logo placeholder
+    ├── Male.imageset       # Male player photo placeholder
+    └── Female.imageset     # Female player photo placeholder
 ```
 
 ---
@@ -130,28 +136,41 @@ FSAssetContainer.logo("team-arsenal", size: .custom(80))
 ## Critical Usage Rules
 
 ### ✅ ALWAYS DO:
-1. Use FSAssetContainer for ALL player photos, team logos, tournament logos
+1. Use FSAssetContainer for ALL player photos, team logos, tournament logos (except match row lists)
 2. Follow asset directory structure strictly
 3. Use correct variant for content type
 4. Specify appropriate size for context
-5. Include fallback to `.placeholder` if image might be missing
+5. Use placeholder images from `Assets/Placeholders/` when asset is missing:
+   - `Placeholders/Logo` for team/tournament logos
+   - `Placeholders/Male` for male player photos
+   - `Placeholders/Female` for female player photos
 
 ### ❌ NEVER DO:
-1. Display `Image()` directly for players/teams/tournaments
+1. Display `Image()` directly for players/teams/tournaments (except match rows)
 2. Mix asset directories (e.g., player photo in TeamLogos)
 3. Use custom shapes (always use FSAssetContainer's rounded rectangle)
-4. Skip the wrapper component for visual consistency
+4. Skip the wrapper component for visual consistency (except match rows)
 5. Hardcode sizes (use .small, .medium, .large)
+
+### ⚠️ EXCEPTION: Match Rows
+**Match rows in lists** (home vs away) are the ONLY case where you can display logos directly:
+- Background: Always white
+- No FSAssetContainer wrapper needed
+- Use direct `Image()` for team logos in match rows
+- This exception applies ONLY to horizontal match rows with home/away teams
 
 ---
 
 ## Common Patterns
 
-### Match Row
+### Match Row (Direct Image Exception)
 ```swift
 HStack {
-    // Home team
-    FSAssetContainer.logo("team-arsenal", size: .medium)
+    // Home team - direct image, white background
+    Image("Arsenal")
+        .resizable()
+        .aspectRatio(contentMode: .fit)
+        .frame(width: 48, height: 48)
     Text("Arsenal")
 
     Spacer()
@@ -161,10 +180,15 @@ HStack {
 
     Spacer()
 
-    // Away team
+    // Away team - direct image, white background
     Text("Chelsea")
-    FSAssetContainer.logo("team-chelsea", size: .medium)
+    Image("Chelsea")
+        .resizable()
+        .aspectRatio(contentMode: .fit)
+        .frame(width: 48, height: 48)
 }
+.padding()
+.background(Color.white) // Always white background for match rows
 ```
 
 ### Match Detail Header
@@ -221,18 +245,27 @@ ForEach(players) { player in
 
 ## Missing Assets
 
-When an asset doesn't exist, use placeholder:
+When an asset doesn't exist, use placeholder images from `Assets/Placeholders/`:
 
 ```swift
-// Conditional placeholder
-FSAssetContainer(
-    variant: hasLogo ? .logo("team-\(teamName)") : .placeholder,
-    size: .medium
-)
+// For team/tournament logos
+FSAssetContainer.logo("Placeholders/Logo", size: .medium)
 
-// Or convenience method
-FSAssetContainer.placeholder(size: .medium)
+// For male player photos
+FSAssetContainer.playerPhoto("Placeholders/Male", size: .medium)
+
+// For female player photos
+FSAssetContainer.playerPhoto("Placeholders/Female", size: .medium)
+
+// Conditional with fallback
+let logoName = hasLogo ? "Arsenal" : "Placeholders/Logo"
+FSAssetContainer.logo(logoName, size: .medium)
 ```
+
+**Placeholder Usage**:
+- `Placeholders/Logo` - Generic shield/crest icon for teams/tournaments
+- `Placeholders/Male` - Silhouette for male players
+- `Placeholders/Female` - Silhouette for female players
 
 ---
 

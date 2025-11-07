@@ -10,9 +10,10 @@ import SwiftUI
 struct MatchesTabView: View {
     var body: some View {
         VStack(spacing: 0) {
-            // Header
-            FSSportHeader(
+            // Navigation Bar
+            FSNavigationBar(
                 sportName: "Football",
+                hasNotification: true,
                 onSportTap: {},
                 onGiftTap: {},
                 onSearchTap: {},

@@ -9,7 +9,17 @@ import SwiftUI
 
 struct FavoritesTabView: View {
     var body: some View {
-        NavigationStack {
+        VStack(spacing: 0) {
+            // Navigation Bar
+            FSNavigationBar(
+                sportName: "Football",
+                hasNotification: false,
+                onSportTap: {},
+                onGiftTap: {},
+                onSearchTap: {},
+                onProfileTap: {}
+            )
+
             VStack(spacing: FSSpacing.md) {
                 Text("Favorites")
                     .font(.displayL)
@@ -25,8 +35,8 @@ struct FavoritesTabView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.white)
-            .navigationTitle("Favorites")
         }
+        .ignoresSafeArea(edges: .top)
     }
 }
 
