@@ -9,14 +9,18 @@ import SwiftUI
 
 struct FavoritesTabView: View {
     @State private var selectedCategory: FavoriteCategory = .teams
+    @State private var selectedSport = "Football"
+    @State private var showSportPicker = false
 
     var body: some View {
         VStack(spacing: 0) {
             // Navigation Bar
             FSNavigationBar(
-                sportName: "Football",
+                sportName: selectedSport,
                 hasNotification: false,
-                onSportTap: {},
+                onSportTap: {
+                    showSportPicker = true
+                },
                 onGiftTap: {},
                 onSearchTap: {},
                 onProfileTap: {}
@@ -84,6 +88,9 @@ struct FavoritesTabView: View {
             .background(Color.white)
         }
         .ignoresSafeArea(edges: .top)
+        .sheet(isPresented: $showSportPicker) {
+            SportPickerView(selectedSport: $selectedSport)
+        }
     }
 }
 

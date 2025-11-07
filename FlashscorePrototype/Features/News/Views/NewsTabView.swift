@@ -9,6 +9,8 @@ import SwiftUI
 
 struct NewsTabView: View {
     @State private var selectedCategory: NewsCategory = .all
+    @State private var selectedSport = "Football"
+    @State private var showSportPicker = false
 
     private var filteredArticles: [NewsArticle] {
         MockNewsData.articles(for: selectedCategory)
@@ -26,9 +28,11 @@ struct NewsTabView: View {
         VStack(spacing: 0) {
             // Navigation Bar
             FSNavigationBar(
-                sportName: "Football",
+                sportName: selectedSport,
                 hasNotification: false,
-                onSportTap: {},
+                onSportTap: {
+                    showSportPicker = true
+                },
                 onGiftTap: {},
                 onSearchTap: {},
                 onProfileTap: {}
@@ -94,6 +98,9 @@ struct NewsTabView: View {
             .background(Color.white)
         }
         .ignoresSafeArea(edges: .top)
+        .sheet(isPresented: $showSportPicker) {
+            SportPickerView(selectedSport: $selectedSport)
+        }
     }
 }
 

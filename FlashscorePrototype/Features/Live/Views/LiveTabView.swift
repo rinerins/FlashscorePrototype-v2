@@ -8,13 +8,18 @@
 import SwiftUI
 
 struct LiveTabView: View {
+    @State private var selectedSport = "Football"
+    @State private var showSportPicker = false
+
     var body: some View {
         VStack(spacing: 0) {
             // Navigation Bar
             FSNavigationBar(
-                sportName: "Football",
+                sportName: selectedSport,
                 hasNotification: false,
-                onSportTap: {},
+                onSportTap: {
+                    showSportPicker = true
+                },
                 onGiftTap: {},
                 onSearchTap: {},
                 onProfileTap: {}
@@ -35,6 +40,9 @@ struct LiveTabView: View {
             .background(Color.white)
         }
         .ignoresSafeArea(edges: .top)
+        .sheet(isPresented: $showSportPicker) {
+            SportPickerView(selectedSport: $selectedSport)
+        }
     }
 }
 

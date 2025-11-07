@@ -8,13 +8,18 @@
 import SwiftUI
 
 struct MatchesTabView: View {
+    @State private var selectedSport = "Football"
+    @State private var showSportPicker = false
+
     var body: some View {
         VStack(spacing: 0) {
             // Navigation Bar
             FSNavigationBar(
-                sportName: "Football",
+                sportName: selectedSport,
                 hasNotification: true,
-                onSportTap: {},
+                onSportTap: {
+                    showSportPicker = true
+                },
                 onGiftTap: {},
                 onSearchTap: {},
                 onProfileTap: {}
@@ -94,6 +99,9 @@ struct MatchesTabView: View {
             .background(Color.greyA200)
         }
         .ignoresSafeArea(edges: .top)
+        .sheet(isPresented: $showSportPicker) {
+            SportPickerView(selectedSport: $selectedSport)
+        }
     }
 }
 
