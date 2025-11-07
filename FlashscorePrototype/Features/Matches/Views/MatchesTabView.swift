@@ -28,7 +28,7 @@ struct MatchesTabView: View {
 
             // All games header
             HStack {
-                HStack(spacing: FSSpacing.xxs) {
+                HStack(spacing: FSSpacing.xxs8) {
                     Image(systemName: "line.3.horizontal")
                         .font(.system(size: 18))
                         .foregroundColor(.brandSlateBlack500)
@@ -40,7 +40,7 @@ struct MatchesTabView: View {
 
                 Spacer()
 
-                HStack(spacing: FSSpacing.xs) {
+                HStack(spacing: FSSpacing.xs16) {
                     Image(systemName: "headphones")
                         .font(.system(size: 16))
                         .foregroundColor(.greyC500)
@@ -49,7 +49,7 @@ struct MatchesTabView: View {
                         .font(.bodyMBold)
                         .foregroundColor(.white)
                         .frame(minWidth: 32)
-                        .padding(.vertical, FSSpacing.xxxs)
+                        .padding(.vertical, FSSpacing.xxxs4)
                         .background(Color.brandRed500)
                         .cornerRadius(4)
 
@@ -58,8 +58,8 @@ struct MatchesTabView: View {
                         .foregroundColor(.greyC500)
                 }
             }
-            .padding(.horizontal, FSSpacing.xs)
-            .padding(.vertical, FSSpacing.xxs)
+            .padding(.horizontal, FSSpacing.xs16)
+            .padding(.vertical, FSSpacing.xxs8)
             .background(Color.white)
 
             Divider()
@@ -73,8 +73,8 @@ struct MatchesTabView: View {
 
                 Spacer()
             }
-            .padding(.horizontal, FSSpacing.xs)
-            .padding(.vertical, FSSpacing.xxs)
+            .padding(.horizontal, FSSpacing.xs16)
+            .padding(.vertical, FSSpacing.xxs8)
             .background(Color.greyA200)
             
             // Competition list

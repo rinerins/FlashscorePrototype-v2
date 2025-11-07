@@ -59,7 +59,7 @@ struct FSIcon: View {
 // MARK: - Preview
 
 #Preview("Icon Sizes") {
-    VStack(spacing: FSSpacing.md) {
+    VStack(spacing: FSSpacing.md32) {
         FSIcon(name: "icon-matches", size: .small)
         FSIcon(name: "icon-matches", size: .medium)
         FSIcon(name: "icon-matches", size: .large)

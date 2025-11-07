@@ -20,7 +20,7 @@ struct StandingsTabView: View {
                 onProfileTap: {}
             )
 
-            VStack(spacing: FSSpacing.md) {
+            VStack(spacing: FSSpacing.md32) {
                 Text("Standings")
                     .font(.displayL)
                     .foregroundColor(.brandSlateBlack500)

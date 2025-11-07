@@ -41,7 +41,7 @@ struct FSNewsCard: View {
                 endPoint: .bottom
             )
 
-            VStack(alignment: .leading, spacing: FSSpacing.xxs) {
+            VStack(alignment: .leading, spacing: FSSpacing.xxs8) {
                 if isSponsored {
                     Text("Sponsored content")
                         .font(.labelMRegular)
@@ -53,14 +53,14 @@ struct FSNewsCard: View {
                     .foregroundColor(.white)
                     .multilineTextAlignment(.leading)
             }
-            .padding(FSSpacing.xs)
+            .padding(FSSpacing.xs16)
         }
         .cornerRadius(8)
     }
 
     // Standard list item with thumbnail on left
     private var standardLayout: some View {
-        HStack(spacing: FSSpacing.xs) {
+        HStack(spacing: FSSpacing.xs16) {
             Image(imageName)
                 .resizable()
                 .aspectRatio(contentMode: .fill)
@@ -76,12 +76,12 @@ struct FSNewsCard: View {
 
             Spacer()
         }
-        .padding(.vertical, FSSpacing.xxs)
+        .padding(.vertical, FSSpacing.xxs8)
     }
 }
 
 #Preview {
-    VStack(spacing: FSSpacing.md) {
+    VStack(spacing: FSSpacing.md32) {
         // Featured
         FSNewsCard(
             imageName: "news-england-world-cup",

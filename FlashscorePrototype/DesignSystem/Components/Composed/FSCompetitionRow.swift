@@ -43,12 +43,12 @@ struct FSCompetitionRow: View {
 
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: FSSpacing.xs) {
+            HStack(spacing: FSSpacing.xs16) {
                 // Flag/Logo
                 FSAssetContainer.logo(logoName, size: .medium)
 
                 // Competition info
-                VStack(alignment: .leading, spacing: FSSpacing.xxxs) {
+                VStack(alignment: .leading, spacing: FSSpacing.xxxs4) {
                     Text(competitionName)
                         .font(.bodyMBold)
                         .foregroundColor(.brandSlateBlack500)
@@ -73,8 +73,8 @@ struct FSCompetitionRow: View {
                     .foregroundColor(.brandSlateBlack500)
                     .frame(minWidth: 24)
             }
-            .padding(.horizontal, FSSpacing.xs)
-            .padding(.vertical, FSSpacing.xxs)
+            .padding(.horizontal, FSSpacing.xs16)
+            .padding(.vertical, FSSpacing.xxs8)
             .background(Color.white)
         }
         .buttonStyle(.plain)

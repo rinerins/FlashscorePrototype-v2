@@ -64,7 +64,7 @@ struct FSBadge: View {
 // MARK: - Preview
 
 #Preview("Badge Variants") {
-    VStack(spacing: FSSpacing.md) {
+    VStack(spacing: FSSpacing.md32) {
         FSBadge(text: "LIVE", variant: .live)
         FSBadge(text: "FT", variant: .finished)
         FSBadge(text: "18:00", variant: .scheduled)

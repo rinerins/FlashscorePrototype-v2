@@ -38,7 +38,7 @@ struct FSDateCarousel: View {
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: FSSpacing.sm) {
+            HStack(spacing: FSSpacing.sm24) {
                 ForEach(dates) { dateItem in
                     DateCell(
                         dateItem: dateItem,
@@ -48,8 +48,8 @@ struct FSDateCarousel: View {
                     }
                 }
             }
-            .padding(.horizontal, FSSpacing.xs)
-            .padding(.vertical, FSSpacing.xxs)
+            .padding(.horizontal, FSSpacing.xs16)
+            .padding(.vertical, FSSpacing.xxs8)
         }
         .background(Color.white)
     }
@@ -63,7 +63,7 @@ private struct DateCell: View {
     let onTap: () -> Void
 
     var body: some View {
-        VStack(spacing: FSSpacing.xxxs) {
+        VStack(spacing: FSSpacing.xxxs4) {
             Text(dateItem.weekdayShort)
                 .font(.labelMBold)
                 .foregroundColor(dateItem.isToday ? .brandRed500 : .greyC500)

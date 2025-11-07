@@ -22,31 +22,26 @@ public enum FSSpacing {
     public static let none: CGFloat = 0
     
     /// 4pt - Half of base unit
-    public static let xxxs: CGFloat = baseUnit * 0.5  // 4
+    public static let xxxs4: CGFloat = baseUnit * 0.5  // 4
     
     /// 8pt - Base unit
-    public static let xxs: CGFloat = baseUnit * 1    // 8
+    public static let xxs8: CGFloat = baseUnit * 1    // 8
     
     /// 16pt - 2x base unit
-    public static let xs: CGFloat = baseUnit * 2     // 16
+    public static let xs16: CGFloat = baseUnit * 2     // 16
     
     /// 24pt - 3x base unit
-    public static let sm: CGFloat = baseUnit * 3     // 24
+    public static let sm24: CGFloat = baseUnit * 3     // 24
     
     /// 32pt - 4x base unit
-    public static let md: CGFloat = baseUnit * 4     // 32
+    public static let md32: CGFloat = baseUnit * 4     // 32
     
     /// 40pt - 5x base unit
     public static let lg: CGFloat = baseUnit * 5     // 40
     
     /// 48pt - 6x base unit
     public static let xl: CGFloat = baseUnit * 6     // 48
-    
-    /// 56pt - 7x base unit
-    public static let xxl: CGFloat = baseUnit * 7    // 56
-    
-    /// 64pt - 8x base unit
-    public static let xxxl: CGFloat = baseUnit * 8   // 64
+ 
     
     // MARK: - Custom Multiplier
     
@@ -65,19 +60,19 @@ public extension FSSpacing {
     /// Padding values for common use cases
     enum Padding {
         /// 4pt - Minimal padding
-        public static let minimal = FSSpacing.xxxs
+        public static let minimal = FSSpacing.xxxs4
         
         /// 8pt - Small padding
-        public static let small = FSSpacing.xxs
+        public static let small = FSSpacing.xxs8
         
         /// 16pt - Default padding
-        public static let `default` = FSSpacing.xs
+        public static let `default` = FSSpacing.xs16
         
         /// 24pt - Medium padding
-        public static let medium = FSSpacing.sm
+        public static let medium = FSSpacing.sm24
         
         /// 32pt - Large padding
-        public static let large = FSSpacing.md
+        public static let large = FSSpacing.md32
         
         /// 48pt - Extra large padding
         public static let extraLarge = FSSpacing.xl
@@ -86,34 +81,34 @@ public extension FSSpacing {
     /// Margin values for common use cases
     enum Margin {
         /// 8pt - Small margin
-        public static let small = FSSpacing.xxs
+        public static let small = FSSpacing.xxs8
         
         /// 16pt - Default margin
-        public static let `default` = FSSpacing.xs
+        public static let `default` = FSSpacing.xs16
         
         /// 24pt - Medium margin
-        public static let medium = FSSpacing.sm
+        public static let medium = FSSpacing.sm24
         
         /// 32pt - Large margin
-        public static let large = FSSpacing.md
+        public static let large = FSSpacing.md32
     }
     
     /// Gap values for stacks and grids
     enum Gap {
         /// 4pt - Tight gap
-        public static let tight = FSSpacing.xxxs
+        public static let tight = FSSpacing.xxxs4
         
         /// 8pt - Small gap
-        public static let small = FSSpacing.xxs
+        public static let small = FSSpacing.xxs8
         
         /// 16pt - Default gap
-        public static let `default` = FSSpacing.xs
+        public static let `default` = FSSpacing.xs16
         
         /// 24pt - Medium gap
-        public static let medium = FSSpacing.sm
+        public static let medium = FSSpacing.sm24
         
         /// 32pt - Large gap
-        public static let large = FSSpacing.md
+        public static let large = FSSpacing.md32
     }
 }
 

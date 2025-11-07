@@ -13,7 +13,7 @@ struct FSCategoryTabs: View {
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: FSSpacing.xs) {
+            HStack(spacing: FSSpacing.xs16) {
                 ForEach(categories, id: \.self) { category in
                     CategoryTab(
                         title: category.displayName,
@@ -24,7 +24,7 @@ struct FSCategoryTabs: View {
                     )
                 }
             }
-            .padding(.horizontal, FSSpacing.xs)
+            .padding(.horizontal, FSSpacing.xs16)
         }
         .background(Color.white)
     }
@@ -40,8 +40,8 @@ private struct CategoryTab: View {
             Text(title)
                 .font(.labelMBold)
                 .foregroundColor(isSelected ? .brandRed500 : .greyC500)
-                .padding(.horizontal, FSSpacing.xs)
-                .padding(.vertical, FSSpacing.xxs)
+                .padding(.horizontal, FSSpacing.xs16)
+                .padding(.vertical, FSSpacing.xxs8)
                 .background(
                     RoundedRectangle(cornerRadius: 16)
                         .fill(isSelected ? Color.brandRed50 : Color.greyA200)

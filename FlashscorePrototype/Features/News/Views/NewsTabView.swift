@@ -35,12 +35,12 @@ struct NewsTabView: View {
             )
 
             ScrollView {
-                VStack(alignment: .leading, spacing: FSSpacing.md) {
+                VStack(alignment: .leading, spacing: FSSpacing.md32) {
                     // Header
                     Text("News")
                         .font(.displayL)
                         .foregroundColor(.brandSlateBlack500)
-                        .padding(.horizontal, FSSpacing.xs)
+                        .padding(.horizontal, FSSpacing.xs16)
 
                     // Category tabs
                     FSCategoryTabs(
@@ -50,11 +50,11 @@ struct NewsTabView: View {
 
                     // Top News section
                     if let featured = featuredArticle {
-                        VStack(alignment: .leading, spacing: FSSpacing.xs) {
+                        VStack(alignment: .leading, spacing: FSSpacing.xs16) {
                             Text("Top News")
                                 .font(.headingM)
                                 .foregroundColor(.brandSlateBlack500)
-                                .padding(.horizontal, FSSpacing.xs)
+                                .padding(.horizontal, FSSpacing.xs16)
 
                             FSNewsCard(
                                 imageName: featured.imageName,
@@ -63,12 +63,12 @@ struct NewsTabView: View {
                                 isFeatured: true,
                                 onTap: {}
                             )
-                            .padding(.horizontal, FSSpacing.xs)
+                            .padding(.horizontal, FSSpacing.xs16)
                         }
                     }
 
                     // Regular news list
-                    VStack(spacing: FSSpacing.xs) {
+                    VStack(spacing: FSSpacing.xs16) {
                         ForEach(regularArticles) { article in
                             FSNewsCard(
                                 imageName: article.imageName,
@@ -77,11 +77,11 @@ struct NewsTabView: View {
                                 isFeatured: false,
                                 onTap: {}
                             )
-                            .padding(.horizontal, FSSpacing.xs)
+                            .padding(.horizontal, FSSpacing.xs16)
 
                             if article.id != regularArticles.last?.id {
                                 Divider()
-                                    .padding(.horizontal, FSSpacing.xs)
+                                    .padding(.horizontal, FSSpacing.xs16)
                             }
                         }
                     }
@@ -89,7 +89,7 @@ struct NewsTabView: View {
                     // Bottom spacing
                     Color.clear.frame(height: FSSpacing.xl)
                 }
-                .padding(.top, FSSpacing.md)
+                .padding(.top, FSSpacing.md32)
             }
             .background(Color.white)
         }

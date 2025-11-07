@@ -64,8 +64,8 @@ struct FSButton: View {
             Text(title)
                 .font(.actionPrimary)
                 .foregroundColor(style.foregroundColor)
-                .padding(.horizontal, FSSpacing.xs)
-                .padding(.vertical, FSSpacing.xxs)
+                .padding(.horizontal, FSSpacing.xs16)
+                .padding(.vertical, FSSpacing.xxs8)
                 .background(style.backgroundColor)
                 .cornerRadius(8)
                 .overlay(
@@ -79,7 +79,7 @@ struct FSButton: View {
 // MARK: - Preview
 
 #Preview("Button Styles") {
-    VStack(spacing: FSSpacing.md) {
+    VStack(spacing: FSSpacing.md32) {
         FSButton(title: "Primary Button", style: .primary) {}
         FSButton(title: "Secondary Button", style: .secondary) {}
         FSButton(title: "Ghost Button", style: .ghost) {}

@@ -144,14 +144,14 @@ extension FSAssetContainer {
 // MARK: - Preview
 
 #Preview("Asset Container Variants") {
-    VStack(spacing: FSSpacing.md) {
-        HStack(spacing: FSSpacing.md) {
+    VStack(spacing: FSSpacing.md32) {
+        HStack(spacing: FSSpacing.md32) {
             FSAssetContainer.placeholder(size: .small)
             FSAssetContainer.placeholder(size: .medium)
             FSAssetContainer.placeholder(size: .large)
         }
 
-        HStack(spacing: FSSpacing.md) {
+        HStack(spacing: FSSpacing.md32) {
             FSAssetContainer.icon("sportscourt", color: .brandRed500, size: .small)
             FSAssetContainer.icon("sportscourt", color: .brandRed500, size: .medium)
             FSAssetContainer.icon("sportscourt", color: .brandRed500, size: .large)

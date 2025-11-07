@@ -20,7 +20,7 @@ struct LiveTabView: View {
                 onProfileTap: {}
             )
 
-            VStack(spacing: FSSpacing.md) {
+            VStack(spacing: FSSpacing.md32) {
                 FSBadge(text: "LIVE", variant: .live)
 
                 Text("Live Matches")

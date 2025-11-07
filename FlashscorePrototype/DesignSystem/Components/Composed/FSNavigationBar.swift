@@ -47,10 +47,10 @@ struct FSNavigationBar: View {
             liquidGlassBackground
 
             // Content
-            HStack(spacing: FSSpacing.xs) {
+            HStack(spacing: FSSpacing.xs16) {
                 // Sport selector
                 Button(action: onSportTap) {
-                    HStack(spacing: FSSpacing.xxs) {
+                    HStack(spacing: FSSpacing.xxs8) {
                         Image(systemName: "sportscourt.fill")
                             .font(.system(size: 28))
 
@@ -66,7 +66,7 @@ struct FSNavigationBar: View {
                 Spacer()
 
                 // Action icons
-                HStack(spacing: FSSpacing.sm) {
+                HStack(spacing: FSSpacing.sm24) {
                     // Gift icon with notification badge
                     ZStack(alignment: .topTrailing) {
                         Button(action: onGiftTap) {
@@ -96,9 +96,9 @@ struct FSNavigationBar: View {
                     }
                 }
             }
-            .padding(.horizontal, FSSpacing.xs)
+            .padding(.horizontal, FSSpacing.xs16)
             .padding(.top, 48) // Status bar height
-            .padding(.bottom, FSSpacing.xxs)
+            .padding(.bottom, FSSpacing.xxs8)
         }
         .frame(height: 100)
     }

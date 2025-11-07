@@ -23,10 +23,10 @@ struct FSSportHeader: View {
     // MARK: - Body
 
     var body: some View {
-        HStack(spacing: FSSpacing.xs) {
+        HStack(spacing: FSSpacing.xs16) {
             // Sport selector
             Button(action: onSportTap) {
-                HStack(spacing: FSSpacing.xxs) {
+                HStack(spacing: FSSpacing.xxs8) {
                     Image(systemName: "sportscourt.fill")
                         .font(.system(size: 24))
 
@@ -42,7 +42,7 @@ struct FSSportHeader: View {
             Spacer()
 
             // Action icons
-            HStack(spacing: FSSpacing.sm) {
+            HStack(spacing: FSSpacing.sm24) {
                 Button(action: onGiftTap) {
                     Image(systemName: "gift.fill")
                         .font(.system(size: 22))
@@ -62,8 +62,8 @@ struct FSSportHeader: View {
                 }
             }
         }
-        .padding(.horizontal, FSSpacing.xs)
-        .padding(.vertical, FSSpacing.xxs)
+        .padding(.horizontal, FSSpacing.xs16)
+        .padding(.vertical, FSSpacing.xxs8)
         .background(Color.brandSlateBlack500)
     }
 }
