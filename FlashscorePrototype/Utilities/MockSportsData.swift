@@ -10,94 +10,90 @@ import Foundation
 struct MockSportsData {
     static let popularSports: [Sport] = [
         Sport(
+            name: "Football",
+            iconName: "sport-soccer",
+            liveCount: 2,
+            totalCount: 125,
+            isPopular: true
+        ),
+        Sport(
             name: "Hockey",
             iconName: "sport-ice-hockey",
-            liveCount: 8,
-            totalCount: 10,
+            liveCount: 2,
+            totalCount: 55,
             isPopular: true
         ),
         Sport(
             name: "Tennis",
             iconName: "sport-tennis",
-            liveCount: 4,
-            totalCount: 149,
+            liveCount: 10,
+            totalCount: 381,
             isPopular: true
         ),
         Sport(
             name: "Basketball",
             iconName: "sport-basketball",
-            totalCount: 21,
+            liveCount: 3,
+            totalCount: 150,
             isPopular: true
         ),
         Sport(
             name: "Handball",
             iconName: "sport-handball",
-            totalCount: 9,
+            totalCount: 29,
             isPopular: true
         ),
         Sport(
-            name: "Baseball",
-            iconName: "sport-baseball",
-            totalCount: 13,
+            name: "Volleyball",
+            iconName: "sport-volleyball",
+            liveCount: 1,
+            totalCount: 32,
             isPopular: true
         ),
         Sport(
-            name: "Winter sports",
-            iconName: "sport-winter-sports",
-            totalCount: 0,
-            subtitle: "ALPINE, CROSS-COUNTRY,...",
+            name: "Darts",
+            iconName: "sport-darts",
+            totalCount: 23,
             isPopular: true
         ),
         Sport(
-            name: "Golf",
-            iconName: "sport-golf",
-            totalCount: 0,
+            name: "MMA",
+            iconName: "sport-mma",
+            totalCount: 2,
             isPopular: true
         ),
-        Sport(
-            name: "Pesäpallo",
-            iconName: "sport-pesapallo",
-            totalCount: 1,
-            isPopular: true
-        ),
-        Sport(
-            name: "Football",
-            iconName: "sport-soccer",
-            totalCount: 153,
-            isPopular: true
-        ),
-        Sport(
-            name: "Am. football",
-            iconName: "sport-american-football",
-            totalCount: 3,
-            isPopular: true
-        )
     ]
 
     static let otherSports: [Sport] = [
         Sport(
             name: "Aussie rules",
             iconName: "sport-aussie-rules",
-            totalCount: 3
+            totalCount: 1
         ),
         Sport(
             name: "Badminton",
             iconName: "sport-badminton",
-            totalCount: 0
+            liveCount: 1,
+            totalCount: 25
         ),
         Sport(
             name: "Bandy",
             iconName: "sport-bandy",
-            totalCount: 0
+            totalCount: 6
         ),
         Sport(
             name: "Beach soccer",
             iconName: "sport-beach-football",
-            totalCount: 0
+            totalCount: 6
         ),
         Sport(
             name: "Beach volleyball",
             iconName: "sport-beach-volleyball",
+            totalCount: 2
+        ),
+        Sport(
+            name: "Box",
+            iconName: "sport-mma",
             totalCount: 0
         )
     ]

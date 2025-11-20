@@ -148,7 +148,7 @@ private struct SportRow: View {
             }
             .padding(.horizontal, FSSpacing.xs16)
             .padding(.vertical, FSSpacing.xs16)
-            .background(isSelected ? Color.greyA200 : Color.white)
+            .background(isSelected ? Color.blue50 : Color.white)
         }
         .buttonStyle(.plain)
     }

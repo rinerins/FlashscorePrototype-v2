@@ -102,6 +102,16 @@ extension Color {
     static let gold500 = Color(hex: "F5BA57")
     static let gold600 = Color(hex: "D19E4B")
 
+    // MARK: - Rating Colors
+    // Rating colors for rating badges
+    static let ratingBest = Color(hex: "0033FF")
+    static let ratingA = Color(hex: "0B7929")
+    static let ratingB = Color(hex: "76B100")
+    static let ratingC = Color(hex: "F3A000")
+    static let ratingD = Color(hex: "EC6B07")
+    static let ratingE = Color(hex: "DC0000")
+    static let ratingNaN = Color(hex: "555E61")
+
     // MARK: - Base Colors
     // White in general
     static let white = Color(hex: "FFFFFF")
