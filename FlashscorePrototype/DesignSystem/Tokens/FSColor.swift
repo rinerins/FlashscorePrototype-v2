@@ -112,6 +112,12 @@ extension Color {
     static let ratingE = Color(hex: "DC0000")
     static let ratingNaN = Color(hex: "555E61")
 
+    // MARK: - Form/Status Colors
+    // Form colors for win/draw/lose indicators
+    static let statusWin = Color(hex: "0E9C35")
+    static let statusDraw = Color(hex: "F3A000")
+    static let statusLose = Color(hex: "DC0000")
+
     // MARK: - Base Colors
     // White in general
     static let white = Color(hex: "FFFFFF")
