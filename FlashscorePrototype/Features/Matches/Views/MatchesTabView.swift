@@ -71,17 +71,10 @@ struct MatchesTabView: View {
                 .background(Color.greyA300)
 
             // Competitions header
-            HStack {
-                Text("COMPETITIONS [A-Z]")
-                    .font(.labelMBold)
-                    .foregroundColor(.greyC500)
+            FSSectionHeader(
+                title: "Competitions [A-Z]"
+            )
 
-                Spacer()
-            }
-            .padding(.horizontal, FSSpacing.xs16)
-            .padding(.vertical, FSSpacing.xxs8)
-            .background(Color.greyA200)
-            
             // Competition list
             ScrollView {
                 VStack(spacing: 1) {

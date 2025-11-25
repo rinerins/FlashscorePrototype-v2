@@ -16,6 +16,7 @@ struct FSBookmakerButton: View {
     let text: String
     let bookmaker: FSBookmakerLogo.Bookmaker
     let isLive: Bool
+    let fullWidth: Bool
     let action: () -> Void
 
     // MARK: - Button State
@@ -112,11 +113,13 @@ struct FSBookmakerButton: View {
         text: String = "BET NOW",
         bookmaker: FSBookmakerLogo.Bookmaker = .bet365,
         isLive: Bool = false,
+        fullWidth: Bool = false,
         action: @escaping () -> Void = {}
     ) {
         self.text = text
         self.bookmaker = bookmaker
         self.isLive = isLive
+        self.fullWidth = fullWidth
         self.action = action
     }
 
@@ -138,6 +141,7 @@ struct FSBookmakerButton: View {
             .padding(.horizontal, 12)
             .frame(height: height)
             .frame(minWidth: height)
+            .frame(maxWidth: fullWidth ? .infinity : nil)
             .background(backgroundColor)
             .cornerRadius(cornerRadius)
         }

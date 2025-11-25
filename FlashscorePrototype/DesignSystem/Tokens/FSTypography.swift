@@ -156,6 +156,27 @@ extension Font {
 
     /// Action Secondary - 12pt Regular | Use for badges and secondary actions
     static let actionSecondary = Font.inter(size: 12, weight: .regular)
+
+    // MARK: - Figma Aliases (Overline styles)
+    // Convenience aliases for Figma-specific naming conventions
+
+    /// Overline 2 Bold - 12pt Bold | Alias for labelLBold
+    static let overline2Bold = Font.inter(size: 12, weight: .bold)
+
+    /// Overline 3 Regular - 10pt Regular | Alias for labelMRegular
+    static let overline3Reg = Font.inter(size: 10, weight: .regular)
+
+    /// Overline 6 Regular - 8pt Regular | Alias for labelXSRegular
+    static let overline6Reg = Font.inter(size: 8, weight: .regular)
+
+    /// Caption 2 Regular - 14pt Regular | Alias for captionMRegular
+    static let caption2Reg = Font.inter(size: 14, weight: .regular)
+
+    /// Caption 2 Bold - 14pt Bold | Alias for captionMBold
+    static let caption2Bold = Font.inter(size: 14, weight: .bold)
+
+    /// Subtitle 2 Bold - 12pt Bold | Alias for subtitleS
+    static let subtitle2Bold = Font.inter(size: 12, weight: .bold)
 }
 
 // MARK: - Typography Style with Line Height
