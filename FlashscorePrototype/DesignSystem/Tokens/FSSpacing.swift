@@ -37,7 +37,7 @@ public enum FSSpacing {
     public static let md32: CGFloat = baseUnit * 4     // 32
     
     /// 40pt - 5x base unit
-    public static let lg: CGFloat = baseUnit * 5     // 40
+    public static let lg40: CGFloat = baseUnit * 5     // 40
     
     /// 48pt - 6x base unit
     public static let xl: CGFloat = baseUnit * 6     // 48

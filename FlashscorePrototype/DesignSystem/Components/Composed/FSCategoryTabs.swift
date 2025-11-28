@@ -7,9 +7,16 @@
 
 import SwiftUI
 
-struct FSCategoryTabs: View {
-    let categories: [NewsCategory]
-    @Binding var selectedCategory: NewsCategory
+protocol CategoryDisplayable: Hashable {
+    var displayName: String { get }
+}
+
+extension NewsCategory: CategoryDisplayable {}
+extension FavoriteCategory: CategoryDisplayable {}
+
+struct FSCategoryTabs<Category: CategoryDisplayable>: View {
+    let categories: [Category]
+    @Binding var selectedCategory: Category
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -39,12 +46,12 @@ private struct CategoryTab: View {
         Button(action: onTap) {
             Text(title)
                 .font(.labelMBold)
-                .foregroundColor(isSelected ? .brandRed500 : .greyC500)
+                .foregroundColor(isSelected ? .white : .greyC500)
                 .padding(.horizontal, FSSpacing.xs16)
                 .padding(.vertical, FSSpacing.xxs8)
                 .background(
                     RoundedRectangle(cornerRadius: 16)
-                        .fill(isSelected ? Color.brandRed50 : Color.greyA200)
+                        .fill(isSelected ? Color.brandRed500 : Color.greyA200)
                 )
         }
     }

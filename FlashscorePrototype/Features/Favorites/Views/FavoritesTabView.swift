@@ -13,41 +13,15 @@ struct FavoritesTabView: View {
     @State private var showSportPicker = false
 
     var body: some View {
-        VStack(spacing: 0) {
-            // Navigation Bar
-            FSNavigationBar(
-                sportName: selectedSport,
-                hasNotification: false,
-                onSportTap: {
-                    showSportPicker = true
-                },
-                onGiftTap: {},
-                onSearchTap: {},
-                onProfileTap: {}
-            )
-
+        NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: FSSpacing.md32) {
-                    // Header
-                    Text("Favourites")
-                        .font(.displayL)
-                        .foregroundColor(.brandSlateBlack500)
-                        .padding(.horizontal, FSSpacing.xs16)
+                VStack(alignment: .leading, spacing: FSSpacing.xs16) {
 
                     // Category tabs
-                    HStack(spacing: FSSpacing.xxs8) {
-                        ForEach(FavoriteCategory.allCases, id: \.self) { category in
-                            CategoryTab(
-                                title: category.displayName,
-                                isSelected: selectedCategory == category,
-                                onTap: {
-                                    selectedCategory = category
-                                }
-                            )
-                        }
-                        Spacer()
-                    }
-                    .padding(.horizontal, FSSpacing.xs16)
+                    FSCategoryTabs(
+                        categories: FavoriteCategory.allCases,
+                        selectedCategory: $selectedCategory
+                    )
 
                     // Content based on selected category
                     if selectedCategory == .teams {
@@ -71,7 +45,7 @@ struct FavoritesTabView: View {
                         .padding(.horizontal, FSSpacing.xs16)
                     } else {
                         // Matches category - empty state
-                        VStack(spacing: FSSpacing.md32) {
+                        VStack(spacing: FSSpacing.xs16) {
                             Text("No favorite matches yet")
                                 .font(.bodyMRegular)
                                 .foregroundColor(.greyC500)
@@ -83,33 +57,23 @@ struct FavoritesTabView: View {
                     // Bottom spacing
                     Color.clear.frame(height: FSSpacing.xl)
                 }
-                .padding(.top, FSSpacing.md32)
+                .padding(.top, FSSpacing.xxs8)
             }
             .background(Color.white)
-        }
-        .ignoresSafeArea(edges: .top)
-        .sheet(isPresented: $showSportPicker) {
-            SportPickerView(selectedSport: $selectedSport)
-        }
-    }
-}
-
-private struct CategoryTab: View {
-    let title: String
-    let isSelected: Bool
-    let onTap: () -> Void
-
-    var body: some View {
-        Button(action: onTap) {
-            Text(title)
-                .font(.labelMBold)
-                .foregroundColor(isSelected ? .brandRed500 : .greyC500)
-                .padding(.horizontal, FSSpacing.xs16)
-                .padding(.vertical, FSSpacing.xxs8)
-                .background(
-                    RoundedRectangle(cornerRadius: 16)
-                        .fill(isSelected ? Color.brandRed50 : Color.greyA200)
-                )
+            .navigationTitle("Favorites")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: {}) {
+                        Image(FSIconName.add)
+                            .resizable()
+                            .frame(width: 20, height: 20)
+                    }
+                }
+            }
+            .sheet(isPresented: $showSportPicker) {
+                SportPickerView(selectedSport: $selectedSport)
+            }
         }
     }
 }

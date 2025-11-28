@@ -66,13 +66,13 @@ private struct DateCell: View {
         VStack(spacing: FSSpacing.xxxs4) {
             Text(dateItem.weekdayShort)
                 .font(.labelMBold)
-                .foregroundColor(dateItem.isToday ? .brandRed500 : .greyC500)
+                .foregroundColor(textColor)
 
             Text(dateItem.dayNumber)
                 .font(.bodyMBold)
-                .foregroundColor(dateItem.isToday ? .brandRed500 : .brandSlateBlack500)
+                .foregroundColor(textColor)
 
-            if dateItem.isToday {
+            if isSelected {
                 Rectangle()
                     .fill(Color.brandRed500)
                     .frame(width: 32, height: 3)
@@ -81,6 +81,14 @@ private struct DateCell: View {
         .frame(width: 48)
         .contentShape(Rectangle())
         .onTapGesture(perform: onTap)
+    }
+
+    private var textColor: Color {
+        if isSelected {
+            return .brandRed500
+        } else {
+            return .greyC500
+        }
     }
 }
 

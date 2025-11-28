@@ -12,23 +12,47 @@ struct FSNewsCard: View {
     let title: String
     let isSponsored: Bool
     let isFeatured: Bool
-    let onTap: () -> Void
+    let onTap: (() -> Void)?
+
+    init(
+        imageName: String,
+        title: String,
+        isSponsored: Bool,
+        isFeatured: Bool,
+        onTap: (() -> Void)? = nil
+    ) {
+        self.imageName = imageName
+        self.title = title
+        self.isSponsored = isSponsored
+        self.isFeatured = isFeatured
+        self.onTap = onTap
+    }
 
     var body: some View {
-        Button(action: onTap) {
+        if let onTap = onTap {
+            Button(action: onTap) {
+                content
+            }
+            .buttonStyle(.plain)
+        } else {
+            content
+        }
+    }
+
+    private var content: some View {
+        Group {
             if isFeatured {
                 featuredLayout
             } else {
                 standardLayout
             }
         }
-        .buttonStyle(.plain)
     }
 
     // Featured article with large image and overlay text
     private var featuredLayout: some View {
         ZStack(alignment: .bottomLeading) {
-            Image(imageName)
+            Image("ArticleHero")
                 .resizable()
                 .aspectRatio(contentMode: .fill)
                 .frame(height: 200)
@@ -61,7 +85,7 @@ struct FSNewsCard: View {
     // Standard list item with thumbnail on left
     private var standardLayout: some View {
         HStack(spacing: FSSpacing.xs16) {
-            Image(imageName)
+            Image("ArticleHero")
                 .resizable()
                 .aspectRatio(contentMode: .fill)
                 .frame(width: 88, height: 88)

@@ -82,4 +82,57 @@ struct MockNewsData {
         }
         return articles.filter { $0.category == category }
     }
+
+    static let recommendedArticles: [NewsArticle] = [
+        NewsArticle(
+            title: "Barcelona announces new signing from Premier League",
+            imageName: "Placeholders/Logo",
+            category: .football
+        ),
+        NewsArticle(
+            title: "Champions League draw: Key matchups revealed",
+            imageName: "Placeholders/Logo",
+            category: .football
+        ),
+        NewsArticle(
+            title: "Nadal makes stunning comeback at French Open",
+            imageName: "Placeholders/Logo",
+            category: .tennis
+        ),
+        NewsArticle(
+            title: "Bayern Munich dominate Bundesliga opener",
+            imageName: "Placeholders/Logo",
+            category: .football
+        ),
+        NewsArticle(
+            title: "US Open: Surprising upsets in opening rounds",
+            imageName: "Placeholders/Logo",
+            category: .tennis
+        ),
+        NewsArticle(
+            title: "Liverpool sign midfielder in £100m deal",
+            imageName: "Placeholders/Logo",
+            category: .football
+        ),
+        NewsArticle(
+            title: "Federer announces farewell tour dates",
+            imageName: "Placeholders/Logo",
+            category: .tennis
+        ),
+        NewsArticle(
+            title: "PSG unveil new star-studded lineup",
+            imageName: "Placeholders/Logo",
+            category: .football
+        ),
+        NewsArticle(
+            title: "Women's tennis reaches new popularity peak",
+            imageName: "Placeholders/Logo",
+            category: .tennis
+        ),
+        NewsArticle(
+            title: "Juventus rebuild continues with Serie A victory",
+            imageName: "Placeholders/Logo",
+            category: .football
+        )
+    ]
 }

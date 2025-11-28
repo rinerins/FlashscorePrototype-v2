@@ -25,26 +25,9 @@ struct NewsTabView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            // Navigation Bar
-            FSNavigationBar(
-                sportName: selectedSport,
-                hasNotification: false,
-                onSportTap: {
-                    showSportPicker = true
-                },
-                onGiftTap: {},
-                onSearchTap: {},
-                onProfileTap: {}
-            )
-
+        NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: FSSpacing.md32) {
-                    // Header
-                    Text("News")
-                        .font(.displayL)
-                        .foregroundColor(.brandSlateBlack500)
-                        .padding(.horizontal, FSSpacing.xs16)
+                VStack(alignment: .leading, spacing: FSSpacing.xs16) {
 
                     // Category tabs
                     FSCategoryTabs(
@@ -60,13 +43,15 @@ struct NewsTabView: View {
                                 .foregroundColor(.brandSlateBlack500)
                                 .padding(.horizontal, FSSpacing.xs16)
 
-                            FSNewsCard(
-                                imageName: featured.imageName,
-                                title: featured.title,
-                                isSponsored: featured.isSponsored,
-                                isFeatured: true,
-                                onTap: {}
-                            )
+                            NavigationLink(destination: ArticleDetailView(article: featured)) {
+                                FSNewsCard(
+                                    imageName: featured.imageName,
+                                    title: featured.title,
+                                    isSponsored: featured.isSponsored,
+                                    isFeatured: true
+                                )
+                            }
+                            .buttonStyle(.plain)
                             .padding(.horizontal, FSSpacing.xs16)
                         }
                     }
@@ -74,13 +59,15 @@ struct NewsTabView: View {
                     // Regular news list
                     VStack(spacing: FSSpacing.xs16) {
                         ForEach(regularArticles) { article in
-                            FSNewsCard(
-                                imageName: article.imageName,
-                                title: article.title,
-                                isSponsored: article.isSponsored,
-                                isFeatured: false,
-                                onTap: {}
-                            )
+                            NavigationLink(destination: ArticleDetailView(article: article)) {
+                                FSNewsCard(
+                                    imageName: article.imageName,
+                                    title: article.title,
+                                    isSponsored: article.isSponsored,
+                                    isFeatured: false
+                                )
+                            }
+                            .buttonStyle(.plain)
                             .padding(.horizontal, FSSpacing.xs16)
 
                             if article.id != regularArticles.last?.id {
@@ -93,13 +80,24 @@ struct NewsTabView: View {
                     // Bottom spacing
                     Color.clear.frame(height: FSSpacing.xl)
                 }
-                .padding(.top, FSSpacing.md32)
+                .padding(.top, FSSpacing.xxs8)
             }
             .background(Color.white)
-        }
-        .ignoresSafeArea(edges: .top)
-        .sheet(isPresented: $showSportPicker) {
-            SportPickerView(selectedSport: $selectedSport)
+            .navigationTitle("News")
+            .navigationBarTitleDisplayMode(.inline)
+            .sheet(isPresented: $showSportPicker) {
+                SportPickerView(selectedSport: $selectedSport)
+            }
+            .toolbar {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button(action: {}) {
+                        Image(FSIconName.settings)
+                            .resizable()
+                            .frame(width: 20, height: 20)
+                    }
+
+                }
+            }
         }
     }
 }

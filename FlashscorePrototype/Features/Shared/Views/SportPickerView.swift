@@ -71,8 +71,9 @@ struct SportPickerView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: { dismiss() }) {
-                        Image(systemName: "xmark")
-                            .font(.system(size: 20, weight: .medium))
+                        Image(FSIconName.close)
+                            .resizable()
+                            .frame(width: 20, height: 20)
                             .foregroundColor(.brandSlateBlack500)
                     }
                 }

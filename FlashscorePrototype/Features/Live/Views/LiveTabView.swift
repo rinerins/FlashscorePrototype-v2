@@ -12,19 +12,7 @@ struct LiveTabView: View {
     @State private var showSportPicker = false
 
     var body: some View {
-        VStack(spacing: 0) {
-            // Navigation Bar
-            FSNavigationBar(
-                sportName: selectedSport,
-                hasNotification: false,
-                onSportTap: {
-                    showSportPicker = true
-                },
-                onGiftTap: {},
-                onSearchTap: {},
-                onProfileTap: {}
-            )
-
+        NavigationStack {
             VStack(spacing: FSSpacing.md32) {
                 FSBadge(text: "LIVE", variant: .live)
 
@@ -38,10 +26,43 @@ struct LiveTabView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.white)
-        }
-        .ignoresSafeArea(edges: .top)
-        .sheet(isPresented: $showSportPicker) {
-            SportPickerView(selectedSport: $selectedSport)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(action: { showSportPicker = true }) {
+                        HStack(spacing: 8) {
+                            Image(selectedSport.sportIconName)
+                                .resizable()
+                                .frame(width: 20, height: 20)
+                            Text(selectedSport)
+                                .font(.headingL)
+                        }
+                    }
+                }
+
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button(action: {}) {
+                        Image(FSIconName.search)
+                            .resizable()
+                            .frame(width: 20, height: 20)
+                    }
+
+                    Button(action: {}) {
+                        Image(FSIconName.profile)
+                            .resizable()
+                            .frame(width: 20, height: 20)
+                    }
+
+                    Button(action: {}) {
+                        Image(FSIconName.menu)
+                            .resizable()
+                            .frame(width: 20, height: 20)
+                    }
+                }
+            }
+            .sheet(isPresented: $showSportPicker) {
+                SportPickerView(selectedSport: $selectedSport)
+            }
         }
     }
 }
