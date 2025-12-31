@@ -41,6 +41,9 @@ enum FSIconName {
     /// Right arrow
     static let arrowRight = "action-navigation-arrow-right"
 
+    /// Chevron right
+    static let chevronRight = "action-navigation-chevron-right"
+
     // MARK: - Action Icons
 
     /// Search / magnifying glass

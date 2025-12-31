@@ -130,23 +130,23 @@ extension Font {
     /// Label XS Bold - 8pt Bold | Use for emphasized minimal labels
     static let labelXSBold = Font.inter(size: 8, weight: .bold)
 
-    // MARK: - Scores (32pt - 8pt, FS Numbers)
+    // MARK: - Scores (32pt - 8pt, Flash Display)
     // Use exclusively for displaying match scores and game statistics
 
     /// Score XL - 32pt Regular | Use for hero score displays and final results
-    static let scoreXL = Font.custom("FS Numbers", size: 32)
+    static let scoreXL = Font.custom("Flash Display", size: 32)
 
     /// Score L - 28pt Regular | Use for primary score displays in cards
-    static let scoreL = Font.custom("FS Numbers", size: 28)
+    static let scoreL = Font.custom("Flash Display", size: 28)
 
     /// Score M - 20pt Regular | Use for secondary score displays
-    static let scoreM = Font.custom("FS Numbers", size: 20)
+    static let scoreM = Font.custom("Flash Display", size: 20)
 
     /// Score S - 16pt Regular | Use for compact score displays in lists
-    static let scoreS = Font.custom("FS Numbers", size: 16)
+    static let scoreS = Font.custom("Flash Display", size: 16)
 
     /// Score XS - 8pt Regular | Use for minimal score indicators
-    static let scoreXS = Font.custom("FS Numbers", size: 8)
+    static let scoreXS = Font.custom("Flash Display", size: 8)
 
     // MARK: - Action Elements (14pt - 12pt)
     // Use for interactive buttons, links, and call-to-action elements

@@ -76,7 +76,7 @@ struct FSAssetContainer: View {
         ZStack {
             // Background
             RoundedRectangle(cornerRadius: size.cornerRadius)
-                .fill(Color.greyA200)
+                .fill(Color.white)
 
             // Content
             contentView
