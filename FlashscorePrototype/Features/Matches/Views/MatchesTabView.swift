@@ -59,12 +59,39 @@ struct MatchesTabView: View {
                     
                     Divider()
                         .background(Color.greyA300)
-                    
+
+                    // Today's Matches header
+                    FSSectionHeader(
+                        title: "Today's Matches"
+                    )
+
+                    // Match list
+                    VStack(spacing: 1) {
+                        ForEach(MockCompetitionData.todaysMatches) { match in
+                            NavigationLink(destination: MatchDetailView()) {
+                                FSMatchRow(
+                                    homeTeam: match.homeTeam,
+                                    awayTeam: match.awayTeam,
+                                    homeScore: match.homeScore,
+                                    awayScore: match.awayScore,
+                                    time: match.time,
+                                    status: match.status,
+                                    isLive: match.isLive
+                                )
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+
+                    Divider()
+                        .background(Color.greyA300)
+                        .padding(.top, 8)
+
                     // Competitions header
                     FSSectionHeader(
                         title: "Competitions [A-Z]"
                     )
-                    
+
                     // Competition list
                     VStack(spacing: 1) {
                         ForEach(MockCompetitionData.footballCompetitions) { competition in

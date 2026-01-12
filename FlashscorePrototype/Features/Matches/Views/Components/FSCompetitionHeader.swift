@@ -40,12 +40,12 @@ struct FSCompetitionHeader: View {
     var body: some View {
         Button(action: onTap) {
             HStack(spacing: FSSpacing.xxs8) {
-                // Flag icon
-                Image(flagIcon)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(width: 24, height: 24)
-                    .clipShape(Circle())
+                // Flag icon - using FSIconContainer for standardized sizing
+                FSIconContainer(
+                    flag: flagIcon,
+                    size: .m24,
+                    shape: .circle
+                )
 
                 // Competition text
                 Text(competitionText)
@@ -56,10 +56,12 @@ struct FSCompetitionHeader: View {
 
                 Spacer()
 
-                // Chevron icon
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundColor(.greyA500)
+                // Chevron icon - using FSIconContainer for standardized sizing
+                FSIconContainer(
+                    sfSymbol: "chevron.right",
+                    size: .xs12,
+                    color: .greyA500
+                )
             }
             .padding(.horizontal, FSSpacing.xs16)
             .padding(.vertical, FSSpacing.xxs8)

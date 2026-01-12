@@ -1,9 +1,9 @@
 //
-//  FSOddsWidgetV2.swift
+//  FSOddsWidget.swift
 //  FlashscorePrototype
 //
 //  Component: Odds widget (Figma-based implementation)
-//  Category: Feature Widget
+//  Category: Widget
 //  Figma: node-id=36205-72058
 //
 
@@ -11,7 +11,7 @@ import SwiftUI
 
 /// Odds widget displaying betting markets and bookmaker odds
 /// Implementation based directly on Figma design
-struct FSOddsWidgetV2: View {
+struct FSOddsWidget: View {
 
     // MARK: - Bookmaker Odds
 
@@ -58,10 +58,7 @@ struct FSOddsWidgetV2: View {
     var body: some View {
         VStack(spacing: 0) {
             // Section header
-            FSSectionHeader(
-                title: "Odds",
-                trailingContent: .disclosure
-            )
+            HeadersListMain(title: "Pre-match odds", showInfoIcon: false, showBottomDivider: true)
 
             // Content container
             VStack(spacing: 0) {
@@ -157,7 +154,7 @@ struct TableHeader: View {
 // MARK: - Bookmaker Odds Row
 
 struct BookmakerOddsRow: View {
-    let odds: FSOddsWidgetV2.BookmakerOdds
+    let odds: FSOddsWidget.BookmakerOdds
 
     var body: some View {
         VStack(spacing: 4) {
@@ -224,9 +221,9 @@ struct BookmakerOddsRow: View {
 
 // MARK: - Preview
 
-#Preview("Odds Widget V2 - Default") {
+#Preview("Odds Widget - Default") {
     ScrollView {
-        FSOddsWidgetV2(
+        FSOddsWidget(
             bookmakerOdds: [
                 .init(
                     bookmaker: .tipsport,
@@ -264,9 +261,9 @@ struct BookmakerOddsRow: View {
     .background(Color(.systemGroupedBackground))
 }
 
-#Preview("Odds Widget V2 - 1X2 Market") {
+#Preview("Odds Widget - 1X2 Market") {
     ScrollView {
-        FSOddsWidgetV2(
+        FSOddsWidget(
             markets: ["1X2", "Over/Under", "Asian Handicap", "Both Teams"],
             columnHeaders: ["", "1", "X", "2"],
             bookmakerOdds: [
@@ -307,9 +304,9 @@ struct BookmakerOddsRow: View {
     .background(Color(.systemGroupedBackground))
 }
 
-#Preview("Odds Widget V2 - Asian Handicap") {
+#Preview("Odds Widget - Asian Handicap") {
     ScrollView {
-        FSOddsWidgetV2(
+        FSOddsWidget(
             markets: ["1X2", "Over/Under", "Asian Handicap", "Both Teams"],
             columnHeaders: ["Handicap", "1", "X", "2"],
             bookmakerOdds: [
