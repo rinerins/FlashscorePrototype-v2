@@ -181,27 +181,43 @@ struct FSMatchScoreBox: View {
                 .lineLimit(1)
                 .frame(height: 16)
 
-            // Score Values
-            HStack(spacing: 2) {
-                Text("\(score.homeScore)")
-                    .font(.scoreXL)
-                    .foregroundColor(score.isLive ? .brandRed500 : .brandSlateBlack500)
-                    .frame(width: 54, alignment: .trailing)
+            // Score Values or Dash (for scheduled matches)
+            Group {
+                if let homeScore = score.homeScore, let awayScore = score.awayScore {
+                    // Match has scores (live or finished)
+                    HStack(spacing: 2) {
+                        Text("\(homeScore)")
+                            .font(.scoreXL)
+                            .foregroundColor(score.isLive ? .brandRed500 : .brandSlateBlack500)
+                            .frame(width: 54, alignment: .trailing)
 
-                Text("-")
-                    .font(.scoreXL)
-                    .foregroundColor(.brandSlateBlack500)
-                    .frame(width: 16, alignment: .center)
+                        Text("-")
+                            .font(.scoreXL)
+                            .foregroundColor(.brandSlateBlack500)
+                            .frame(width: 16, alignment: .center)
 
-                Text("\(score.awayScore)")
-                    .font(.scoreXL)
-                    .foregroundColor(score.isLive ? .brandRed500 : .brandSlateBlack500)
-                    .frame(width: 54, alignment: .leading)
+                        Text("\(awayScore)")
+                            .font(.scoreXL)
+                            .foregroundColor(score.isLive ? .brandRed500 : .brandSlateBlack500)
+                            .frame(width: 54, alignment: .leading)
+                    }
+                } else {
+                    // Scheduled match - show countdown or dash
+                    if let countdown = score.countdown {
+                        Text(countdown)
+                            .font(.bodyMBold)
+                            .foregroundColor(.greyB500)
+                    } else {
+                        Text("-")
+                            .font(.scoreXL)
+                            .foregroundColor(.greyB500)
+                    }
+                }
             }
             .frame(height: 40)
 
             // Status
-            Text(score.status)
+            Text(score.status ?? "")
                 .font(.labelLBold)
                 .foregroundColor(.greyB500)
                 .lineLimit(1)
@@ -274,24 +290,27 @@ extension FSMatchScoreBox {
 
     /// Score information for the match
     struct ScoreInfo {
-        let homeScore: Int
-        let awayScore: Int
+        let homeScore: Int?
+        let awayScore: Int?
         let dateTime: String
-        let status: String
+        let status: String?
         let isLive: Bool
+        let countdown: String? // e.g., "Starts in 2 hours"
 
         init(
-            homeScore: Int,
-            awayScore: Int,
+            homeScore: Int? = nil,
+            awayScore: Int? = nil,
             dateTime: String,
-            status: String,
-            isLive: Bool = false
+            status: String? = nil,
+            isLive: Bool = false,
+            countdown: String? = nil
         ) {
             self.homeScore = homeScore
             self.awayScore = awayScore
             self.dateTime = dateTime
             self.status = status
             self.isLive = isLive
+            self.countdown = countdown
         }
     }
 
@@ -414,5 +433,39 @@ extension FSMatchScoreBox {
         infoBoxText: nil,
         isHomeFavorite: .constant(false),
         isAwayFavorite: .constant(false)
+    )
+}
+
+#Preview("Match Score Box - Scheduled") {
+    FSMatchScoreBox(
+        homeTeam: .init(
+            name: "Real Madrid",
+            logo: "Real",
+            subInfo: nil,
+            highlighted: false
+        ),
+        awayTeam: .init(
+            name: "Osasuna",
+            logo: nil,
+            subInfo: nil,
+            highlighted: false
+        ),
+        score: .init(
+            homeScore: nil,
+            awayScore: nil,
+            dateTime: "19.08. 21:00",
+            status: nil,
+            isLive: false,
+            countdown: "Starts in 2 hours"
+        ),
+        competition: .init(
+            flagIcon: "Spain",
+            countryName: "Spain",
+            competitionName: "LaLiga",
+            round: "Round 1"
+        ),
+        infoBoxText: nil,
+        isHomeFavorite: .constant(false),
+        isAwayFavorite: .constant(true)
     )
 }

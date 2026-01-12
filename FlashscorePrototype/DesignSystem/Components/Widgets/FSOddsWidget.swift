@@ -58,7 +58,12 @@ struct FSOddsWidget: View {
     var body: some View {
         VStack(spacing: 0) {
             // Section header
-            HeadersListMain(title: "Pre-match odds", showInfoIcon: false, showBottomDivider: true)
+            HeadersListMain(
+                title: "Pre-match Odds",
+                showInfoIcon: false,
+                trailingLabel: "Advertisement",
+                showBottomDivider: true
+            )
 
             // Content container
             VStack(spacing: 0) {
@@ -88,10 +93,18 @@ struct FSOddsWidget: View {
                             isExpanded.toggle()
                         }
                     }) {
-                        Text(isExpanded ? "Show less" : "Show more")
-                            .font(.bodyMBold)
-                            .foregroundColor(.brandSlateBlack500)
-                            .padding(.vertical, 8)
+                        HStack(spacing: 4) {
+                            Text(isExpanded ? "Show less odds" : "Show more odds")
+                                .font(.bodyMBold)
+                                .foregroundColor(.brandSlateBlack500)
+
+                            FSIconContainer(
+                                sfSymbol: isExpanded ? "chevron.up" : "chevron.down",
+                                size: .s14,
+                                color: .brandSlateBlack500
+                            )
+                        }
+                        .padding(.vertical, 8)
                     }
                 }
 
@@ -157,7 +170,7 @@ struct BookmakerOddsRow: View {
     let odds: FSOddsWidget.BookmakerOdds
 
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: 8) {
             // Odds row
             HStack(spacing: 4) {
                 // Bookmaker logo
@@ -197,15 +210,12 @@ struct BookmakerOddsRow: View {
                             .frame(width: 4)
                     }
                 }
-
-                // Trailing space
-                Color.clear
-                    .frame(width: 16)
             }
             .frame(height: 32)
 
             // CTA button (if shown)
             if odds.showButton {
+                // Button spanning from logo to last odds cell
                 FSBookmakerButton(
                     text: "Place a Bet",
                     bookmaker: odds.bookmaker,
@@ -213,9 +223,10 @@ struct BookmakerOddsRow: View {
                 ) {
                     print("Opening \(odds.bookmaker.rawValue) betting page")
                 }
+                .padding(.bottom, 4)
             }
         }
-        .padding(.vertical, 6)
+        .padding(.vertical, odds.showButton ? 8 : 6)
     }
 }
 
@@ -341,6 +352,69 @@ struct BookmakerOddsRow: View {
                     showButton: false
                 )
             ]
+        )
+    }
+    .background(Color(.systemGroupedBackground))
+}
+
+#Preview("Pre-match Odds - Scheduled Match") {
+    ScrollView {
+        FSOddsWidget(
+            markets: ["1X2", "OVER/UNDER", "ASIAN HANDICAP", "BOTH TEAMS TO S..."],
+            columnHeaders: ["", "1", "X", "2"],
+            bookmakerOdds: [
+                .init(
+                    bookmaker: .bet365,
+                    handicap: nil,
+                    odds: [
+                        .init(value: "1.29", hasIndicator: true, indicatorDirection: .up),
+                        .init(value: "5.75", hasIndicator: true, indicatorDirection: .up),
+                        .init(value: "9.50", hasIndicator: true, indicatorDirection: .up)
+                    ],
+                    showButton: true
+                ),
+                .init(
+                    bookmaker: .betMGM,
+                    handicap: nil,
+                    odds: [
+                        .init(value: "1.29", hasIndicator: true, indicatorDirection: .up),
+                        .init(value: "6.25", hasIndicator: true, indicatorDirection: .down),
+                        .init(value: "9.00", hasIndicator: true, indicatorDirection: .down)
+                    ],
+                    showButton: false
+                ),
+                .init(
+                    bookmaker: .betFred,
+                    handicap: nil,
+                    odds: [
+                        .init(value: "1.29", hasIndicator: true, indicatorDirection: .down),
+                        .init(value: "6.00", hasIndicator: true, indicatorDirection: .up),
+                        .init(value: "10.00", hasIndicator: true, indicatorDirection: .up)
+                    ],
+                    showButton: false
+                ),
+                .init(
+                    bookmaker: .betway,
+                    handicap: nil,
+                    odds: [
+                        .init(value: "1.29", hasIndicator: true, indicatorDirection: .down),
+                        .init(value: "6.00", hasIndicator: true, indicatorDirection: .up),
+                        .init(value: "8.50", hasIndicator: true, indicatorDirection: .up)
+                    ],
+                    showButton: false
+                ),
+                .init(
+                    bookmaker: .ladbrokers,
+                    handicap: nil,
+                    odds: [
+                        .init(value: "1.28", hasIndicator: true, indicatorDirection: .down),
+                        .init(value: "6.00", hasIndicator: true, indicatorDirection: .up),
+                        .init(value: "9.00", hasIndicator: true, indicatorDirection: .up)
+                    ],
+                    showButton: false
+                )
+            ],
+            visibleCount: 3
         )
     }
     .background(Color(.systemGroupedBackground))

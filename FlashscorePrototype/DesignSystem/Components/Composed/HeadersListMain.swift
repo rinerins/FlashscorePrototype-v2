@@ -11,6 +11,7 @@
 //  - title: String - Section title text
 //  - leadingIcon: String? - Optional SF Symbol icon before title (14x14)
 //  - showInfoIcon: Bool - Show info icon next to title
+//  - trailingLabel: String? - Optional trailing text label (e.g., "Advertisement")
 //  - trailingAction: TrailingAction? - Optional trailing CTA
 //  - showBottomDivider: Bool - Show bottom separator line
 //  - onInfoTap: () -> Void - Action when info icon tapped
@@ -58,6 +59,7 @@ struct HeadersListMain: View {
     let title: String
     let leadingIcon: IconType?
     let showInfoIcon: Bool
+    let trailingLabel: String?
     let trailingAction: TrailingAction?
     let showBottomDivider: Bool
     let onInfoTap: () -> Void
@@ -79,6 +81,7 @@ struct HeadersListMain: View {
         title: String,
         leadingIcon: IconType? = nil,
         showInfoIcon: Bool = false,
+        trailingLabel: String? = nil,
         trailingAction: TrailingAction? = nil,
         showBottomDivider: Bool = true,
         onInfoTap: @escaping () -> Void = {},
@@ -87,6 +90,7 @@ struct HeadersListMain: View {
         self.title = title
         self.leadingIcon = leadingIcon
         self.showInfoIcon = showInfoIcon
+        self.trailingLabel = trailingLabel
         self.trailingAction = trailingAction
         self.showBottomDivider = showBottomDivider
         self.onInfoTap = onInfoTap
@@ -100,6 +104,7 @@ struct HeadersListMain: View {
         title: String,
         leadingIcon: String?,
         showInfoIcon: Bool = false,
+        trailingLabel: String? = nil,
         trailingAction: TrailingAction? = nil,
         showBottomDivider: Bool = true,
         onInfoTap: @escaping () -> Void = {},
@@ -108,6 +113,7 @@ struct HeadersListMain: View {
         self.title = title
         self.leadingIcon = leadingIcon.map { .sfSymbol($0) }
         self.showInfoIcon = showInfoIcon
+        self.trailingLabel = trailingLabel
         self.trailingAction = trailingAction
         self.showBottomDivider = showBottomDivider
         self.onInfoTap = onInfoTap
@@ -156,6 +162,14 @@ struct HeadersListMain: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+
+                // Trailing label (optional)
+                if let label = trailingLabel {
+                    Text(label)
+                        .font(.labelXSRegular)
+                        .foregroundColor(.greyC500)
+                        .lineLimit(1)
+                }
 
                 // Trailing CTA (optional)
                 if let action = trailingAction {
@@ -426,6 +440,59 @@ struct HeadersListMain: View {
         )
     }
     .padding()
+    .background(Color.greyA200)
+}
+
+#Preview("Headers List Main - With Advertisement Label") {
+    ScrollView {
+        VStack(spacing: 0) {
+            // Title with Advertisement label only
+            HeadersListMain(
+                title: "Sponsored Content",
+                trailingLabel: "Advertisement"
+            )
+
+            demoContent
+
+            // With leading icon and Advertisement label
+            HeadersListMain(
+                title: "Betting Odds",
+                leadingIcon: "chart.bar.fill",
+                trailingLabel: "Advertisement"
+            )
+
+            demoContent
+
+            // With Advertisement label and trailing chevron
+            HeadersListMain(
+                title: "Partner Offers",
+                trailingLabel: "Advertisement",
+                trailingAction: .chevron,
+                onTrailingTap: {
+                    print("View all offers")
+                }
+            )
+
+            demoContent
+
+            // All features with Advertisement
+            HeadersListMain(
+                title: "Premium Stats",
+                leadingIcon: "star.fill",
+                showInfoIcon: true,
+                trailingLabel: "Advertisement",
+                trailingAction: .chevron,
+                onInfoTap: {
+                    print("Info tapped")
+                },
+                onTrailingTap: {
+                    print("View premium")
+                }
+            )
+
+            demoContent
+        }
+    }
     .background(Color.greyA200)
 }
 
