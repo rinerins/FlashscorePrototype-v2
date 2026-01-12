@@ -60,7 +60,6 @@ struct FSMatchScoreBox: View {
                 round: competition.round,
                 onTap: onCompetitionTap
             )
-            .background(Color.greyA200)
 
             // Participants (Teams + Score + Names)
             participantsSection

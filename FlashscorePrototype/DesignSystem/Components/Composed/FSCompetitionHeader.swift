@@ -44,7 +44,7 @@ struct FSCompetitionHeader: View {
                 FSIconContainer(
                     flag: flagIcon,
                     size: .m24,
-                    shape: .circle
+                    shape: .none
                 )
 
                 // Competition text
@@ -65,7 +65,7 @@ struct FSCompetitionHeader: View {
             }
             .padding(.horizontal, FSSpacing.xs16)
             .padding(.vertical, FSSpacing.xxs8)
-            .background(Color.white)
+            .background(Color.greyA200)
         }
         .buttonStyle(PlainButtonStyle())
     }

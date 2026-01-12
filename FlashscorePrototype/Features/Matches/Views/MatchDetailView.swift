@@ -18,7 +18,7 @@ struct MatchDetailView: View {
     // MARK: - Data
 
     private let tabs = [
-        FSPrimaryTabs.TabItem(title: "Summary"),
+        FSPrimaryTabs.TabItem(title: "Preview"),
         FSPrimaryTabs.TabItem(title: "Stats"),
         FSPrimaryTabs.TabItem(title: "Lineup"),
         FSPrimaryTabs.TabItem(title: "H2H"),
@@ -31,7 +31,262 @@ struct MatchDetailView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                // Match Score Box at the top
+                // Match Score Box - Scheduled State
+                FSMatchScoreBox(
+                    homeTeam: .init(
+                        name: "Real Madrid",
+                        logo: "Real",
+                        subInfo: nil,
+                        highlighted: false
+                    ),
+                    awayTeam: .init(
+                        name: "Osasuna",
+                        logo: "Osasuna",
+                        subInfo: nil,
+                        highlighted: false
+                    ),
+                    score: .init(
+                        homeScore: nil,
+                        awayScore: nil,
+                        dateTime: "19.08. 21:00",
+                        status: nil,
+                        isLive: false,
+                        countdown: "Starts in 2 hours"
+                    ),
+                    competition: .init(
+                        flagIcon: "Spain",
+                        countryName: "Spain",
+                        competitionName: "LaLiga",
+                        round: "Round 1"
+                    ),
+                    infoBoxText: nil,
+                    isHomeFavorite: $isHomeFavorite,
+                    isAwayFavorite: $isAwayFavorite,
+                    onCompetitionTap: {}
+                )
+
+                // Primary Tabs
+                FSPrimaryTabs(
+                    tabs: tabs,
+                    selectedIndex: $selectedTab
+                )
+
+                // Tab Content
+                tabContent
+            }
+        }
+        .background(Color.greyA200)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Image("flashscore-default-positive")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(height: 24)
+            }
+
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(action: {}) {
+                    Image(systemName: "square.and.arrow.up")
+                        .foregroundColor(.brandSlateBlack500)
+                }
+            }
+        }
+    }
+
+    // MARK: - Tab Content
+
+    @ViewBuilder
+    private var tabContent: some View {
+        switch selectedTab {
+        case 0: // Preview
+            VStack(spacing: 12) {
+                // Pre-match Odds Widget
+                FSOddsWidget(
+                    markets: ["1X2", "OVER/UNDER", "ASIAN HANDICAP", "BOTH TEAMS TO S..."],
+                    columnHeaders: ["", "1", "X", "2"],
+                    bookmakerOdds: [
+                        .init(
+                            bookmaker: .bet365,
+                            handicap: nil,
+                            odds: [
+                                .init(value: "1.29", hasIndicator: true, indicatorDirection: .up),
+                                .init(value: "5.75", hasIndicator: true, indicatorDirection: .up),
+                                .init(value: "9.50", hasIndicator: true, indicatorDirection: .up)
+                            ],
+                            showButton: true
+                        ),
+                        .init(
+                            bookmaker: .betMGM,
+                            handicap: nil,
+                            odds: [
+                                .init(value: "1.29", hasIndicator: true, indicatorDirection: .up),
+                                .init(value: "6.25", hasIndicator: true, indicatorDirection: .down),
+                                .init(value: "9.00", hasIndicator: true, indicatorDirection: .down)
+                            ],
+                            showButton: false
+                        ),
+                        .init(
+                            bookmaker: .betFred,
+                            handicap: nil,
+                            odds: [
+                                .init(value: "1.29", hasIndicator: true, indicatorDirection: .down),
+                                .init(value: "6.00", hasIndicator: true, indicatorDirection: .up),
+                                .init(value: "10.00", hasIndicator: true, indicatorDirection: .up)
+                            ],
+                            showButton: false
+                        ),
+                        .init(
+                            bookmaker: .betway,
+                            handicap: nil,
+                            odds: [
+                                .init(value: "1.29", hasIndicator: true, indicatorDirection: .down),
+                                .init(value: "6.00", hasIndicator: true, indicatorDirection: .up),
+                                .init(value: "8.50", hasIndicator: true, indicatorDirection: .up)
+                            ],
+                            showButton: false
+                        ),
+                        .init(
+                            bookmaker: .ladbrokers,
+                            handicap: nil,
+                            odds: [
+                                .init(value: "1.28", hasIndicator: true, indicatorDirection: .down),
+                                .init(value: "6.00", hasIndicator: true, indicatorDirection: .up),
+                                .init(value: "9.00", hasIndicator: true, indicatorDirection: .up)
+                            ],
+                            showButton: false
+                        )
+                    ],
+                    visibleCount: 3
+                )
+
+                // Streaming Widget
+                FSStreamingWidget(
+                    streamingServices: [
+                        "DAZN",
+                        "LaLiga TV",
+                        "ESPN+"
+                    ],
+                    showDisclaimer: true,
+                    showBottomSeparator: false
+                )
+
+                // Placeholder for more summary content
+                VStack(spacing: 16) {
+                    Text("Match preview and more content will be added here")
+                        .font(.bodyMRegular)
+                        .foregroundColor(.greyC500)
+                        .padding(.top, 32)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 16)
+            }
+
+        case 1: // Stats
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Pre-Match Statistics")
+                    .font(.headingL)
+                    .foregroundColor(.brandSlateBlack500)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 16)
+
+                Text("Statistics will be available closer to match time")
+                    .font(.bodyMRegular)
+                    .foregroundColor(.greyC500)
+                    .padding(.horizontal, 16)
+            }
+
+        case 2: // Lineup
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Team Lineups")
+                    .font(.headingL)
+                    .foregroundColor(.brandSlateBlack500)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 16)
+
+                Text("Lineups will be announced before kickoff")
+                    .font(.bodyMRegular)
+                    .foregroundColor(.greyC500)
+                    .padding(.horizontal, 16)
+            }
+
+        case 3: // H2H
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Head to Head")
+                    .font(.headingL)
+                    .foregroundColor(.brandSlateBlack500)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 16)
+
+                Text("H2H content will be displayed here")
+                    .font(.bodyMRegular)
+                    .foregroundColor(.greyC500)
+                    .padding(.horizontal, 16)
+            }
+
+        case 4: // Table
+            VStack(alignment: .leading, spacing: 16) {
+                Text("League Table")
+                    .font(.headingL)
+                    .foregroundColor(.brandSlateBlack500)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 16)
+
+                Text("Table content will be displayed here")
+                    .font(.bodyMRegular)
+                    .foregroundColor(.greyC500)
+                    .padding(.horizontal, 16)
+            }
+
+        default: // More
+            VStack(alignment: .leading, spacing: 16) {
+                Text("More Options")
+                    .font(.headingL)
+                    .foregroundColor(.brandSlateBlack500)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 16)
+
+                Text("Additional content options")
+                    .font(.bodyMRegular)
+                    .foregroundColor(.greyC500)
+                    .padding(.horizontal, 16)
+            }
+        }
+    }
+}
+
+#Preview("Match Detail - Scheduled") {
+    NavigationStack {
+        MatchDetailView()
+    }
+}
+
+#Preview("Match Detail - Finished") {
+    NavigationStack {
+        MatchDetailViewFinished()
+    }
+}
+
+// MARK: - Finished Match Variant (for reference)
+
+struct MatchDetailViewFinished: View {
+    @State private var isHomeFavorite: Bool = false
+    @State private var isAwayFavorite: Bool = false
+    @State private var selectedTab = 0
+
+    private let tabs = [
+        FSPrimaryTabs.TabItem(title: "Summary"),
+        FSPrimaryTabs.TabItem(title: "Stats"),
+        FSPrimaryTabs.TabItem(title: "Lineup"),
+        FSPrimaryTabs.TabItem(title: "H2H"),
+        FSPrimaryTabs.TabItem(title: "Table"),
+        FSPrimaryTabs.TabItem(title: "More", hasMore: true)
+    ]
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 0) {
+                // Match Score Box - Finished State
                 FSMatchScoreBox(
                     homeTeam: .init(
                         name: "France",
@@ -92,8 +347,6 @@ struct MatchDetailView: View {
             }
         }
     }
-
-    // MARK: - Tab Content
 
     @ViewBuilder
     private var tabContent: some View {
@@ -247,259 +500,6 @@ struct MatchDetailView: View {
                     .padding(.top, 16)
 
                 Text("Lineup content will be displayed here")
-                    .font(.bodyMRegular)
-                    .foregroundColor(.greyC500)
-                    .padding(.horizontal, 16)
-            }
-
-        case 3: // H2H
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Head to Head")
-                    .font(.headingL)
-                    .foregroundColor(.brandSlateBlack500)
-                    .padding(.horizontal, 16)
-                    .padding(.top, 16)
-
-                Text("H2H content will be displayed here")
-                    .font(.bodyMRegular)
-                    .foregroundColor(.greyC500)
-                    .padding(.horizontal, 16)
-            }
-
-        case 4: // Table
-            VStack(alignment: .leading, spacing: 16) {
-                Text("League Table")
-                    .font(.headingL)
-                    .foregroundColor(.brandSlateBlack500)
-                    .padding(.horizontal, 16)
-                    .padding(.top, 16)
-
-                Text("Table content will be displayed here")
-                    .font(.bodyMRegular)
-                    .foregroundColor(.greyC500)
-                    .padding(.horizontal, 16)
-            }
-
-        default: // More
-            VStack(alignment: .leading, spacing: 16) {
-                Text("More Options")
-                    .font(.headingL)
-                    .foregroundColor(.brandSlateBlack500)
-                    .padding(.horizontal, 16)
-                    .padding(.top, 16)
-
-                Text("Additional content options")
-                    .font(.bodyMRegular)
-                    .foregroundColor(.greyC500)
-                    .padding(.horizontal, 16)
-            }
-        }
-    }
-}
-
-#Preview("Match Detail - Finished") {
-    NavigationStack {
-        MatchDetailView()
-    }
-}
-
-#Preview("Match Detail - Scheduled") {
-    NavigationStack {
-        MatchDetailViewScheduled()
-    }
-}
-
-// MARK: - Scheduled Match Variant
-
-struct MatchDetailViewScheduled: View {
-    @State private var isHomeFavorite: Bool = false
-    @State private var isAwayFavorite: Bool = false
-    @State private var selectedTab = 0
-
-    private let tabs = [
-        FSPrimaryTabs.TabItem(title: "Summary"),
-        FSPrimaryTabs.TabItem(title: "Stats"),
-        FSPrimaryTabs.TabItem(title: "Lineup"),
-        FSPrimaryTabs.TabItem(title: "H2H"),
-        FSPrimaryTabs.TabItem(title: "Table"),
-        FSPrimaryTabs.TabItem(title: "More", hasMore: true)
-    ]
-
-    var body: some View {
-        ScrollView {
-            VStack(spacing: 0) {
-                // Match Score Box - Scheduled State
-                FSMatchScoreBox(
-                    homeTeam: .init(
-                        name: "Real Madrid",
-                        logo: "Real",
-                        subInfo: nil,
-                        highlighted: false
-                    ),
-                    awayTeam: .init(
-                        name: "Osasuna",
-                        logo: "Osasuna",
-                        subInfo: nil,
-                        highlighted: false
-                    ),
-                    score: .init(
-                        homeScore: nil,
-                        awayScore: nil,
-                        dateTime: "19.08. 21:00",
-                        status: nil,
-                        isLive: false,
-                        countdown: "Starts in 2 hours"
-                    ),
-                    competition: .init(
-                        flagIcon: "Spain",
-                        countryName: "Spain",
-                        competitionName: "LaLiga",
-                        round: "Round 1"
-                    ),
-                    infoBoxText: nil,
-                    isHomeFavorite: $isHomeFavorite,
-                    isAwayFavorite: $isAwayFavorite,
-                    onCompetitionTap: {}
-                )
-
-                // Primary Tabs
-                FSPrimaryTabs(
-                    tabs: tabs,
-                    selectedIndex: $selectedTab
-                )
-
-                // Tab Content
-                tabContent
-            }
-        }
-        .background(Color.greyA200)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Image("flashscore-default-positive")
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(height: 24)
-            }
-
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(action: {}) {
-                    Image(systemName: "square.and.arrow.up")
-                        .foregroundColor(.brandSlateBlack500)
-                }
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var tabContent: some View {
-        switch selectedTab {
-        case 0: // Summary
-            VStack(spacing: 12) {
-                // Pre-match Odds Widget for scheduled match
-                FSOddsWidget(
-                    markets: ["1X2", "OVER/UNDER", "ASIAN HANDICAP", "BOTH TEAMS TO S..."],
-                    columnHeaders: ["", "1", "X", "2"],
-                    bookmakerOdds: [
-                        .init(
-                            bookmaker: .bet365,
-                            handicap: nil,
-                            odds: [
-                                .init(value: "1.29", hasIndicator: true, indicatorDirection: .up),
-                                .init(value: "5.75", hasIndicator: true, indicatorDirection: .up),
-                                .init(value: "9.50", hasIndicator: true, indicatorDirection: .up)
-                            ],
-                            showButton: true
-                        ),
-                        .init(
-                            bookmaker: .betMGM,
-                            handicap: nil,
-                            odds: [
-                                .init(value: "1.29", hasIndicator: true, indicatorDirection: .up),
-                                .init(value: "6.25", hasIndicator: true, indicatorDirection: .down),
-                                .init(value: "9.00", hasIndicator: true, indicatorDirection: .down)
-                            ],
-                            showButton: false
-                        ),
-                        .init(
-                            bookmaker: .betFred,
-                            handicap: nil,
-                            odds: [
-                                .init(value: "1.29", hasIndicator: true, indicatorDirection: .down),
-                                .init(value: "6.00", hasIndicator: true, indicatorDirection: .up),
-                                .init(value: "10.00", hasIndicator: true, indicatorDirection: .up)
-                            ],
-                            showButton: false
-                        ),
-                        .init(
-                            bookmaker: .betway,
-                            handicap: nil,
-                            odds: [
-                                .init(value: "1.29", hasIndicator: true, indicatorDirection: .down),
-                                .init(value: "6.00", hasIndicator: true, indicatorDirection: .up),
-                                .init(value: "8.50", hasIndicator: true, indicatorDirection: .up)
-                            ],
-                            showButton: false
-                        ),
-                        .init(
-                            bookmaker: .ladbrokers,
-                            handicap: nil,
-                            odds: [
-                                .init(value: "1.28", hasIndicator: true, indicatorDirection: .down),
-                                .init(value: "6.00", hasIndicator: true, indicatorDirection: .up),
-                                .init(value: "9.00", hasIndicator: true, indicatorDirection: .up)
-                            ],
-                            showButton: false
-                        )
-                    ],
-                    visibleCount: 3
-                )
-
-                // Streaming Widget
-                FSStreamingWidget(
-                    streamingServices: [
-                        "DAZN",
-                        "LaLiga TV",
-                        "ESPN+"
-                    ],
-                    showDisclaimer: true,
-                    showBottomSeparator: false
-                )
-
-                // Placeholder for more summary content
-                VStack(spacing: 16) {
-                    Text("Match preview and more content will be added here")
-                        .font(.bodyMRegular)
-                        .foregroundColor(.greyC500)
-                        .padding(.top, 32)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, 16)
-            }
-
-        case 1: // Stats
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Pre-Match Statistics")
-                    .font(.headingL)
-                    .foregroundColor(.brandSlateBlack500)
-                    .padding(.horizontal, 16)
-                    .padding(.top, 16)
-
-                Text("Statistics will be available closer to match time")
-                    .font(.bodyMRegular)
-                    .foregroundColor(.greyC500)
-                    .padding(.horizontal, 16)
-            }
-
-        case 2: // Lineup
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Team Lineups")
-                    .font(.headingL)
-                    .foregroundColor(.brandSlateBlack500)
-                    .padding(.horizontal, 16)
-                    .padding(.top, 16)
-
-                Text("Lineups will be announced before kickoff")
                     .font(.bodyMRegular)
                     .foregroundColor(.greyC500)
                     .padding(.horizontal, 16)
