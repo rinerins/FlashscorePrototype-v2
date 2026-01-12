@@ -14,6 +14,7 @@ struct MatchDetailView: View {
     @State private var isHomeFavorite: Bool = false
     @State private var isAwayFavorite: Bool = false
     @State private var selectedTab = 0
+    @State private var isInsightsExpanded = false
 
     // MARK: - Data
 
@@ -101,7 +102,46 @@ struct MatchDetailView: View {
         switch selectedTab {
         case 0: // Preview
             VStack(spacing: 12) {
-                // Pre-match Odds Widget
+                // Match Prediction Widget (first widget below tabs)
+                FSMatchPrediction(
+                    predictedGoals: .init(
+                        homeValue: 1.5,
+                        awayValue: 0.4,
+                        homeTeamLogo: "RealMadrid",
+                        awayTeamLogo: "Osasuna"
+                    ),
+                    insights: FSMatchInsight(
+                        rows: [
+                            .init(
+                                leadingIcon: .sportIcon("sport-soccer"),
+                                text: .init([
+                                    .init("Most likely outcomes 1:0 or 2:1", bold: true),
+                                    .init(" for Madrid.")
+                                ])
+                            ),
+                            .init(
+                                leadingIcon: .teamLogo("RealMadrid"),
+                                text: .init([
+                                    .init("Madrid ", bold: true),
+                                    .init("missing Bellingham (0.5 goals / match).")
+                                ])
+                            ),
+                            .init(
+                                leadingIcon: .teamLogo("Osasuna"),
+                                text: .init([
+                                    .init("Osasuna", bold: true),
+                                    .init(" creates fewer chances but is effective.")
+                                ])
+                            )
+                        ],
+                        showAIBadge: false,
+                        expandButton: .init(text: "Show more insights", isExpanded: false) {
+                            // Expand action handled by state
+                        }
+                    )
+                )
+
+                // Pre-match Odds Widget with Insights
                 FSOddsWidget(
                     markets: ["1X2", "OVER/UNDER", "ASIAN HANDICAP", "BOTH TEAMS TO S..."],
                     columnHeaders: ["", "1", "X", "2"],
@@ -157,29 +197,25 @@ struct MatchDetailView: View {
                             showButton: false
                         )
                     ],
-                    visibleCount: 3
+                    visibleCount: 3,
+                    insights: [
+                        // Match insight as shown in Figma
+                        FSMatchInsight(
+                            rows: [
+                                .init(
+                                    leadingIcon: .teamLogo("RealMadrid"),
+                                    text: .init([
+                                        .init("Real Madrid", bold: true),
+                                        .init(" has 77% win probability. They won most past meetings with "),
+                                        .init("Osasuna", bold: true),
+                                        .init(" despite opponent's strong defence that always limits Madrid's attacking power and keeps the number of goals scored below 2.5.")
+                                    ])
+                                )
+                            ],
+                            showAIBadge: true
+                        )
+                    ]
                 )
-
-                // Streaming Widget
-                FSStreamingWidget(
-                    streamingServices: [
-                        "DAZN",
-                        "LaLiga TV",
-                        "ESPN+"
-                    ],
-                    showDisclaimer: true,
-                    showBottomSeparator: false
-                )
-
-                // Placeholder for more summary content
-                VStack(spacing: 16) {
-                    Text("Match preview and more content will be added here")
-                        .font(.bodyMRegular)
-                        .foregroundColor(.greyC500)
-                        .padding(.top, 32)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, 16)
             }
 
         case 1: // Stats
@@ -400,70 +436,6 @@ struct MatchDetailViewFinished: View {
                         )
                     ],
                     visibleCount: 3
-                )
-
-                // Match Prediction Widget
-                FSMatchPrediction(
-                    homeTeam: .init(
-                        name: "France",
-                        logo: "France",
-                        predictedGoals: 2.8
-                    ),
-                    awayTeam: .init(
-                        name: "Croatia",
-                        logo: "Croatia",
-                        predictedGoals: 1.5
-                    ),
-                    insights: [
-                        .init(
-                            icon: .soccer,
-                            text: .init(
-                                boldPart: "France heavily favored",
-                                regularPart: " with 65% win probability in the final."
-                            )
-                        ),
-                        .init(
-                            icon: .team("France"),
-                            text: .init(
-                                boldPart: "France ",
-                                regularPart: "averaging 2.5 goals per match in the tournament."
-                            )
-                        ),
-                        .init(
-                            icon: .team("Croatia"),
-                            text: .init(
-                                boldPart: "Croatia ",
-                                regularPart: "strong defensively but fatigue from extra time games."
-                            )
-                        ),
-                        .init(
-                            icon: .soccer,
-                            text: .init(
-                                boldPart: "Most likely scorelines: 2-1, 3-1",
-                                regularPart: " for France."
-                            )
-                        ),
-                        .init(
-                            icon: .team("France"),
-                            text: .init(
-                                boldPart: "Mbappé ",
-                                regularPart: "expected to score with 0.8 goals per match average."
-                            )
-                        )
-                    ]
-                )
-
-                // Streaming Widget
-                FSStreamingWidget(
-                    streamingServices: [
-                        "ESPN+",
-                        "DAZN",
-                        "Paramount+",
-                        "fuboTV",
-                        "beIN SPORTS"
-                    ],
-                    showDisclaimer: true,
-                    showBottomSeparator: false
                 )
 
                 // Placeholder for more summary content

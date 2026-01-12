@@ -1,8 +1,25 @@
 # FlashScore Component Catalog
 
-**Last Updated**: 2025-11-06
+**Last Updated**: 2026-01-12
 
 This is the master catalog of all available components in the FlashScore design system. **Always check this file before creating new components.**
+
+---
+
+## 🚨 CRITICAL RULE: NO SF SYMBOLS
+
+**NEVER use SF Symbols in FlashScore. ONLY use asset icons from Assets.xcassets.**
+
+📖 **Full documentation**: See `ComponentCatalog/ICON_USAGE_RULES.md`
+
+**Quick Rule**:
+```swift
+// ❌ WRONG
+Image(systemName: "star.fill")
+
+// ✅ CORRECT
+FSIconContainer(customIcon: "star-filled", size: .s16)
+```
 
 ---
 
@@ -181,6 +198,130 @@ FSBadge(text: "18:00", variant: .scheduled)
 **When NOT to Use**:
 - Buttons (use FSButton)
 - Large status messages (use Text with styling)
+
+---
+
+## Widget Components (Layer 3)
+
+### FSMatchPrediction
+**Location**: `DesignSystem/Components/Widgets/FSMatchPrediction.swift`
+
+**Purpose**: Match prediction widget with AI-powered predicted goals and insights
+
+**Usage**:
+```swift
+FSMatchPrediction(
+    predictedGoals: .init(
+        homeValue: 1.5,
+        awayValue: 0.4,
+        homeTeamLogo: "RealMadrid",
+        awayTeamLogo: "Osasuna"
+    ),
+    insights: FSMatchInsight(
+        rows: [
+            .init(
+                leadingIcon: .sportIcon("sport-soccer"),
+                text: .init([
+                    .init("Most likely outcomes 1:0 or 2:1", bold: true),
+                    .init(" for Madrid.")
+                ])
+            )
+        ],
+        expandButton: .init(text: "Show more insights") {
+            // Expand action
+        }
+    )
+)
+```
+
+**Props**:
+- `predictedGoals: PredictedGoals` - Home/away predicted goal values with team logos
+- `insights: FSMatchInsight` - Match insights component
+- `showInfoIcon: Bool` - Show info icon in header (default: true)
+- `showAdvertisement: Bool` - Show advertisement label (default: true)
+
+**PredictedGoals**:
+- `homeValue: Double` - Predicted goals for home team
+- `awayValue: Double` - Predicted goals for away team
+- `homeTeamLogo: String` - Home team logo asset name
+- `awayTeamLogo: String` - Away team logo asset name
+
+**Features**:
+- AI prediction icon in header
+- Horizontal bar chart visualization
+- Automatic percentage calculation
+- Integrated match insights
+
+**When to Use**:
+- Scheduled match detail pages
+- Pre-match prediction displays
+- First widget below primary tabs
+- AI-powered match analysis
+
+**When NOT to Use**:
+- Live matches (use live stats instead)
+- Finished matches (use match summary)
+- Matches without prediction data
+
+---
+
+### FSMatchInsight
+**Location**: `DesignSystem/Components/Widgets/FSMatchInsight.swift`
+
+**Purpose**: AI-assisted match insights card displaying predictions and analysis
+
+**Usage**:
+```swift
+// Simple single insight
+FSMatchInsight.simple(
+    text: "Mbappe scored 5 goals in last 4 games.",
+    leadingIcon: .sportIcon("icon-high-performance")
+)
+
+// Multiple insights with AI badge
+FSMatchInsight(
+    rows: [
+        .init(
+            leadingIcon: .sportIcon("icon-soccer"),
+            text: .init([
+                .init("Most likely outcomes 1:0 or 2:1", bold: true),
+                .init(" for Madrid.")
+            ])
+        ),
+        .init(
+            leadingIcon: .teamLogo("real-madrid-logo"),
+            text: .init([
+                .init("Madrid ", bold: true),
+                .init("missing Bellingham (0.5 goals / match).")
+            ])
+        )
+    ],
+    showAIBadge: true,
+    expandButton: .init(text: "Show more insights") {
+        // Expand action
+    }
+)
+```
+
+**Props**:
+- `rows: [InsightRow]` - Array of insight rows
+- `showAIBadge: Bool` - Show AI icon badge (default: false)
+- `expandButton: ExpandButton?` - Optional expand/collapse button
+
+**InsightRow**:
+- `leadingIcon: LeadingIcon?` - Optional icon (team logo, sport icon, custom)
+- `text: AttributedText` - Text with bold and regular segments
+
+**When to Use**:
+- Match prediction displays
+- AI-generated match analysis
+- Statistical insights about teams/players
+- Pre-match analysis cards
+
+**When NOT to Use**:
+- Live match updates (use different component)
+- Simple text-only information (use Text with styling)
+- User-generated content
 
 ---
 

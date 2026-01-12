@@ -2,119 +2,57 @@
 //  FSMatchPrediction.swift
 //  FlashscorePrototype
 //
-//  Component: Match Prediction Widget
+//  Component: Match Prediction widget (AI-powered predictions)
 //  Category: Widget
-//
-//  Based on Figma: FSMatchPrediction (node-id=54113:3552)
-//
-//  Props:
-//  - homeTeam: TeamPrediction - Home team data
-//  - awayTeam: TeamPrediction - Away team data
-//  - insights: [Insight] - List of prediction insights
-//  - isExpanded: Binding<Bool> - Expanded state
-//  - onShowMore: () -> Void - Action when show more tapped
+//  Figma: node-id=54159-17697
 //
 
 import SwiftUI
 
-/// FlashScore Match Prediction Widget
-/// Displays predicted goals and AI-powered match insights
+/// Match prediction widget displaying predicted goals and match insights
+/// Shows AI-powered predictions for scheduled matches
 struct FSMatchPrediction: View {
 
-    // MARK: - Models
+    // MARK: - Predicted Goals Model
 
-    struct TeamPrediction {
-        let name: String
-        let logo: String
-        let predictedGoals: Double
+    struct PredictedGoals {
+        let homeValue: Double
+        let awayValue: Double
+        let homeTeamLogo: String
+        let awayTeamLogo: String
 
-        var goalsString: String {
-            String(format: "%.1f", predictedGoals)
-        }
-    }
-
-    struct Insight {
-        let icon: InsightIcon
-        let text: AttributedText
-
-        enum InsightIcon {
-            case soccer
-            case team(String) // Team logo name
-
-            var iconName: String? {
-                if case .soccer = self {
-                    return "soccerball"
-                }
-                return nil
-            }
-
-            var teamLogo: String? {
-                if case .team(let logo) = self {
-                    return logo
-                }
-                return nil
-            }
+        /// Percentage for home team bar (0.0 to 1.0)
+        var homePercentage: Double {
+            let total = homeValue + awayValue
+            return total > 0 ? homeValue / total : 0.5
         }
 
-        struct AttributedText {
-            let boldPart: String
-            let regularPart: String
-
-            var full: String {
-                boldPart + regularPart
-            }
+        /// Percentage for away team bar (0.0 to 1.0)
+        var awayPercentage: Double {
+            let total = homeValue + awayValue
+            return total > 0 ? awayValue / total : 0.5
         }
     }
 
     // MARK: - Properties
 
-    let homeTeam: TeamPrediction
-    let awayTeam: TeamPrediction
-    let insights: [Insight]
-    @Binding var isExpanded: Bool
-    let onShowMore: () -> Void
-
-    // MARK: - Constants
-
-    private let headerIconSize: CGFloat = 14
-    private let teamLogoSize: CGFloat = 20
-    private let insightIconSize: CGFloat = 16
-    private let barHeight: CGFloat = 8
-    private let barCornerRadius: CGFloat = 2
-    private let barGap: CGFloat = 3
-    private let contentPadding: CGFloat = 12
-    private let contentBorderRadius: CGFloat = 8
-
-    // MARK: - Computed
-
-    private var totalGoals: Double {
-        homeTeam.predictedGoals + awayTeam.predictedGoals
-    }
-
-    private var homePercentage: CGFloat {
-        guard totalGoals > 0 else { return 0.5 }
-        return CGFloat(homeTeam.predictedGoals / totalGoals)
-    }
-
-    private var awayPercentage: CGFloat {
-        guard totalGoals > 0 else { return 0.5 }
-        return CGFloat(awayTeam.predictedGoals / totalGoals)
-    }
+    let predictedGoals: PredictedGoals
+    let insights: FSMatchInsight
+    let showInfoIcon: Bool
+    let showAdvertisement: Bool
 
     // MARK: - Initialization
 
     init(
-        homeTeam: TeamPrediction,
-        awayTeam: TeamPrediction,
-        insights: [Insight],
-        isExpanded: Binding<Bool> = .constant(false),
-        onShowMore: @escaping () -> Void = {}
+        predictedGoals: PredictedGoals,
+        insights: FSMatchInsight,
+        showInfoIcon: Bool = true,
+        showAdvertisement: Bool = true
     ) {
-        self.homeTeam = homeTeam
-        self.awayTeam = awayTeam
+        self.predictedGoals = predictedGoals
         self.insights = insights
-        self._isExpanded = isExpanded
-        self.onShowMore = onShowMore
+        self.showInfoIcon = showInfoIcon
+        self.showAdvertisement = showAdvertisement
     }
 
     // MARK: - Body
@@ -122,370 +60,230 @@ struct FSMatchPrediction: View {
     var body: some View {
         VStack(spacing: 0) {
             // Header
-            HeadersListMain(
-                title: "Match Prediction",
-                leadingIcon: .customIcon("ai-prediction"),
-                showInfoIcon: true,
-                onInfoTap: {
-                    print("Show prediction info")
-                }
+            HeaderView(
+                showInfoIcon: showInfoIcon,
+                showAdvertisement: showAdvertisement
             )
 
             // Content
             VStack(spacing: 8) {
-                // Predicted Goals Chart
-                predictionChart
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
+                // Predicted Goals Section
+                PredictedGoalsView(predictedGoals: predictedGoals)
 
-                // Insights Content Box
-                insightsBox
-                    .padding(.horizontal, 16)
+                // Insights Section
+                insights
             }
+            .padding(.horizontal, 16)
             .padding(.vertical, 8)
             .background(Color.white)
         }
     }
+}
 
-    // MARK: - Prediction Chart
+// MARK: - Header View
 
-    private var predictionChart: some View {
-        VStack(spacing: 8) {
-            // Top row with team logos and values
-            HStack {
-                // Home team
-                HStack(spacing: 4) {
-                    FSIconContainer(
-                        customIcon: homeTeam.logo,
-                        size: .s20
-                    )
+private struct HeaderView: View {
+    let showInfoIcon: Bool
+    let showAdvertisement: Bool
 
-                    Text(homeTeam.goalsString)
-                        .font(.captionMBold) // 14pt bold
-                        .foregroundColor(.brandSlateBlack500)
-                }
+    var body: some View {
+        HStack(spacing: 6) {
+            // AI Icon
+            FSIconContainer(
+                customIcon: "ai-prediction",
+                size: .s14
+            )
 
-                Spacer()
+            // Title
+            Text("Match Prediction")
+                .font(.headingL)
+                .foregroundColor(Color.brandSlateBlack500)
 
-                Text("Predicted Goals")
-                    .font(.captionMBold) // 14pt bold
-                    .foregroundColor(.brandSlateBlack500)
-
-                Spacer()
-
-                // Away team
-                HStack(spacing: 4) {
-                    Text(awayTeam.goalsString)
-                        .font(.captionMBold) // 14pt bold
-                        .foregroundColor(.brandSlateBlack500)
-
-                    FSIconContainer(
-                        customIcon: awayTeam.logo,
-                        size: .s20
-                    )
-                }
+            // Info Icon
+            if showInfoIcon {
+                FSIconContainer(
+                    sfSymbol: "info.circle",
+                    size: .s14,
+                    color: Color.greyB500
+                )
             }
 
-            // Horizontal bars
-            GeometryReader { geometry in
-                HStack(spacing: barGap) {
-                    // Home team bar (left)
-                    ZStack(alignment: .trailing) {
-                        RoundedRectangle(cornerRadius: barCornerRadius)
-                            .fill(Color.greyA300)
+            Spacer()
 
-                        RoundedRectangle(cornerRadius: barCornerRadius)
-                            .fill(Color.blue)
-                            .frame(width: geometry.size.width * 0.5 * homePercentage)
-                    }
-
-                    // Away team bar (right)
-                    ZStack(alignment: .leading) {
-                        RoundedRectangle(cornerRadius: barCornerRadius)
-                            .fill(Color.greyA300)
-
-                        RoundedRectangle(cornerRadius: barCornerRadius)
-                            .fill(Color.blue.opacity(0.5))
-                            .frame(width: geometry.size.width * 0.5 * awayPercentage)
-                    }
-                }
-                .frame(height: barHeight)
-            }
-            .frame(height: barHeight)
-        }
-    }
-
-    // MARK: - Insights Box
-
-    private var insightsBox: some View {
-        VStack(spacing: 16) {
-            // Insights list
-            VStack(spacing: 8) {
-                ForEach(Array(insights.prefix(3).enumerated()), id: \.offset) { index, insight in
-                    insightRow(insight)
-                }
-            }
-
-            // Show more button
-            if insights.count > 3 {
-                Button(action: {
-                    withAnimation {
-                        isExpanded.toggle()
-                        onShowMore()
-                    }
-                }) {
-                    HStack(spacing: 6) {
-                        Text(isExpanded ? "Show less insights" : "Show more insights")
-                            .font(.subtitle2Bold) // 12pt bold
-                            .foregroundColor(.brandSlateBlack500)
-
-                        FSIconContainer(
-                            sfSymbol: isExpanded ? "chevron.up" : "chevron.down",
-                            size: .s14,
-                            color: .brandSlateBlack500
-                        )
-                    }
-                    .padding(.vertical, 8)
-                }
-                .buttonStyle(.plain)
+            // Advertisement Label
+            if showAdvertisement {
+                Text("Advertisement")
+                    .font(.overline6Reg)
+                    .foregroundColor(Color.greyB500)
             }
         }
-        .padding(contentPadding)
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+        .padding(.bottom, 8)
         .background(Color.white)
         .overlay(
-            RoundedRectangle(cornerRadius: contentBorderRadius)
-                .stroke(Color.greyA300, lineWidth: 1)
+            Rectangle()
+                .fill(Color.greyA200)
+                .frame(height: 1),
+            alignment: .bottom
         )
     }
+}
 
-    // MARK: - Insight Row
+// MARK: - Predicted Goals View
 
-    private func insightRow(_ insight: Insight) -> some View {
-        HStack(alignment: .top, spacing: 8) {
-            // Icon
-            if let iconName = insight.icon.iconName {
-                FSIconContainer(
-                    sfSymbol: iconName,
-                    size: .s14,
-                    color: .brandSlateBlack500
-                )
-                .frame(width: 16, height: 16)
-            } else if let teamLogo = insight.icon.teamLogo {
-                FSIconContainer(
-                    customIcon: teamLogo,
-                    size: .s16
-                )
+private struct PredictedGoalsView: View {
+    let predictedGoals: FSMatchPrediction.PredictedGoals
+
+    var body: some View {
+        VStack(spacing: 8) {
+            // Top Row: Team logos and values
+            HStack(alignment: .bottom) {
+                // Home Team
+                HStack(spacing: 4) {
+                    FSIconContainer(
+                        customIcon: predictedGoals.homeTeamLogo,
+                        size: .s20
+                    )
+
+                    Text(String(format: "%.1f", predictedGoals.homeValue))
+                        .font(.caption2Bold)
+                        .foregroundColor(Color.brandSlateBlack500)
+                }
+
+                Spacer()
+
+                // Label
+                Text("Predicted Goals")
+                    .font(.caption2Bold)
+                    .foregroundColor(Color.brandSlateBlack500)
+
+                Spacer()
+
+                // Away Team
+                HStack(spacing: 4) {
+                    Text(String(format: "%.1f", predictedGoals.awayValue))
+                        .font(.caption2Bold)
+                        .foregroundColor(Color.brandSlateBlack500)
+
+                    FSIconContainer(
+                        customIcon: predictedGoals.awayTeamLogo,
+                        size: .s20
+                    )
+                }
             }
 
-            // Text with bold and regular parts
-            Text(attributedInsightText(insight.text))
-                .font(.bodyMRegular) // 14pt regular
-                .foregroundColor(.brandSlateBlack500)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            // Bar Chart
+            HStack(spacing: 3) {
+                // Home bar
+                GeometryReader { geometry in
+                    HStack(spacing: 0) {
+                        Spacer()
+                        RoundedRectangle(cornerRadius: 2)
+                            .fill(Color.ratingBest)
+                            .frame(width: geometry.size.width * predictedGoals.homePercentage)
+                            .frame(height: 8)
+                    }
+                }
+                .frame(height: 8)
+                .background(Color.greyA200)
+                .clipShape(RoundedRectangle(cornerRadius: 2))
+
+                // Away bar
+                GeometryReader { geometry in
+                    HStack(spacing: 0) {
+                        RoundedRectangle(cornerRadius: 2)
+                            .fill(Color.ratingBest.opacity(0.5))
+                            .frame(width: geometry.size.width * predictedGoals.awayPercentage)
+                            .frame(height: 8)
+                        Spacer()
+                    }
+                }
+                .frame(height: 8)
+                .background(Color.greyA200)
+                .clipShape(RoundedRectangle(cornerRadius: 2))
+            }
+            .frame(height: 8)
         }
-    }
-
-    // MARK: - Attributed Text Helper
-
-    private func attributedInsightText(_ text: Insight.AttributedText) -> AttributedString {
-        var result = AttributedString()
-
-        var bold = AttributedString(text.boldPart)
-        bold.font = .bodyMBold
-        result.append(bold)
-
-        var regular = AttributedString(text.regularPart)
-        regular.font = .bodyMRegular
-        result.append(regular)
-
-        return result
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
     }
 }
 
 // MARK: - Preview
 
-#Preview("Match Prediction - Default") {
+#Preview("Match Prediction - Scheduled Match") {
     ScrollView {
-        VStack(spacing: 16) {
-            FSMatchPrediction(
-                homeTeam: .init(
-                    name: "Real Madrid",
-                    logo: "Real",
-                    predictedGoals: 1.5
-                ),
-                awayTeam: .init(
-                    name: "Osasuna",
-                    logo: "Barcelona",
-                    predictedGoals: 0.4
-                ),
-                insights: [
+        FSMatchPrediction(
+            predictedGoals: .init(
+                homeValue: 1.5,
+                awayValue: 0.4,
+                homeTeamLogo: "RealMadrid",
+                awayTeamLogo: "Osasuna"
+            ),
+            insights: FSMatchInsight(
+                rows: [
                     .init(
-                        icon: .soccer,
-                        text: .init(
-                            boldPart: "Most likely outcomes 1:0 or 2:1",
-                            regularPart: " for Madrid."
-                        )
+                        leadingIcon: .sportIcon("sport-soccer"),
+                        text: .init([
+                            .init("Most likely outcomes 1:0 or 2:1", bold: true),
+                            .init(" for Madrid.")
+                        ])
                     ),
                     .init(
-                        icon: .team("Real"),
-                        text: .init(
-                            boldPart: "Madrid ",
-                            regularPart: "missing Bellingham (0.5 goals / match)."
-                        )
+                        leadingIcon: .teamLogo("RealMadrid"),
+                        text: .init([
+                            .init("Madrid ", bold: true),
+                            .init("missing Bellingham (0.5 goals / match).")
+                        ])
                     ),
                     .init(
-                        icon: .team("Barcelona"),
-                        text: .init(
-                            boldPart: "Osasuna",
-                            regularPart: " creates fewer chances but is effective."
-                        )
+                        leadingIcon: .teamLogo("Osasuna"),
+                        text: .init([
+                            .init("Osasuna", bold: true),
+                            .init(" creates fewer chances but is effective.")
+                        ])
                     )
-                ]
+                ],
+                showAIBadge: false,
+                expandButton: .init(text: "Show more insights", isExpanded: false) {
+                    print("Expand insights")
+                }
             )
-        }
-        .background(Color.greyA200)
+        )
     }
+    .background(Color.greyA200)
 }
 
-#Preview("Match Prediction - High Scoring") {
+#Preview("Match Prediction - Different Prediction") {
     ScrollView {
-        VStack(spacing: 16) {
-            FSMatchPrediction(
-                homeTeam: .init(
-                    name: "Man City",
-                    logo: "Man United",
-                    predictedGoals: 2.8
-                ),
-                awayTeam: .init(
-                    name: "Liverpool",
-                    logo: "Liverpool",
-                    predictedGoals: 2.1
-                ),
-                insights: [
+        FSMatchPrediction(
+            predictedGoals: .init(
+                homeValue: 2.3,
+                awayValue: 1.8,
+                homeTeamLogo: "RealMadrid",
+                awayTeamLogo: "Osasuna"
+            ),
+            insights: FSMatchInsight(
+                rows: [
                     .init(
-                        icon: .soccer,
-                        text: .init(
-                            boldPart: "High-scoring match expected",
-                            regularPart: " with both teams to score."
-                        )
+                        leadingIcon: .sportIcon("sport-soccer"),
+                        text: .init([
+                            .init("High-scoring match expected", bold: true),
+                            .init(" with both teams attacking.")
+                        ])
                     ),
                     .init(
-                        icon: .team("Man United"),
-                        text: .init(
-                            boldPart: "Man City ",
-                            regularPart: "averaging 2.5 goals per home game."
-                        )
-                    ),
-                    .init(
-                        icon: .team("Liverpool"),
-                        text: .init(
-                            boldPart: "Liverpool ",
-                            regularPart: "has scored in last 8 away matches."
-                        )
+                        leadingIcon: .teamLogo("RealMadrid"),
+                        text: .init([
+                            .init("Madrid", bold: true),
+                            .init(" in excellent form with 5 consecutive wins.")
+                        ])
                     )
-                ]
+                ],
+                showAIBadge: false
             )
-        }
-        .background(Color.greyA200)
+        )
     }
-}
-
-#Preview("Match Prediction - Low Scoring") {
-    ScrollView {
-        VStack(spacing: 16) {
-            FSMatchPrediction(
-                homeTeam: .init(
-                    name: "Atletico Madrid",
-                    logo: "Real",
-                    predictedGoals: 0.7
-                ),
-                awayTeam: .init(
-                    name: "Sevilla",
-                    logo: "Barcelona",
-                    predictedGoals: 0.5
-                ),
-                insights: [
-                    .init(
-                        icon: .soccer,
-                        text: .init(
-                            boldPart: "Defensive battle expected",
-                            regularPart: " with likely 0-0 or 1-0 result."
-                        )
-                    ),
-                    .init(
-                        icon: .team("Real"),
-                        text: .init(
-                            boldPart: "Atletico ",
-                            regularPart: "has strongest defense in league (0.4 goals conceded)."
-                        )
-                    ),
-                    .init(
-                        icon: .team("Barcelona"),
-                        text: .init(
-                            boldPart: "Sevilla ",
-                            regularPart: "scored only 2 goals in last 5 away games."
-                        )
-                    )
-                ]
-            )
-        }
-        .background(Color.greyA200)
-    }
-}
-
-#Preview("Match Prediction - Balanced") {
-    ScrollView {
-        VStack(spacing: 16) {
-            FSMatchPrediction(
-                homeTeam: .init(
-                    name: "Chelsea",
-                    logo: "England",
-                    predictedGoals: 1.2
-                ),
-                awayTeam: .init(
-                    name: "Arsenal",
-                    logo: "Argentina",
-                    predictedGoals: 1.1
-                ),
-                insights: [
-                    .init(
-                        icon: .soccer,
-                        text: .init(
-                            boldPart: "Evenly matched teams",
-                            regularPart: " with draw most likely outcome."
-                        )
-                    ),
-                    .init(
-                        icon: .team("England"),
-                        text: .init(
-                            boldPart: "Chelsea ",
-                            regularPart: "won 3 of last 5 home matches."
-                        )
-                    ),
-                    .init(
-                        icon: .team("Argentina"),
-                        text: .init(
-                            boldPart: "Arsenal ",
-                            regularPart: "unbeaten in last 4 away games."
-                        )
-                    ),
-                    .init(
-                        icon: .soccer,
-                        text: .init(
-                            boldPart: "Historical H2H",
-                            regularPart: " shows 60% of matches end in draw."
-                        )
-                    ),
-                    .init(
-                        icon: .team("England"),
-                        text: .init(
-                            boldPart: "Both teams ",
-                            regularPart: "have similar xG (expected goals) stats."
-                        )
-                    )
-                ]
-            )
-        }
-        .background(Color.greyA200)
-    }
+    .background(Color.greyA200)
 }

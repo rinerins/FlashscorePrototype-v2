@@ -38,6 +38,7 @@ struct FSOddsWidget: View {
     let columnHeaders: [String]
     let bookmakerOdds: [BookmakerOdds]
     let visibleCount: Int
+    let insights: [FSMatchInsight]
 
     // MARK: - Initialization
 
@@ -45,12 +46,14 @@ struct FSOddsWidget: View {
         markets: [String] = ["1X2", "Over/Under", "Asian Handicap", "Both Teams to Score"],
         columnHeaders: [String] = ["Handicap", "1", "X", "2"],
         bookmakerOdds: [BookmakerOdds],
-        visibleCount: Int = 3
+        visibleCount: Int = 3,
+        insights: [FSMatchInsight] = []
     ) {
         self.markets = markets
         self.columnHeaders = columnHeaders
         self.bookmakerOdds = bookmakerOdds
         self.visibleCount = visibleCount
+        self.insights = insights
     }
 
     // MARK: - Body
@@ -85,6 +88,17 @@ struct FSOddsWidget: View {
                     }
                 }
                 .padding(.horizontal, 16)
+
+                // Match Insights (if provided)
+                if !insights.isEmpty {
+                    VStack(spacing: 12) {
+                        ForEach(insights.indices, id: \.self) { index in
+                            insights[index]
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 12)
+                }
 
                 // Show more button
                 if bookmakerOdds.count > visibleCount {
@@ -415,6 +429,85 @@ struct BookmakerOddsRow: View {
                 )
             ],
             visibleCount: 3
+        )
+    }
+    .background(Color(.systemGroupedBackground))
+}
+
+#Preview("Pre-match Odds - With Match Insights") {
+    ScrollView {
+        FSOddsWidget(
+            markets: ["1X2", "OVER/UNDER", "ASIAN HANDICAP", "BOTH TEAMS TO S..."],
+            columnHeaders: ["", "1", "X", "2"],
+            bookmakerOdds: [
+                .init(
+                    bookmaker: .bet365,
+                    handicap: nil,
+                    odds: [
+                        .init(value: "1.29", hasIndicator: true, indicatorDirection: .up),
+                        .init(value: "5.75", hasIndicator: true, indicatorDirection: .up),
+                        .init(value: "9.50", hasIndicator: true, indicatorDirection: .up)
+                    ],
+                    showButton: true
+                ),
+                .init(
+                    bookmaker: .betMGM,
+                    handicap: nil,
+                    odds: [
+                        .init(value: "1.29", hasIndicator: true, indicatorDirection: .up),
+                        .init(value: "6.25", hasIndicator: true, indicatorDirection: .down),
+                        .init(value: "9.00", hasIndicator: true, indicatorDirection: .down)
+                    ],
+                    showButton: false
+                ),
+                .init(
+                    bookmaker: .betFred,
+                    handicap: nil,
+                    odds: [
+                        .init(value: "1.29", hasIndicator: true, indicatorDirection: .down),
+                        .init(value: "6.00", hasIndicator: true, indicatorDirection: .up),
+                        .init(value: "10.00", hasIndicator: true, indicatorDirection: .up)
+                    ],
+                    showButton: false
+                ),
+                .init(
+                    bookmaker: .betway,
+                    handicap: nil,
+                    odds: [
+                        .init(value: "1.29", hasIndicator: true, indicatorDirection: .down),
+                        .init(value: "6.00", hasIndicator: true, indicatorDirection: .up),
+                        .init(value: "8.50", hasIndicator: true, indicatorDirection: .up)
+                    ],
+                    showButton: false
+                ),
+                .init(
+                    bookmaker: .ladbrokers,
+                    handicap: nil,
+                    odds: [
+                        .init(value: "1.28", hasIndicator: true, indicatorDirection: .down),
+                        .init(value: "6.00", hasIndicator: true, indicatorDirection: .up),
+                        .init(value: "9.00", hasIndicator: true, indicatorDirection: .up)
+                    ],
+                    showButton: false
+                )
+            ],
+            visibleCount: 3,
+            insights: [
+                FSMatchInsight(
+                    rows: [
+                        .init(
+                            leadingIcon: .teamLogo("RealMadrid"),
+                            text: .init([
+                                .init("Real Madrid", bold: true),
+                                .init(" has 77% win probability. They won most past meetings with "),
+                                .init("Osasuna", bold: true),
+                                .init(" despite opponent's strong defence that always limits Madrid's attacking power and keeps the number of goals scored below 2.5.")
+                            ])
+                        )
+                    ],
+                    showAIBadge: true
+                )
+            ]
         )
     }
     .background(Color(.systemGroupedBackground))

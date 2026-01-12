@@ -5,14 +5,27 @@
 //  Component: Icon container with standardized sizing
 //  Category: Primitive
 //
-//  DESIGN SYSTEM RULE:
-//  All icons in the app MUST use this component to ensure consistent sizing.
-//  Icon sizes are strictly defined as multiples of 2: 6px, 8px, 10px, 12px... up to 72px
+//  🚨 CRITICAL DESIGN SYSTEM RULE:
+//  ==========================================
+//  NEVER USE SF SYMBOLS IN FLASHSCORE!
+//  ONLY use asset icons from Assets.xcassets
+//  ==========================================
+//
+//  Full documentation: ComponentCatalog/ICON_USAGE_RULES.md
+//
+//  ❌ WRONG: Image(systemName: "star.fill")
+//  ❌ WRONG: FSIconContainer(sfSymbol: "star.fill", ...)
+//  ✅ CORRECT: FSIconContainer(customIcon: "star-filled", size: .s16)
+//
+//  DESIGN SYSTEM RULES:
+//  - All icons in the app MUST use this component to ensure consistent sizing
+//  - Icon sizes are strictly defined as multiples of 2: 6px, 8px, 10px, 12px... up to 72px
+//  - ONLY use custom icons from Assets catalog (NO SF Symbols)
 //
 //  Usage:
 //  - Replace all Image() calls with FSIconContainer
 //  - Use predefined sizes (IconSize enum) for consistency
-//  - Supports SF Symbols, custom icons, and flag images
+//  - Use customIcon parameter for all icons (team logos, UI icons, etc.)
 //
 
 import SwiftUI
@@ -189,19 +202,53 @@ struct FSIconContainer: View {
                 // SF Symbol
                 Image(systemName: iconType.imageName)
                     .font(.system(size: size.dimension))
-                    .foregroundColor(color)
+                    .if(color != nil) { view in
+                        view.foregroundColor(color)
+                    }
             } else {
                 // Custom icon or flag
+                // Always use .original for flags, team logos, and images
+                // Only use .template for monochrome icons that need tinting
                 Image(iconType.imageName)
                     .resizable()
+                    .renderingMode(shouldUseOriginalRendering ? .original : .template)
                     .aspectRatio(contentMode: contentMode)
-                    .foregroundColor(color)
+                    .if(shouldApplyTint) { view in
+                        view.foregroundColor(color)
+                    }
             }
         }
         .frame(width: size.dimension, height: size.dimension)
         .if(shape.clipShape != nil) { view in
             view.clipShape(shape.clipShape!)
         }
+    }
+
+    // MARK: - Rendering Logic
+
+    /// Determine if icon should use original rendering (preserve colors)
+    private var shouldUseOriginalRendering: Bool {
+        switch iconType {
+        case .flag:
+            // Flags always preserve original colors
+            return true
+        case .custom:
+            // Custom icons preserve colors when no tint is specified
+            // This includes team logos, player images, multi-color icons
+            return color == nil
+        case .sfSymbol:
+            return false
+        }
+    }
+
+    /// Determine if tint color should be applied
+    private var shouldApplyTint: Bool {
+        // Only apply tint to custom icons when color is specified
+        // Never tint flags or images
+        if case .flag = iconType {
+            return false
+        }
+        return color != nil
     }
 }
 
