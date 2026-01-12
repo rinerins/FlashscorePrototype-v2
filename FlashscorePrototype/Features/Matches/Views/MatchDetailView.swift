@@ -196,6 +196,20 @@ struct MatchDetailView: View {
                 )
                 .padding(.top, 16)
 
+                // Streaming Widget
+                FSStreamingWidget(
+                    streamingServices: [
+                        "ESPN+",
+                        "DAZN",
+                        "Paramount+",
+                        "fuboTV",
+                        "beIN SPORTS"
+                    ],
+                    showDisclaimer: true,
+                    showBottomSeparator: false
+                )
+                .padding(.top, 16)
+
                 // Placeholder for more summary content
                 VStack(spacing: 16) {
                     Text("More summary content will be added here")

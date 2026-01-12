@@ -37,7 +37,9 @@ struct Competition: Identifiable {
 struct Match: Identifiable {
     let id: UUID
     let homeTeam: String
+    let homeTeamLogo: String?
     let awayTeam: String
+    let awayTeamLogo: String?
     let homeScore: Int?
     let awayScore: Int?
     let time: String
@@ -47,7 +49,9 @@ struct Match: Identifiable {
     init(
         id: UUID = UUID(),
         homeTeam: String,
+        homeTeamLogo: String? = nil,
         awayTeam: String,
+        awayTeamLogo: String? = nil,
         homeScore: Int? = nil,
         awayScore: Int? = nil,
         time: String,
@@ -56,7 +60,9 @@ struct Match: Identifiable {
     ) {
         self.id = id
         self.homeTeam = homeTeam
+        self.homeTeamLogo = homeTeamLogo
         self.awayTeam = awayTeam
+        self.awayTeamLogo = awayTeamLogo
         self.homeScore = homeScore
         self.awayScore = awayScore
         self.time = time
@@ -76,9 +82,9 @@ struct MockCompetitionData {
             matchCount: 8
         ),
         Competition(
-            logoName: "antiguaandbarbuda",
-            name: "ABFA Premier League",
-            country: "ANTIGUA & BARBUDA",
+            logoName: "Austria",
+            name: "Bundesliga",
+            country: "AUSTRIA",
             matchCount: 1
         ),
         Competition(
@@ -101,9 +107,9 @@ struct MockCompetitionData {
             matchCount: 4
         ),
         Competition(
-            logoName: "aruba",
-            name: "Division di Honor",
-            country: "ARUBA",
+            logoName: "Belgium",
+            name: "Jupiler Pro League",
+            country: "BELGIUM",
             matchCount: 1
         ),
         Competition(
@@ -113,9 +119,9 @@ struct MockCompetitionData {
             matchCount: 1
         ),
         Competition(
-            logoName: "barbados",
-            name: "Premier League",
-            country: "BARBADOS",
+            logoName: "Canada",
+            name: "Canadian Premier League",
+            country: "CANADA",
             matchCount: 1
         ),
         Competition(
@@ -125,9 +131,9 @@ struct MockCompetitionData {
             matchCount: 1
         ),
         Competition(
-            logoName: "burkinafaso",
-            name: "Premier League",
-            country: "BURKINA FASO",
+            logoName: "Bulgaria",
+            name: "First League",
+            country: "BULGARIA",
             matchCount: 7
         )
     ]
@@ -135,7 +141,9 @@ struct MockCompetitionData {
     static let todaysMatches: [Match] = [
         Match(
             homeTeam: "Liverpool",
+            homeTeamLogo: "Liverpool",
             awayTeam: "Man United",
+            awayTeamLogo: "Man United",
             homeScore: 2,
             awayScore: 1,
             time: "90'",
@@ -144,7 +152,9 @@ struct MockCompetitionData {
         ),
         Match(
             homeTeam: "Arsenal",
+            homeTeamLogo: "Arsenal",
             awayTeam: "Chelsea",
+            awayTeamLogo: "Chelsea",
             homeScore: 1,
             awayScore: 1,
             time: "45'",
@@ -153,7 +163,9 @@ struct MockCompetitionData {
         ),
         Match(
             homeTeam: "Barcelona",
+            homeTeamLogo: "Barcelona",
             awayTeam: "Real Madrid",
+            awayTeamLogo: "Real",
             homeScore: 3,
             awayScore: 2,
             time: "FT",
@@ -161,22 +173,28 @@ struct MockCompetitionData {
             isLive: false
         ),
         Match(
-            homeTeam: "Bayern Munich",
-            awayTeam: "Borussia Dortmund",
+            homeTeam: "Dortmund",
+            homeTeamLogo: "Dortmund",
+            awayTeam: "Ajax",
+            awayTeamLogo: "Ajax",
             time: "20:30",
             status: "Upcoming",
             isLive: false
         ),
         Match(
             homeTeam: "PSG",
-            awayTeam: "Monaco",
+            homeTeamLogo: "PSG",
+            awayTeam: "Lazio",
+            awayTeamLogo: "Lazio",
             time: "21:00",
             status: "Upcoming",
             isLive: false
         ),
         Match(
-            homeTeam: "Inter Milan",
+            homeTeam: "Valencia",
+            homeTeamLogo: "Valencia",
             awayTeam: "AC Milan",
+            awayTeamLogo: "AC Milan",
             homeScore: 2,
             awayScore: 0,
             time: "FT",

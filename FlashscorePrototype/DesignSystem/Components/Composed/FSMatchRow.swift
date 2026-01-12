@@ -15,7 +15,9 @@ struct FSMatchRow: View {
     // MARK: - Properties
 
     let homeTeam: String
+    let homeTeamLogo: String?
     let awayTeam: String
+    let awayTeamLogo: String?
     let homeScore: Int?
     let awayScore: Int?
     let time: String
@@ -26,7 +28,9 @@ struct FSMatchRow: View {
 
     init(
         homeTeam: String,
+        homeTeamLogo: String? = nil,
         awayTeam: String,
+        awayTeamLogo: String? = nil,
         homeScore: Int? = nil,
         awayScore: Int? = nil,
         time: String,
@@ -34,7 +38,9 @@ struct FSMatchRow: View {
         isLive: Bool = false
     ) {
         self.homeTeam = homeTeam
+        self.homeTeamLogo = homeTeamLogo
         self.awayTeam = awayTeam
+        self.awayTeamLogo = awayTeamLogo
         self.homeScore = homeScore
         self.awayScore = awayScore
         self.time = time
@@ -61,7 +67,14 @@ struct FSMatchRow: View {
                 // Match info
                 VStack(alignment: .leading, spacing: FSSpacing.xxxs4) {
                     // Home team
-                    HStack {
+                    HStack(spacing: 8) {
+                        if let logo = homeTeamLogo {
+                            FSIconContainer(
+                                customIcon: logo,
+                                size: .s20
+                            )
+                        }
+
                         Text(homeTeam)
                             .font(.bodyMRegular)
                             .foregroundColor(.brandSlateBlack500)
@@ -77,7 +90,14 @@ struct FSMatchRow: View {
                     }
 
                     // Away team
-                    HStack {
+                    HStack(spacing: 8) {
+                        if let logo = awayTeamLogo {
+                            FSIconContainer(
+                                customIcon: logo,
+                                size: .s20
+                            )
+                        }
+
                         Text(awayTeam)
                             .font(.bodyMRegular)
                             .foregroundColor(.brandSlateBlack500)
@@ -111,7 +131,9 @@ struct FSMatchRow: View {
     VStack(spacing: 1) {
         FSMatchRow(
             homeTeam: "Liverpool",
+            homeTeamLogo: "Liverpool",
             awayTeam: "Man United",
+            awayTeamLogo: "Man United",
             homeScore: 2,
             awayScore: 1,
             time: "90'",
@@ -121,7 +143,9 @@ struct FSMatchRow: View {
 
         FSMatchRow(
             homeTeam: "Barcelona",
+            homeTeamLogo: "Barcelona",
             awayTeam: "Real Madrid",
+            awayTeamLogo: "Real",
             homeScore: 3,
             awayScore: 3,
             time: "FT",
@@ -131,7 +155,9 @@ struct FSMatchRow: View {
 
         FSMatchRow(
             homeTeam: "Arsenal",
+            homeTeamLogo: "Arsenal",
             awayTeam: "Chelsea",
+            awayTeamLogo: "Chelsea",
             time: "20:00",
             status: "Upcoming",
             isLive: false

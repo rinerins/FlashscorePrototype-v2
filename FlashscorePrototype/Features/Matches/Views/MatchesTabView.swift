@@ -71,7 +71,9 @@ struct MatchesTabView: View {
                             NavigationLink(destination: MatchDetailView()) {
                                 FSMatchRow(
                                     homeTeam: match.homeTeam,
+                                    homeTeamLogo: match.homeTeamLogo,
                                     awayTeam: match.awayTeam,
+                                    awayTeamLogo: match.awayTeamLogo,
                                     homeScore: match.homeScore,
                                     awayScore: match.awayScore,
                                     time: match.time,
