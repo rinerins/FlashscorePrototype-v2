@@ -60,9 +60,19 @@ struct FavoritesTabView: View {
                 .padding(.top, FSSpacing.xxs8)
             }
             .background(Color.white)
-            .navigationTitle("Favorites")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    HStack(spacing: 8) {
+                        Image("flashscore-symbol-positive")
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(height: 24)
+                        Text("Favorites")
+                            .font(.headingL)
+                    }
+                }
+
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: {}) {
                         Image(FSIconName.add)

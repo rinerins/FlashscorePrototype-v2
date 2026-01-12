@@ -33,9 +33,10 @@ struct StandingsTabView: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(action: { showSportPicker = true }) {
                         HStack(spacing: 8) {
-                            Image(selectedSport.sportIconName)
+                            Image("flashscore-symbol-positive")
                                 .resizable()
-                                .frame(width: 20, height: 20)
+                                .aspectRatio(contentMode: .fit)
+                                .frame(height: 24)
                             Text(selectedSport)
                                 .font(.headingL)
                         }

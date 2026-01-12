@@ -115,6 +115,13 @@ struct ArticleDetailView: View {
         .background(Color.white)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .principal) {
+                Image("flashscore-default-positive")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(height: 24)
+            }
+
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: shareArticle) {
                     Image(FSIconName.share)

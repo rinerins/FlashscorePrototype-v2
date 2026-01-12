@@ -83,19 +83,28 @@ struct NewsTabView: View {
                 .padding(.top, FSSpacing.xxs8)
             }
             .background(Color.white)
-            .navigationTitle("News")
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $showSportPicker) {
                 SportPickerView(selectedSport: $selectedSport)
             }
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    HStack(spacing: 8) {
+                        Image("flashscore-symbol-positive")
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(height: 24)
+                        Text("News")
+                            .font(.headingL)
+                    }
+                }
+
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Button(action: {}) {
                         Image(FSIconName.settings)
                             .resizable()
                             .frame(width: 20, height: 20)
                     }
-
                 }
             }
         }

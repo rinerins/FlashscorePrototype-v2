@@ -75,9 +75,15 @@ struct MatchDetailView: View {
             }
         }
         .background(Color.greyA200)
-        .navigationTitle("Match Detail")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .principal) {
+                Image("flashscore-default-positive")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(height: 24)
+            }
+
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: {}) {
                     Image(systemName: "square.and.arrow.up")
@@ -93,7 +99,7 @@ struct MatchDetailView: View {
     private var tabContent: some View {
         switch selectedTab {
         case 0: // Summary
-            VStack(spacing: 0) {
+            VStack(spacing: 12) {
                 // Odds Widget
                 FSOddsWidget(
                     markets: ["1X2", "Over/Under", "Asian Handicap", "Both Teams"],
@@ -142,7 +148,6 @@ struct MatchDetailView: View {
                     ],
                     visibleCount: 3
                 )
-                .padding(.top, 16)
 
                 // Match Prediction Widget
                 FSMatchPrediction(
@@ -194,7 +199,6 @@ struct MatchDetailView: View {
                         )
                     ]
                 )
-                .padding(.top, 16)
 
                 // Streaming Widget
                 FSStreamingWidget(
@@ -208,7 +212,6 @@ struct MatchDetailView: View {
                     showDisclaimer: true,
                     showBottomSeparator: false
                 )
-                .padding(.top, 16)
 
                 // Placeholder for more summary content
                 VStack(spacing: 16) {
