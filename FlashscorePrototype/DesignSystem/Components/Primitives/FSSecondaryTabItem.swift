@@ -285,7 +285,7 @@ struct FSSecondaryTabItem: View {
         var body: some View {
             VStack(spacing: 0) {
                 // Header
-                FSSectionHeader(
+                FSHeadersListSection(
                     title: "Matches",
                     showLiveBadge: true
                 )

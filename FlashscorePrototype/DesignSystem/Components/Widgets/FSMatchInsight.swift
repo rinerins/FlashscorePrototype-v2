@@ -5,6 +5,8 @@
 //  Component: Match Insights card (AI-assisted predictions)
 //  Category: Widget
 //  Figma: node-id=54148-14607
+//  Figma Component: "Rows/MatchInsights" (also used in Match/Prediction)
+//  Mapping: Rows/MatchInsights → FSMatchInsight
 //
 
 import SwiftUI
@@ -148,7 +150,7 @@ struct FSMatchInsight: View {
                                 .foregroundColor(.brandSlateBlack500)
 
                             FSIconContainer(
-                                sfSymbol: button.isExpanded ? "chevron.up" : "chevron.down",
+                                customIcon: button.isExpanded ? "action-navigation-arrow-up" : "action-navigation-arrow-down",
                                 size: .s14,
                                 color: .brandSlateBlack500
                             )

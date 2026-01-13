@@ -8,26 +8,59 @@ This is the master catalog of all available components in the FlashScore design 
 
 ## 🚨 CRITICAL RULES
 
-### 1. NO SF SYMBOLS
+### 0. FIGMA TO CODE - VERIFY ICON NAMES
 
-**NEVER use SF Symbols in FlashScore. ONLY use asset icons from Assets.xcassets.**
+**When implementing Figma designs via MCP, icon names MUST match exactly what's in the design.**
 
-📖 **Full documentation**: See `ComponentCatalog/ICON_USAGE_RULES.md`
+📖 **Full documentation**: `DesignSystem/Documentation/FIGMA_TO_CODE_RULES.md`
 
 **Quick Rule**:
 ```swift
-// ❌ WRONG
-Image(systemName: "star.fill")
+// Figma MCP output shows: data-name="Icon / Sport / Bandy"
+// ❌ WRONG - Using "similar" icon
+.sportIcon("sport-soccer")  // NO! Figma said Bandy, not Soccer!
 
-// ✅ CORRECT
-FSIconContainer(customIcon: "star-filled", size: .s16)
+// ✅ CORRECT - Exact match from Figma
+.sportIcon("sport-bandy")   // Verified in Assets
+
+// Workflow:
+// 1. Read Figma MCP component name: "Icon / Sport / Bandy"
+// 2. Map to asset: "sport-bandy"
+// 3. Verify asset exists in Assets.xcassets/Icons/
+// 4. Use exact name in code
+```
+
+---
+
+### 1. NO SF SYMBOLS - USE ASSET ICONS ONLY
+
+**NEVER use SF Symbols in FlashScore. ALWAYS use icons from Assets.xcassets/Icons/**
+
+📖 **Full documentation**:
+- `DesignSystem/Documentation/ICON_ASSET_RULES.md` ← **Read this first!**
+- `DesignSystem/Documentation/ICON_USAGE_RULES.md` (General guidelines)
+
+**Quick Rule**:
+```swift
+// ❌ WRONG - SF Symbols forbidden
+Image(systemName: "star.fill")
+Image(systemName: "calendar")
+FSIconContainer(sfSymbol: "star.fill", size: .s16)
+
+// ✅ CORRECT - Use asset icons
+FSIconContainer(customIcon: "icon-favorite", size: .s16)   // Verified in Assets
+FSIconContainer(customIcon: "calendar", size: .s16)        // Verified in Assets
+
+// ✅ FALLBACK - If icon doesn't exist
+FSIconContainer(customIcon: "calendar", size: .s16)        // Use as placeholder
+// TODO: Replace with actual [IconName] icon
 ```
 
 ### 2. ASSET NAME VALIDATION
 
 **ALWAYS verify asset names exist in Assets.xcassets before using them in code.**
 
-📖 **Full documentation**: See `ComponentCatalog/ASSET_NAMING_RULES.md`
+📖 **Full documentation**: See `DesignSystem/Documentation/ASSET_NAMING_RULES.md`
 
 **Quick Rule**:
 ```swift
@@ -42,7 +75,7 @@ FSIconContainer(customIcon: "RealMadrid", size: .s16)   // Use as placeholder
 // TODO: Replace with actual [TeamName] logo
 ```
 
-**Available team logos**: Check `Assets.xcassets/TeamLogos/` or see `ASSET_NAMING_RULES.md` for full list.
+**Available team logos**: Check `Assets.xcassets/TeamLogos/` or see `DesignSystem/Documentation/ASSET_NAMING_RULES.md` for full list.
 
 ---
 

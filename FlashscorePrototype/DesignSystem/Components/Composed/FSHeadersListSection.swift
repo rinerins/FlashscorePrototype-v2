@@ -13,7 +13,7 @@ import SwiftUI
 /// Flags should always be paired from Assets/Flags (102 available flags including:
 /// Argentina, Australia, Belgium, Brazil, Canada, England, France, Germany, Italy,
 /// Japan, Mexico, Netherlands, Portugal, Spain, USA, and 87 more)
-struct FSSectionHeader: View {
+struct FSHeadersListSection: View {
 
     // MARK: - Properties
 
@@ -181,42 +181,42 @@ struct FSSectionHeader: View {
 
 #Preview("Section Header - Types") {
     VStack(spacing: 0) {
-        FSSectionHeader(
+        FSHeadersListSection(
             title: "Default Header"
         )
 
-        FSSectionHeader(
+        FSHeadersListSection(
             title: "Pinned Content",
             type: .pinned
         )
 
-        FSSectionHeader(
+        FSHeadersListSection(
             title: "With Live Badge",
             showLiveBadge: true
         )
 
-        FSSectionHeader(
+        FSHeadersListSection(
             title: "With Flag",
             showFlag: true,
             flagImageName: "USA"
         )
 
-        FSSectionHeader(
+        FSHeadersListSection(
             title: "With Flag Helper",
             flag: .england
         )
 
-        FSSectionHeader(
+        FSHeadersListSection(
             title: "With Icon",
             trailingContent: .icon
         )
 
-        FSSectionHeader(
+        FSHeadersListSection(
             title: "With Label",
             trailingContent: .label("VIEW ALL")
         )
 
-        FSSectionHeader(
+        FSHeadersListSection(
             title: "With Disclosure",
             trailingContent: .disclosure
         )
@@ -226,7 +226,7 @@ struct FSSectionHeader: View {
 #Preview("Section Header - Match Context") {
     VStack(spacing: 0) {
         // Current Game section
-        FSSectionHeader(
+        FSHeadersListSection(
             title: "Current Game"
         )
 
@@ -244,7 +244,7 @@ struct FSSectionHeader: View {
         .background(Color(.systemBackground))
 
         // Odds section
-        FSSectionHeader(
+        FSHeadersListSection(
             title: "Odds",
             trailingContent: .disclosure
         )
@@ -266,7 +266,7 @@ struct FSSectionHeader: View {
         .background(Color(.systemBackground))
 
         // Stats section
-        FSSectionHeader(
+        FSHeadersListSection(
             title: "Stats"
         )
 
@@ -293,7 +293,7 @@ struct FSSectionHeader: View {
 #Preview("Section Header - Live Matches") {
     VStack(spacing: 0) {
         // Live streaming section
-        FSSectionHeader(
+        FSHeadersListSection(
             title: "Live Streaming",
             flag: .usa,
             trailingContent: .disclosure
@@ -311,7 +311,7 @@ struct FSSectionHeader: View {
         .background(Color(.systemBackground))
 
         // Live matches section
-        FSSectionHeader(
+        FSHeadersListSection(
             title: "Premier League",
             flag: .england,
             showLiveBadge: true,
@@ -357,7 +357,7 @@ struct FSSectionHeader: View {
                     .padding(.horizontal)
 
                 VStack(spacing: 0) {
-                    FSSectionHeader(title: "Who Will Win?")
+                    FSHeadersListSection(title: "Who Will Win?")
 
                     VStack(spacing: 8) {
                         HStack {
@@ -405,7 +405,7 @@ struct FSSectionHeader: View {
                     .padding(.horizontal)
 
                 VStack(spacing: 0) {
-                    FSSectionHeader(
+                    FSHeadersListSection(
                         title: "Favorites",
                         type: .pinned,
                         trailingContent: .label("MANAGE")
@@ -437,7 +437,7 @@ struct FSSectionHeader: View {
                     .padding(.horizontal)
 
                 VStack(spacing: 0) {
-                    FSSectionHeader(
+                    FSHeadersListSection(
                         title: "Premier League",
                         flag: .england,
                         showLiveBadge: true,
@@ -466,7 +466,7 @@ struct FSSectionHeader: View {
                     .padding(.horizontal)
 
                 VStack(spacing: 0) {
-                    FSSectionHeader(
+                    FSHeadersListSection(
                         title: "How it works",
                         trailingContent: .icon
                     )
@@ -476,7 +476,7 @@ struct FSSectionHeader: View {
                         .padding()
                         .background(Color(.systemBackground))
 
-                    FSSectionHeader(
+                    FSHeadersListSection(
                         title: "Sponsored offers",
                         trailingContent: .disclosure
                     )

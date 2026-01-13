@@ -61,7 +61,7 @@ struct MatchesTabView: View {
                         .background(Color.greyA300)
 
                     // Today's Matches header
-                    FSSectionHeader(
+                    FSHeadersListSection(
                         title: "Today's Matches"
                     )
 
@@ -90,7 +90,7 @@ struct MatchesTabView: View {
                         .padding(.top, 8)
 
                     // Competitions header
-                    FSSectionHeader(
+                    FSHeadersListSection(
                         title: "Competitions [A-Z]"
                     )
 

@@ -193,7 +193,7 @@ struct FSSecondaryTabs: View {
 
         var body: some View {
             VStack(spacing: 0) {
-                FSSectionHeader(
+                FSHeadersListSection(
                     title: "Matches",
                     showLiveBadge: true
                 )
@@ -261,7 +261,7 @@ struct FSSecondaryTabs: View {
 
         var body: some View {
             VStack(spacing: 0) {
-                FSSectionHeader(
+                FSHeadersListSection(
                     title: "Leagues",
                     trailingContent: .label("VIEW ALL")
                 )
@@ -329,7 +329,7 @@ struct FSSecondaryTabs: View {
         var body: some View {
             VStack(spacing: 0) {
                 // Matches section
-                FSSectionHeader(
+                FSHeadersListSection(
                     title: "Matches",
                     flag: .england,
                     showLiveBadge: true,
@@ -350,7 +350,7 @@ struct FSSecondaryTabs: View {
                 Color.white.frame(height: 100)
 
                 // Favorites section
-                FSSectionHeader(
+                FSHeadersListSection(
                     title: "My Favorites",
                     type: .pinned,
                     trailingContent: .label("MANAGE")
