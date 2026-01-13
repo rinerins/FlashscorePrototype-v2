@@ -6,7 +6,9 @@ This is the master catalog of all available components in the FlashScore design 
 
 ---
 
-## 🚨 CRITICAL RULE: NO SF SYMBOLS
+## 🚨 CRITICAL RULES
+
+### 1. NO SF SYMBOLS
 
 **NEVER use SF Symbols in FlashScore. ONLY use asset icons from Assets.xcassets.**
 
@@ -20,6 +22,27 @@ Image(systemName: "star.fill")
 // ✅ CORRECT
 FSIconContainer(customIcon: "star-filled", size: .s16)
 ```
+
+### 2. ASSET NAME VALIDATION
+
+**ALWAYS verify asset names exist in Assets.xcassets before using them in code.**
+
+📖 **Full documentation**: See `ComponentCatalog/ASSET_NAMING_RULES.md`
+
+**Quick Rule**:
+```swift
+// ❌ WRONG - guessing names
+FSIconContainer(customIcon: "Real Madrid", size: .s16)  // Has space!
+
+// ✅ CORRECT - verified in Assets
+FSIconContainer(customIcon: "RealMadrid", size: .s16)   // Exact match
+
+// ✅ FALLBACK - if team not in assets
+FSIconContainer(customIcon: "RealMadrid", size: .s16)   // Use as placeholder
+// TODO: Replace with actual [TeamName] logo
+```
+
+**Available team logos**: Check `Assets.xcassets/TeamLogos/` or see `ASSET_NAMING_RULES.md` for full list.
 
 ---
 

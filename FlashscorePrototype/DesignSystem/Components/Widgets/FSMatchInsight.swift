@@ -356,6 +356,44 @@ extension FSMatchInsight {
     .background(Color.greyA200)
 }
 
+#Preview("Match Insight - Fluminense vs Chelsea") {
+    ScrollView {
+        VStack(spacing: 16) {
+            FSMatchInsight(
+                rows: [
+                    .init(
+                        leadingIcon: .teamLogo("RealMadrid"), // TODO: Replace with Fluminense logo
+                        text: .init([
+                            .init("Fluminense", bold: true),
+                            .init(" rely on "),
+                            .init("Thiago Silva's", bold: true),
+                            .init(" experience and "),
+                            .init("Cano's", bold: true),
+                            .init(" finishing. Their patient build-up and home support could challenge Chelsea's tempo.")
+                        ])
+                    ),
+                    .init(
+                        leadingIcon: .teamLogo("Chelsea"),
+                        text: .init([
+                            .init("Chelsea", bold: true),
+                            .init(" travel as favourites with "),
+                            .init("Palmer", bold: true),
+                            .init(" and "),
+                            .init("Nkunku", bold: true),
+                            .init(" in form. "),
+                            .init("Pochettino's", bold: true),
+                            .init(" side look to exploit Fluminense's slower defence through pace and pressing.")
+                        ])
+                    )
+                ],
+                showAIBadge: true
+            )
+        }
+        .padding()
+    }
+    .background(Color.greyA200)
+}
+
 #Preview("Match Insight - With Expand Button") {
     ScrollView {
         VStack(spacing: 16) {
