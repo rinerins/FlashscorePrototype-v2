@@ -84,7 +84,9 @@ struct FSComponentName: View {
 
 ### Rule 1: Always Verify Icon Names from Figma
 
-**Context**: When implementing Figma designs via MCP, icon names MUST match exactly what's specified in the design, not what seems "similar" or "close enough".
+**See**: [ICON_ASSET_RULES.md](./ICON_ASSET_RULES.md) for complete icon guidelines
+
+**Quick Rule**: Icon names in Figma MCP output MUST match Assets exactly - never guess or use "similar" icons.
 
 ### Rule 2: Follow Figma Naming + Track FS Prefix Mapping
 
@@ -250,161 +252,31 @@ When you receive a complex design that uses existing component instances, the no
 
 ---
 
-## The Problem
+## Icon Verification Quick Guide
 
-**Real Example of What Went Wrong**:
+**📖 See [ICON_ASSET_RULES.md](./ICON_ASSET_RULES.md) for complete icon documentation**
 
-Figma MCP Output said:
-```html
-<div data-name="Icon / Sport / Bandy">
+### Quick Workflow:
+
+1. **Read Figma MCP output**: Extract icon name from `data-name="Icon / Sport / Bandy"`
+2. **Map to asset name**: `"Icon / Sport / Bandy"` → `"sport-bandy"`
+3. **Verify in Assets**: Check Assets.xcassets/Icons/ for exact match
+4. **Use exact name**: `FSIconContainer(customIcon: "sport-bandy", size: .s14)`
+
+### Common Mapping Pattern:
+```
+Figma: "Icon / [Category] / [Name]" → Asset: "[category]-[name]"
 ```
 
-But the code used:
-```swift
-.sportIcon("sport-soccer")  // ❌ WRONG - Used soccer instead of bandy
-```
+### ❌ Never:
+- Guess icon names
+- Use "similar" icons
+- Use SF Symbols
 
-**Why this happened**:
-1. Assumed existing code was correct without verification
-2. Didn't carefully read the Figma MCP component names
-3. Didn't cross-reference icon names with Assets library
-4. Used a "similar" sport icon instead of the exact one specified
-
----
-
-## ✅ CORRECT Workflow: Figma to Code
-
-### Step 1: Read Figma MCP Output Carefully
-
-When you receive Figma MCP output, **always** look for icon component names:
-
-```html
-<div data-name="Icon / Sport / Bandy" data-node-id="54148:14555">
-```
-
-**Extract the icon type**:
-- `"Icon / Sport / Bandy"` → This is a **bandy** icon (ice hockey with crossed sticks)
-- `"Icon / Sport / Soccer"` → This is a **soccer** icon
-- `"Icon / Action / Search"` → This is a **search** icon
-
----
-
-### Step 2: Map Figma Icon Name to Asset Name
-
-**Figma naming convention** → **Asset naming convention**
-
-| Figma Component Name | Asset Icon Name | Notes |
-|---------------------|-----------------|-------|
-| `Icon / Sport / Bandy` | `sport-bandy` | Bandy/ice hockey with crossed sticks |
-| `Icon / Sport / Soccer` | `sport-soccer` | Soccer ball |
-| `Icon / Sport / Ice Hockey` | `sport-ice-hockey` | Ice hockey |
-| `Icon / Sport / Field Hockey` | `sport-field-hockey` | Field hockey |
-| `Icon / Action / Search` | `action-search` | Search magnifying glass |
-| `Icon / Navigation / Back` | `action-navigation-back` | Back chevron |
-
-**Mapping pattern**:
-```
-Figma: "Icon / [Category] / [Name]"
-Asset: "[category]-[name]"
-
-Examples:
-- "Icon / Sport / Bandy" → "sport-bandy"
-- "Icon / Action / Search" → "action-search"
-- "Icon / Navigation / Back" → "action-navigation-back"
-```
-
----
-
-### Step 3: Verify Icon Exists in Assets
-
-**Before using an icon name in code**:
-
-1. Check FSIconNames.swift constants
-2. Or search Assets.xcassets/Icons/ directory
-3. Use exact asset name (case-sensitive, with hyphens)
-
-**Available Sport Icons** (complete list):
-```swift
-// Full list of 34 sport icons in Assets:
-sport-american-football
-sport-aussie-rules
-sport-badminton
-sport-bandy              // ← The one from Figma example
-sport-baseball
-sport-basketball
-sport-beach-football
-sport-beach-volleyball
-sport-boxing
-sport-cricket
-sport-cycling
-sport-darts
-sport-esports
-sport-field-hockey
-sport-floorball
-sport-futsal
-sport-golf
-sport-handball
-sport-horse-racing
-sport-ice-hockey
-sport-kabaddi
-sport-mma
-sport-motorsport
-sport-netball
-sport-pesapallo
-sport-rugby-league
-sport-rugby-union
-sport-snooker
-sport-soccer
-sport-table-tennis
-sport-tennis
-sport-volleyball
-sport-water-polo
-sport-winter-sports
-```
-
----
-
-### Step 4: Implement with Exact Icon Name
-
-```swift
-// ✅ CORRECT - Verified from Figma MCP output
-FSMatchInsight(
-    rows: [
-        .init(
-            leadingIcon: .sportIcon("sport-bandy"),  // Exact match from Figma
-            text: .init([...])
-        )
-    ]
-)
-
-// ❌ WRONG - Guessing or using "similar" icon
-FSMatchInsight(
-    rows: [
-        .init(
-            leadingIcon: .sportIcon("sport-soccer"),  // Wrong sport!
-            text: .init([...])
-        )
-    ]
-)
-```
-
----
-
-## NEVER Assumptions Checklist
-
-When implementing Figma designs, **NEVER assume**:
-
-- ❌ "This existing code is probably correct"
-- ❌ "Soccer is close enough to bandy"
-- ❌ "The icon doesn't matter that much"
-- ❌ "I'll just use a similar icon"
-
-**ALWAYS verify**:
-
-- ✅ Read Figma MCP output component names
-- ✅ Map Figma icon name to exact asset name
-- ✅ Check icon exists in Assets.xcassets/Icons/
-- ✅ Use exact icon name specified in design
+### ✅ Always:
+- Verify exact asset name
+- Use FSIconContainer
+- Check ICON_ASSET_RULES.md if unsure
 
 ---
 
@@ -428,11 +300,10 @@ When implementing Figma designs, **NEVER assume**:
      → STOP! Reuse existing component (e.g., FSBadgesMatchStream)
    - If NOT FOUND → New component, continue to step 5
    ↓
-5. FOR EACH ICON:
-   a. Extract icon name from data-name attribute
-   b. Map Figma name → Asset name
-   c. Verify asset exists in Assets.xcassets/Icons/
-   d. Use EXACT asset name in code
+5. VERIFY ICONS (See ICON_ASSET_RULES.md)
+   - Extract icon names from data-name attributes
+   - Map Figma names → Asset names
+   - Verify assets exist in Assets.xcassets/Icons/
    ↓
 6. IMPLEMENT CODE
    - Create component with "FS" prefix

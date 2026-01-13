@@ -55,11 +55,13 @@ Figma: "Badges/Match/Stream" → FSBadgesMatchStream  ✅
 #### [ICON_ASSET_RULES.md](./ICON_ASSET_RULES.md) ⭐ **START HERE**
 **Rule**: Never use SF Symbols - Always use icons from Assets.xcassets/Icons/
 
+**Complete Guide**:
 - Complete inventory of available icons
 - Icon naming conventions (lowercase-with-hyphens)
 - Contextual icon selection guide
+- FSIconContainer usage patterns and sizing standards
 - Fallback strategy: Use `"calendar"` as placeholder
-- Validation workflow and examples
+- Validation workflow, common mistakes, and examples
 
 **Quick Reference**:
 ```swift
@@ -73,14 +75,6 @@ FSIconContainer(customIcon: "icon-favorite", size: .s16)
 // ✅ FALLBACK - If icon missing
 FSIconContainer(customIcon: "calendar", size: .s16)  // TODO: Replace with [IconName]
 ```
-
-#### [ICON_USAGE_RULES.md](./ICON_USAGE_RULES.md)
-**Rule**: General icon usage guidelines
-
-- Why SF Symbols are forbidden
-- FSIconContainer usage patterns
-- Icon sizing standards
-- Common mistakes and corrections
 
 ---
 
@@ -138,26 +132,19 @@ Migration guide for navigation updates
 
 ## 📖 How to Use This Documentation
 
-### For Developers:
+### Quick Start Checklist:
 
-1. **Before starting any component work**:
-   - Read `ICON_USAGE_RULES.md`
-   - Read `ASSET_NAMING_RULES.md`
-   - Check `../Components/_INDEX.md` for existing components
+**Before implementing from Figma:**
+1. ✅ Read [FIGMA_TO_CODE_RULES.md](./FIGMA_TO_CODE_RULES.md) - Node ID system & naming
+2. ✅ Check mapping table for node-id (prevent duplicates)
+3. ✅ Verify icons in [ICON_ASSET_RULES.md](./ICON_ASSET_RULES.md)
+4. ✅ Check `../Components/_INDEX.md` for existing components
 
-2. **When adding icons**:
-   - Follow `ICON_USAGE_RULES.md`
-   - Always use `FSIconContainer`
-   - Never use SF Symbols
-
-3. **When adding team logos/assets**:
-   - Follow `ASSET_NAMING_RULES.md`
-   - Check `Assets.xcassets/TeamLogos/` directory
-   - Use exact asset names (case-sensitive)
-   - Use "RealMadrid" as fallback if asset doesn't exist
-
-4. **When implementing navigation**:
-   - Refer to `SystemNavigation_FINAL.md`
+**Core Rules:**
+- 🔑 **Always document node-id in file header** (prevents duplicates)
+- 🎨 **Never use SF Symbols** (use FSIconContainer + Assets only)
+- 📝 **Follow exact Figma naming** (FS + literal path, no dropping)
+- ✅ **Verify all asset names** (icons, logos, images)
 
 ---
 
