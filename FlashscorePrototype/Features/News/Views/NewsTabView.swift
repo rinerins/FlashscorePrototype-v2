@@ -29,11 +29,6 @@ struct NewsTabView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: FSSpacing.xs16) {
 
-                    // Category tabs
-                    FSCategoryTabs(
-                        categories: NewsCategory.allCases,
-                        selectedCategory: $selectedCategory
-                    )
 
                     // Top News section
                     if let featured = featuredArticle {
@@ -84,20 +79,20 @@ struct NewsTabView: View {
             }
             .background(Color.white)
             .navigationBarTitleDisplayMode(.inline)
-            .sheet(isPresented: $showSportPicker) {
-                SportPickerView(selectedSport: $selectedSport)
-            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    HStack(spacing: 8) {
-                        Image("flashscore-symbol-positive")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(height: 24)
-                        Text("News")
-                            .font(.headingL)
+                    Button(action: { showSportPicker = true }) {
+                        HStack(spacing: 8) {
+                            Image("flashscore-symbol-positive")
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(height: 24)
+                            Text("News")
+                                .font(.headingL)
+                        }
                     }
                 }
+                
 
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Button(action: {}) {

@@ -126,13 +126,10 @@ Simple rule: FS + (Figma path with slashes converted to PascalCase)
 | `25348:323019` | `Rows/Competition` | `FSCompetitionRow` ✅ | *(to be implemented)* | To be implemented |
 | `13:3050` | `Calendar` | `FSCalendar` ✅ | *(to be implemented)* | To be implemented |
 | `6249:87013` | `Widgets/MatchScoreBox` | `FSMatchScoreBox` ✅ | *(to be implemented)* | To be implemented |
-| `435:23036` | `Headers/List/Section` | `FSHeadersListSection` ✅ | *(to be implemented)* | To be implemented |
-| `435:22757` | `Headers/List/Main` | `HeadersListMain` ✅ | *(to be implemented)* | To be implemented |
+| `435:23036` | `Headers/List/Section` | `FSHeadersListSection` ✅ | `Composed/FSHeadersListSection.swift` | Implemented |
+| `435:22757` | `Headers/List/Main` | `HeadersListMain` ✅ | `Composed/HeadersListMain.swift` | Implemented |
 | *(unknown)* | `Icon Container` | `FSIconContainer` ✅ | `Primitives/FSIconContainer.swift` | Correct |
 | *(unknown)* | `Badges/Live` | `FSBadge` ❌ | `Primitives/FSBadge.swift` | **WRONG**: Should be `FSBadgesLive` |
-| *(to be removed)* | *(deleted)* | `FSCategoryTabs` ❌ | *(marked for deletion)* | **DELETE THIS** - Duplicate of FSSecondaryTabs |
-| *(to be removed)* | *(deleted)* | `FSFavoriteTeamCard` ❌ | *(marked for deletion)* | **DELETE THIS** |
-| *(to be removed)* | *(deleted)* | `FSSportHeader` ❌ | *(marked for deletion)* | **DELETE THIS** |
 
 **Naming Convention**:
 - **Figma**: `Category/Subcategory/ComponentName` (with slashes)
