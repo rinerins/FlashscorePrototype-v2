@@ -4,6 +4,9 @@
 //
 //  Component: Competition row with flag/logo, name, country, and match count
 //  Category: Composed
+//  Figma Node ID: 25348:323019 🔑 PRIMARY KEY
+//  Figma Component: "Rows/Competition"
+//  SwiftUI Name: FSCompetitionRow ✅ (Correct naming - matches FSRowsCompetition)
 //
 
 import SwiftUI

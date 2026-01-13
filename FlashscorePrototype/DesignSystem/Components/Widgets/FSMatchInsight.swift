@@ -4,9 +4,9 @@
 //
 //  Component: Match Insights card (AI-assisted predictions)
 //  Category: Widget
-//  Figma: node-id=54148-14607
-//  Figma Component: "Rows/MatchInsights" (also used in Match/Prediction)
-//  Mapping: Rows/MatchInsights → FSMatchInsight
+//  Figma Node ID: 54148:14607 🔑 PRIMARY KEY
+//  Figma Component: "Rows/MatchInsights"
+//  Correct Name: FSRowsMatchInsights (WRONG: FSMatchInsight - violates naming rule!)
 //
 
 import SwiftUI

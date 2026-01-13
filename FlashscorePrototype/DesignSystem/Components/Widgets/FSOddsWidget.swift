@@ -2,9 +2,11 @@
 //  FSOddsWidget.swift
 //  FlashscorePrototype
 //
-//  Component: Odds widget (Figma-based implementation)
+//  Component: Odds Widget (Betting odds display)
 //  Category: Widget
-//  Figma: node-id=36205-72058
+//  Figma Node ID: 36205:72058 🔑 PRIMARY KEY
+//  Figma Component: "Odds/Widget"
+//  SwiftUI Name: FSOddsWidget ✅ (Correct naming)
 //
 
 import SwiftUI
@@ -113,7 +115,7 @@ struct FSOddsWidget: View {
                                 .foregroundColor(.brandSlateBlack500)
 
                             FSIconContainer(
-                                sfSymbol: isExpanded ? "chevron.up" : "chevron.down",
+                                customIcon: isExpanded ? "action-navigation-arrow-up" : "action-navigation-arrow-down",
                                 size: .s14,
                                 color: .brandSlateBlack500
                             )

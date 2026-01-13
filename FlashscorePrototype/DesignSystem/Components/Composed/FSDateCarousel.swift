@@ -4,6 +4,9 @@
 //
 //  Component: Horizontal date selector carousel
 //  Category: Composed
+//  Figma Node ID: 13:3050 🔑 PRIMARY KEY
+//  Figma Component: "Calendar"
+//  SwiftUI Name: FSDateCarousel ⚠️ (Should be FSCalendar per Figma naming)
 //
 
 import SwiftUI

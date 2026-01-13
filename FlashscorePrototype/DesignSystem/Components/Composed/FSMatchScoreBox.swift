@@ -4,6 +4,9 @@
 //
 //  Component: Match Score Box - Complete header for match detail
 //  Category: Composed
+//  Figma Node ID: 6249:87013 🔑 PRIMARY KEY
+//  Figma Component: "Widgets/MatchScoreBox"
+//  SwiftUI Name: FSMatchScoreBox ✅ (Correct naming - matches FSWidgetsMatchScoreBox)
 //
 
 import SwiftUI

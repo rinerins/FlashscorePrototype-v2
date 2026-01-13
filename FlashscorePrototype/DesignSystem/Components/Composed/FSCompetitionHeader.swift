@@ -1,3 +1,14 @@
+//
+//  FSCompetitionHeader.swift
+//  FlashscorePrototype
+//
+//  Component: Competition header for match detail
+//  Category: Composed
+//  Figma Node ID: 4188:111096 🔑 PRIMARY KEY
+//  Figma Component: "Headers/Competition"
+//  SwiftUI Name: FSCompetitionHeader ✅ (Correct naming - matches FSHeadersCompetition)
+//
+
 import SwiftUI
 
 /// Competition header component for match detail

@@ -1,9 +1,12 @@
 //
-//  FSSectionHeader.swift
+//  FSHeadersListSection.swift
 //  FlashscorePrototype
 //
 //  Component: Section header for widgets and content blocks
 //  Category: Composed
+//  Figma Node ID: 435:23036 🔑 PRIMARY KEY
+//  Figma Component: "Headers/List/Section"
+//  SwiftUI Name: FSHeadersListSection ✅ (Correct naming)
 //
 
 import SwiftUI

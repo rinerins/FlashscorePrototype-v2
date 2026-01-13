@@ -4,9 +4,9 @@
 //
 //  Component: Match Prediction widget (AI-powered predictions)
 //  Category: Widget
-//  Figma: node-id=54159-17697
+//  Figma Node ID: 54159:17697 🔑 PRIMARY KEY
 //  Figma Component: "Match/Prediction"
-//  Mapping: Match/Prediction → FSMatchPrediction
+//  SwiftUI Name: FSMatchPrediction ✅ (Correct naming)
 //
 
 import SwiftUI

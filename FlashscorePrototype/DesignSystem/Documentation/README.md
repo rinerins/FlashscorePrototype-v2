@@ -10,24 +10,44 @@ This directory contains all design system rules, guidelines, and documentation t
 
 ### 🚨 Critical Rules (Must Read)
 
-#### [FIGMA_TO_CODE_RULES.md](./FIGMA_TO_CODE_RULES.md) 🎨 **FIGMA IMPLEMENTATION**
-**Rule**: Always verify icon names from Figma - never use "similar" icons
+#### [FIGMA_TO_CODE_RULES.md](./FIGMA_TO_CODE_RULES.md) 🎨 **FIGMA IMPLEMENTATION** ⭐ **START HERE**
 
-- Complete Figma MCP to code workflow
-- Icon name mapping (Figma → Assets)
-- Validation checklist
-- Common mistakes and fixes
-- Why "close enough" is never acceptable
+**🔑 RULE 0: Node ID is PRIMARY KEY** - Prevents ALL duplicates!
 
-**Quick Reference**:
+**Critical Workflow**:
 ```swift
-// ❌ WRONG - Guessing or using similar icon
-.sportIcon("sport-soccer")  // Figma said "Bandy" not "Soccer"!
+// 1. Get Figma MCP output
+<div data-node-id="30169:101076" data-name="Badges/Match/Stream">
 
-// ✅ CORRECT - Verified from Figma MCP output
-.sportIcon("sport-bandy")   // Exact match from Figma design
+// 2. CHECK MAPPING TABLE for this node-id
+//    IF FOUND → REUSE existing component!
+//    IF NOT FOUND → Implement new component
 
-// Rule: Read Figma data-name="Icon / Sport / Bandy" → Use "sport-bandy"
+// 3. Always add to file header:
+//  Figma Node ID: 30169:101076 🔑 PRIMARY KEY
+```
+
+**What's Covered**:
+- 🔑 **Node ID security system** - Definitive duplicate prevention
+- 🚨 **MANDATORY: Document node-id in file header** - Every component file must include node-id
+- 📝 **Component naming rules** - Literal Figma path → SwiftUI (FS + path)
+- 🎨 **Icon verification** - Always check Assets, never use SF Symbols
+- 🔗 **Component composition** - Recognize instances in complex designs
+- ✅ **Complete workflow** - From Figma MCP to SwiftUI code
+
+**Quick References**:
+```swift
+// ❌ WRONG - Not checking node-id first
+// (might create duplicate!)
+
+// ✅ CORRECT - Check node-id in mapping table first
+// Node ID "30169:101076" → Already exists → REUSE!
+
+// ❌ WRONG - Dropping parts of Figma path
+Figma: "Badges/Match/Stream" → FSStreamBadge  ❌
+
+// ✅ CORRECT - Use EXACT Figma path
+Figma: "Badges/Match/Stream" → FSBadgesMatchStream  ✅
 ```
 
 ---

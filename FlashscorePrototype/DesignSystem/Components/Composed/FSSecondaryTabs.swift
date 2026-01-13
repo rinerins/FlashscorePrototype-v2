@@ -4,6 +4,9 @@
 //
 //  Component: Secondary tabs navigation container
 //  Category: Composed
+//  Figma Node ID: 13:3406 🔑 PRIMARY KEY
+//  Figma Component: "Tabs/Secondary"
+//  SwiftUI Name: FSSecondaryTabs ✅ (Correct naming - matches FSTabsSecondary)
 //
 
 import SwiftUI

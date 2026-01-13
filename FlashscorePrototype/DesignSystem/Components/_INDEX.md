@@ -224,6 +224,68 @@ FSButton(title: "Learn More", style: .ghost) { }
 
 ---
 
+### FSStreamBadge
+**Location**: `DesignSystem/Components/Primitives/FSStreamBadge.swift`
+
+**Purpose**: Streaming badge for displaying streaming providers with multiple variants
+
+**Usage**:
+```swift
+// Link badge with logo
+FSStreamBadge(
+    type: .link,
+    title: "bet365",
+    logo: "bookmaker-logo",
+    action: { /* open stream */ }
+)
+
+// Link badge without logo
+FSStreamBadge.linkNoLogo(
+    title: "ESPN+",
+    action: { /* open stream */ }
+)
+
+// Base text only
+FSStreamBadge.base(title: "Information")
+
+// More badge with chevron
+FSStreamBadge.more(
+    title: "Show more",
+    action: { /* expand */ }
+)
+```
+
+**Types**:
+- `.link` - With optional logo and external link icon (8x8)
+- `.base` - Text only, no background or border
+- `.more` - With chevron right icon (8x8)
+
+**Props**:
+- `type: BadgeType` - Badge variant
+- `title: String` - Badge text
+- `logo: String?` - Optional logo asset name (12x12)
+- `action: (() -> Void)?` - Optional tap handler
+
+**Features**:
+- 24pt fixed height
+- External link icon for .link type
+- Chevron right for .more type
+- Optional bookmaker/provider logo
+- Border and background for .link and .more
+- Plain text for .base
+
+**When to Use**:
+- Streaming provider badges in match details
+- External link buttons to streaming services
+- "Show more" expand buttons for streaming lists
+
+**When NOT to Use**:
+- General buttons (use FSButton)
+- Match status indicators (use FSBadge)
+- Navigation items
+
+---
+
 ### FSBadge
 **Location**: `DesignSystem/Components/Primitives/FSBadge.swift`
 

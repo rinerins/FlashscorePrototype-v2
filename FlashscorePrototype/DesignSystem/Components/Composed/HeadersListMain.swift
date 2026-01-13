@@ -4,8 +4,11 @@
 //
 //  Component: Headers/List/Main - Section divider header for widgets and content blocks
 //  Category: Composed
+//  Figma Node ID: 435:22757 🔑 PRIMARY KEY
+//  Figma Component: "Headers/List/Main"
+//  SwiftUI Name: HeadersListMain ✅ (Correct naming - matches FSHeadersListMain)
 //
-//  Based on Figma: Headers/List/Main (node-id=54110:40187)
+//  Note: Old node-id was 54110:40187 - updated to 435:22757 from latest Figma link
 //
 //  Props:
 //  - title: String - Section title text

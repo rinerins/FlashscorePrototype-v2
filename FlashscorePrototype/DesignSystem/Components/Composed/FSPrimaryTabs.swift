@@ -4,6 +4,9 @@
 //
 //  Component: Primary tabs container with horizontal scrolling
 //  Category: Composed
+//  Figma Node ID: 190:11819 🔑 PRIMARY KEY
+//  Figma Component: "Tabs/Primary"
+//  SwiftUI Name: FSPrimaryTabs ✅ (Correct naming - matches FSTabsPrimary)
 //
 //  Props:
 //  - tabs: [TabItem] - Array of tab items with title and optional hasMore
