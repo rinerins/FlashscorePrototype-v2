@@ -22,9 +22,6 @@ struct StandingsTabView: View {
                     .font(.bodyMRegular)
                     .foregroundColor(.greyC500)
 
-                FSButton(title: "View Premier League", style: .secondary) {
-                    // Action
-                }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.white)

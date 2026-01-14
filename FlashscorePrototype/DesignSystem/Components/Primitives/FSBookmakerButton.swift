@@ -4,6 +4,9 @@
 //
 //  Component: Bookmaker CTA button with brand-colored background
 //  Category: Primitive
+//  Figma Node ID: 32994:27684 🔑 PRIMARY KEY
+//  Figma Component: "Buttons/Bookmaker"
+//  SwiftUI Name: FSBookmakerButton ✅ (Correct naming)
 //
 
 import SwiftUI

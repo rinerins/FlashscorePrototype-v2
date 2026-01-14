@@ -4,6 +4,9 @@
 //
 //  Component: Form badge for displaying win/draw/lose results
 //  Category: Primitive
+//  Figma Node ID: 13:4367 🔑 PRIMARY KEY
+//  Figma Component: "Badges/Form"
+//  SwiftUI Name: FSFormBadge ✅ (Correct naming)
 //
 
 import SwiftUI

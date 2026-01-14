@@ -4,6 +4,9 @@
 //
 //  Component: Rating badge for displaying ratings with color-coded grades
 //  Category: Primitive
+//  Figma Node ID: 12476:127246 🔑 PRIMARY KEY
+//  Figma Component: "Badges/Rating"
+//  SwiftUI Name: FSRatingBadge ✅ (Correct naming)
 //
 
 import SwiftUI

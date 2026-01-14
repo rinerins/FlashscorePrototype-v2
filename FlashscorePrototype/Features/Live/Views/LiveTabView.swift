@@ -14,7 +14,6 @@ struct LiveTabView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: FSSpacing.md32) {
-                FSBadge(text: "LIVE", variant: .live)
 
                 Text("Live Matches")
                     .font(.displayL)

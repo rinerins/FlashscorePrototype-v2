@@ -22,14 +22,6 @@ struct ArticleDetailView: View {
 
                 // Article content
                 VStack(alignment: .leading, spacing: FSSpacing.xs16) {
-                    // Category badge
-                    Text(article.category.displayName)
-                        .font(.labelMBold)
-                        .foregroundColor(.brandRed500)
-                        .padding(.horizontal, FSSpacing.xs16)
-                        .padding(.vertical, FSSpacing.xxxs4)
-                        .background(Color.brandRed50)
-                        .cornerRadius(4)
 
                     // Title
                     Text(article.title)

@@ -4,6 +4,9 @@
 //
 //  Component: Favorite button for toggling favorite state
 //  Category: Primitive
+//  Figma Node ID: 45:7020 🔑 PRIMARY KEY
+//  Figma Component: "Buttons/Favorite"
+//  SwiftUI Name: FSFavoriteButton ✅ (Correct naming)
 //
 
 import SwiftUI

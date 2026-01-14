@@ -130,8 +130,21 @@ Simple rule: FS + (Figma path with slashes converted to PascalCase)
 | `6249:87013` | `Widgets/MatchScoreBox` | `FSMatchScoreBox` ✅ | *(to be implemented)* | To be implemented |
 | `435:23036` | `Headers/List/Section` | `FSHeadersListSection` ✅ | `Composed/FSHeadersListSection.swift` | Implemented |
 | `435:22757` | `Headers/List/Main` | `HeadersListMain` ✅ | `Composed/HeadersListMain.swift` | Implemented |
-| *(unknown)* | `Icon Container` | `FSIconContainer` ✅ | `Primitives/FSIconContainer.swift` | Correct |
-| *(unknown)* | `Badges/Live` | `FSBadge` ❌ | `Primitives/FSBadge.swift` | **WRONG**: Should be `FSBadgesLive` |
+| `32994:27684` | `Buttons/Bookmaker` | `FSBookmakerButton` ✅ | `Primitives/FSBookmakerButton.swift` | Implemented |
+| `36205:18396` | `Logos/Bookmaker` | `FSBookmakerLogo` ✅ | `Primitives/FSBookmakerLogo.swift` | Implemented |
+| `45:7020` | `Buttons/Favorite` | `FSFavoriteButton` ✅ | `Primitives/FSFavoriteButton.swift` | Implemented |
+| `13:4367` | `Badges/Form` | `FSFormBadge` ✅ | `Primitives/FSFormBadge.swift` | Implemented |
+| `14178:659` | `Badges/Live` | `FSLiveBadge` ✅ | `Primitives/FSLiveBadge.swift` | Implemented |
+| `36205:18297` | `Indicators/Odds` | `FSOddsIndicator` ✅ | `Primitives/FSOddsIndicator.swift` | Implemented |
+| `12476:127246` | `Badges/Rating` | `FSRatingBadge` ✅ | `Primitives/FSRatingBadge.swift` | Implemented |
+| `13:2895` | `Tabs/Secondary/Item` | `FSSecondaryTabItem` ✅ | `Primitives/FSSecondaryTabItem.swift` | Implemented |
+| `13:2887` | `Tabs/Primary/Item` | `FSTabItem` ✅ | `Primitives/FSTabItem.swift` | Implemented |
+| *(no tracking)* | *(wrapper)* | `FSIconContainer` ✅ | `Primitives/FSIconContainer.swift` | Generic wrapper - no node-id |
+| *(no tracking)* | *(wrapper)* | `FSAssetContainer` ✅ | `Primitives/FSAssetContainer.swift` | Generic wrapper - no node-id |
+| *(no tracking)* | *(internal)* | `FSSectionHeaderTrailing` ✅ | `Primitives/FSSectionHeaderTrailing.swift` | Never standalone - no node-id |
+| *(to be removed)* | *(deprecated)* | `FSBadge` ❌ | `Primitives/FSBadge.swift` | **DELETE** |
+| *(to be removed)* | *(deprecated)* | `FSButton` ❌ | `Primitives/FSButton.swift` | **DELETE** |
+| *(to be removed)* | *(deprecated)* | `FSIcon` ❌ | `Primitives/FSIcon.swift` | **DELETE** |
 
 **Naming Convention**:
 - **Figma**: `Category/Subcategory/ComponentName` (with slashes)

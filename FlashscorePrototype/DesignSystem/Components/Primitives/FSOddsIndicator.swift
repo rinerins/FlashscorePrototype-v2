@@ -4,6 +4,9 @@
 //
 //  Component: Odds indicator arrow for showing odds changes
 //  Category: Primitive
+//  Figma Node ID: 36205:18297 🔑 PRIMARY KEY
+//  Figma Component: "Indicators/Odds"
+//  SwiftUI Name: FSOddsIndicator ✅ (Correct naming)
 //
 
 import SwiftUI

@@ -4,6 +4,9 @@
 //
 //  Component: Live indicator badge for headers and sections
 //  Category: Primitive
+//  Figma Node ID: 14178:659 🔑 PRIMARY KEY
+//  Figma Component: "Badges/Live"
+//  SwiftUI Name: FSLiveBadge ✅ (Correct naming)
 //
 
 import SwiftUI

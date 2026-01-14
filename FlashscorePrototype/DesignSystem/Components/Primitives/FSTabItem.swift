@@ -4,6 +4,9 @@
 //
 //  Component: Primary tab item with underline indicator
 //  Category: Primitive
+//  Figma Node ID: 13:2887 🔑 PRIMARY KEY
+//  Figma Component: "Tabs/Primary/Item"
+//  SwiftUI Name: FSTabItem ✅ (Correct naming)
 //
 //  Props:
 //  - title: String - The tab title text

@@ -4,6 +4,9 @@
 //
 //  Component: Secondary tab item for sub-navigation
 //  Category: Primitive
+//  Figma Node ID: 13:2895 🔑 PRIMARY KEY
+//  Figma Component: "Tabs/Secondary/Item"
+//  SwiftUI Name: FSSecondaryTabItem ✅ (Correct naming)
 //
 
 import SwiftUI

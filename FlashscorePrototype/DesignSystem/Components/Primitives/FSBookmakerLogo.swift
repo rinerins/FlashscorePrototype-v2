@@ -4,6 +4,9 @@
 //
 //  Component: Bookmaker logo container with standardized sizing
 //  Category: Primitive
+//  Figma Node ID: 36205:18396 🔑 PRIMARY KEY
+//  Figma Component: "Logos/Bookmaker"
+//  SwiftUI Name: FSBookmakerLogo ✅ (Correct naming)
 //
 
 import SwiftUI
