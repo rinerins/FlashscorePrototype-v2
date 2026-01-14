@@ -121,6 +121,7 @@ Simple rule: FS + (Figma path with slashes converted to PascalCase)
 | `54159:17697` | `Match/Prediction` | `FSMatchPrediction` ✅ | `Widgets/FSMatchPrediction.swift` | Correct |
 | `54148:14607` | `Rows/MatchInsights` | `FSMatchInsight` ❌ | `Widgets/FSMatchInsight.swift` | **WRONG**: Should be `FSRowsMatchInsights` |
 | `36205:72058` | `Odds/Widget` | `FSOddsWidget` ✅ | `Widgets/FSOddsWidget.swift` | Correct |
+| `30169:103982` | `Match/Streaming/Widget` | `FSStreamingWidget` ✅ | `Widgets/FSStreamingWidget.swift` | Implemented |
 | `30169:101076` | `Badges/Match/Stream` | `FSStreamBadge` ❌ | `Primitives/FSStreamBadge.swift` | **WRONG**: Should be `FSBadgesMatchStream` |
 | `13:3406` | `Tabs/Secondary` | `FSSecondaryTabs` ✅ | *(to be implemented)* | To be implemented |
 | `190:11819` | `Tabs/Primary` | `FSPrimaryTabs` ✅ | *(to be implemented)* | To be implemented |
@@ -150,7 +151,7 @@ Simple rule: FS + (Figma path with slashes converted to PascalCase)
 | `28442:297307` | `Buttons/Secondary/Small` | `FSButton` ✅ | `Primitives/FSButton.swift` | Implemented (unified component) |
 | *(no tracking)* | *(wrapper)* | `FSIconContainer` ✅ | `Primitives/FSIconContainer.swift` | Generic wrapper - no node-id |
 | *(no tracking)* | *(wrapper)* | `FSAssetContainer` ✅ | `Primitives/FSAssetContainer.swift` | Generic wrapper - no node-id |
-| *(no tracking)* | *(internal)* | `FSSectionHeaderTrailing` ✅ | `Primitives/FSSectionHeaderTrailing.swift` | Never standalone - no node-id |
+| `46395:136458` | `Atoms/Headers/Section/Right Content` | `FSSectionHeaderTrailing` ✅ | `Primitives/FSSectionHeaderTrailing.swift` | Implemented (3 variants: Icon, Label, Disclosure) |
 | *(to be removed)* | *(deprecated)* | `FSBadge` ❌ | `Primitives/FSBadge.swift` | **DELETE** |
 | *(to be removed)* | *(deprecated)* | `FSButton` ❌ | `Primitives/FSButton.swift` | **DELETE** |
 | *(to be removed)* | *(deprecated)* | `FSIcon` ❌ | `Primitives/FSIcon.swift` | **DELETE** |

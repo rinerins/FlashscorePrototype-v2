@@ -2,180 +2,176 @@
 //  FSStreamingWidget.swift
 //  FlashscorePrototype
 //
-//  Component: Live Streaming Widget
+//  Component: Live streaming providers widget for match detail
 //  Category: Widget
-//  Figma: node-id=30169-103982
+//  Figma Node ID: 30169:103982 🔑 PRIMARY KEY
 //  Figma Component: "Match/Streaming/Widget"
-//  Mapping: Match/Streaming/Widget → FSStreamingWidget
+//  SwiftUI Name: FSStreamingWidget ✅ (Correct naming)
+//
+//  Props:
+//  - streamingProviders: [String] - Array of streaming provider names
+//  - showGamblingSentence: Bool - Show responsible gambling disclaimer
+//  - showBottomPadding: Bool - Add 12px bottom padding/gap
+//  - showSeparator: Bool - Show bottom divider line
+//
+//  Composition:
+//  - Uses FSHeadersListSection (node-id 435:23036) for "Live streaming" header
+//  - Uses FSStreamBadge (node-id 30169:101076) for each streaming provider
+//
+//  Notes:
+//  - Displays streaming providers in flexible wrap layout with 8px gap
+//  - Optional gambling disclaimer text at bottom
+//  - Optional bottom separator divider
 //
 
 import SwiftUI
 
-/// Live streaming widget displaying available streaming sources for a match
-/// Shows section header with multiple streaming provider badges
+/// FlashScore streaming widget component
+/// Displays available streaming providers for a match
 struct FSStreamingWidget: View {
-
-    // MARK: - Models
-
-    struct StreamingSource: Identifiable {
-        let id = UUID()
-        let title: String
-        let action: () -> Void
-
-        init(title: String, action: @escaping () -> Void = {}) {
-            self.title = title
-            self.action = action
-        }
-    }
 
     // MARK: - Properties
 
-    let sources: [StreamingSource]
-    let showSeparator: Bool
+    let streamingProviders: [String]
     let showGamblingSentence: Bool
     let showBottomPadding: Bool
+    let showSeparator: Bool
+
+    // MARK: - Constants
+
+    private let horizontalPadding: CGFloat = 16
+    private let topPadding: CGFloat = 12
+    private let bottomGap: CGFloat = 12
+    private let badgeSpacing: CGFloat = 8
+    private let disclaimerPadding: CGFloat = 8
+
+    // Gambling disclaimer text
+    private let gamblingSentence = "¹) For new customers at bet365. Min deposit requirement. Free Bets are paid as Bet Credits and are available for use upon settlement of bets to value of qualifying deposit. Min odds, bet and payment method exclusions apply. Returns exclude Bet Credits stake. Time limits and T&Cs apply. Registration required. 18+"
 
     // MARK: - Initialization
 
     init(
-        sources: [StreamingSource],
-        showSeparator: Bool = false,
+        streamingProviders: [String],
         showGamblingSentence: Bool = true,
-        showBottomPadding: Bool = false
+        showBottomPadding: Bool = false,
+        showSeparator: Bool = false
     ) {
-        self.sources = sources
-        self.showSeparator = showSeparator
+        self.streamingProviders = streamingProviders
         self.showGamblingSentence = showGamblingSentence
         self.showBottomPadding = showBottomPadding
+        self.showSeparator = showSeparator
     }
 
     // MARK: - Body
 
     var body: some View {
         VStack(spacing: 0) {
-            // Section Header
-            sectionHeader
+            // Header: "Live streaming" with "Advertisement" label
+            FSHeadersListSection(
+                title: "Live streaming",
+                showLiveBadge: false,
+                trailingContent: .disclosure
+            )
 
-            // Streaming Sources Row
-            streamingSourcesRow
+            // Streaming provider badges in flexible wrap layout
+            WrappingHStack(providers: streamingProviders, spacing: badgeSpacing)
+                .padding(.horizontal, horizontalPadding)
+                .padding(.top, topPadding)
+                .padding(.bottom, showGamblingSentence ? 0 : topPadding)
 
-            // Bottom Padding (optional)
+            // Bottom padding/gap
             if showBottomPadding {
-                Spacer()
-                    .frame(height: 12)
-                    .background(Color.white)
+                Color.white
+                    .frame(height: bottomGap)
             }
 
-            // Gambling Sentence (optional)
+            // Gambling disclaimer sentence
             if showGamblingSentence {
-                gamblingSentence
+                Text(gamblingSentence)
+                    .font(.overline3Reg)  // 10pt regular
+                    .foregroundColor(.greyC500)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, horizontalPadding)
+                    .padding(.vertical, disclaimerPadding)
+                    .frame(maxWidth: .infinity)
+            }
+
+            // Bottom separator
+            if showSeparator {
+                Divider()
+                    .background(Color.greyA500)
             }
         }
         .background(Color.white)
-        .overlay(
-            Group {
-                if showSeparator {
-                    VStack {
-                        Spacer()
-                        Rectangle()
-                            .fill(Color.greyA300)
-                            .frame(height: 1)
-                    }
-                }
-            }
-        )
-    }
-
-    // MARK: - Section Header
-
-    private var sectionHeader: some View {
-        HStack(spacing: 8) {
-            // Title
-            Text("LIVE STREAMING")
-                .font(Font.overline2Bold)
-                .foregroundColor(Color.greyC500)
-                .textCase(.uppercase)
-
-            Spacer()
-
-            // Advertisement label
-            Text("Advertisement")
-                .font(Font.overline6Reg)
-                .foregroundColor(Color.greyB500)
-        }
-        .frame(maxWidth: .infinity, maxHeight: 24)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 6)
-        .background(Color.greyA200)
-    }
-
-    // MARK: - Streaming Sources Row
-
-    private var streamingSourcesRow: some View {
-        // Use LazyVGrid for wrapping layout
-        LazyVGrid(
-            columns: [GridItem(.adaptive(minimum: 80, maximum: 150), spacing: 8)],
-            alignment: .leading,
-            spacing: 8
-        ) {
-            ForEach(sources) { source in
-                StreamingBadge(source: source)
-            }
-        }
-        .padding(.horizontal, 16)
-        .padding(.top, 12)
-        .padding(.bottom, 0)
-    }
-
-    // MARK: - Gambling Sentence
-
-    private var gamblingSentence: some View {
-        Text("¹) For new customers at bet365. Min deposit requirement. Free Bets are paid as Bet Credits and are available for use upon settlement of bets to value of qualifying deposit. Min odds, bet and payment method exclusions apply. Returns exclude Bet Credits stake. Time limits and T&Cs apply. Registration required. 18+")
-            .font(Font.overline3Reg)
-            .foregroundColor(Color.greyB500)
-            .multilineTextAlignment(.center)
-            .lineLimit(nil)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-            .background(Color.white)
     }
 }
 
-// MARK: - Streaming Badge
+// MARK: - WrappingHStack Helper
 
-private struct StreamingBadge: View {
-    let source: FSStreamingWidget.StreamingSource
+/// A horizontal stack that wraps its content when it doesn't fit
+private struct WrappingHStack: View {
+    let providers: [String]
+    let spacing: CGFloat
 
     var body: some View {
-        Button {
-            source.action()
-        } label: {
-            HStack(spacing: 4) {
-                // Title
-                Text(source.title)
-                    .font(Font.caption2Reg)
-                    .foregroundColor(Color.brandSlateBlack500)
-
-                // External link icon (8x8)
-                // Note: Using action-external-link verified from Assets
-                FSIconContainer(
-                    customIcon: "action-external-link",
-                    size: .xxs8,
-                    color: Color.greyB500
-                )
-                .frame(width: 8, height: 8)
+        FlowLayout(spacing: spacing) {
+            ForEach(providers, id: \.self) { provider in
+                FSStreamBadge(title: provider)
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .frame(height: 24)
-            .background(Color.white)
-            .overlay(
-                RoundedRectangle(cornerRadius: 4)
-                    .stroke(Color.greyA300, lineWidth: 1)
-            )
         }
-        .buttonStyle(PlainButtonStyle())
+    }
+}
+
+/// Flow layout that arranges views in rows, wrapping to new rows when needed
+private struct FlowLayout: Layout {
+    var spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let result = FlowResult(
+            in: proposal.replacingUnspecifiedDimensions().width,
+            subviews: subviews,
+            spacing: spacing
+        )
+        return result.size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let result = FlowResult(
+            in: bounds.width,
+            subviews: subviews,
+            spacing: spacing
+        )
+        for (index, subview) in subviews.enumerated() {
+            subview.place(at: CGPoint(x: bounds.minX + result.positions[index].x, y: bounds.minY + result.positions[index].y), proposal: .unspecified)
+        }
+    }
+
+    struct FlowResult {
+        var size: CGSize = .zero
+        var positions: [CGPoint] = []
+
+        init(in maxWidth: CGFloat, subviews: Subviews, spacing: CGFloat) {
+            var x: CGFloat = 0
+            var y: CGFloat = 0
+            var rowHeight: CGFloat = 0
+
+            for subview in subviews {
+                let size = subview.sizeThatFits(.unspecified)
+
+                if x + size.width > maxWidth, x > 0 {
+                    // Move to next row
+                    x = 0
+                    y += rowHeight + spacing
+                    rowHeight = 0
+                }
+
+                positions.append(CGPoint(x: x, y: y))
+                rowHeight = max(rowHeight, size.height)
+                x += size.width + spacing
+            }
+
+            self.size = CGSize(width: maxWidth, height: y + rowHeight)
+        }
     }
 }
 
@@ -183,79 +179,214 @@ private struct StreamingBadge: View {
 
 #Preview("Streaming Widget - Default") {
     ScrollView {
-        VStack(spacing: 16) {
+        VStack(spacing: 0) {
             FSStreamingWidget(
-                sources: [
-                    .init(title: "bet365") { print("bet365 tapped") },
-                    .init(title: "1xBet") { print("1xBet tapped") },
-                    .init(title: "Unibet") { print("Unibet tapped") },
-                    .init(title: "Betway") { print("Betway tapped") },
-                    .init(title: "William Hill") { print("William Hill tapped") }
-                ],
-                showSeparator: false,
-                showGamblingSentence: true,
-                showBottomPadding: false
+                streamingProviders: ["ESPN+", "DAZN", "Paramount+", "FuboTV", "Hulu"]
+            )
+
+            Color.greyA200.frame(height: 16)
+
+            FSStreamingWidget(
+                streamingProviders: ["beIN SPORTS", "Sky Sports"]
             )
         }
     }
-    .background(Color.greyA200)
+    .background(Color(hex: "F5F5F5"))
 }
 
-#Preview("Streaming Widget - No Gambling Sentence") {
+#Preview("Streaming Widget - Variations") {
+    ScrollView {
+        VStack(spacing: 0) {
+            // With separator
+            VStack(spacing: 0) {
+                Text("With Separator")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    .padding()
+
+                FSStreamingWidget(
+                    streamingProviders: ["ESPN+", "DAZN", "Paramount+"],
+                    showGamblingSentence: true,
+                    showBottomPadding: false,
+                    showSeparator: true
+                )
+            }
+
+            Color.greyA200.frame(height: 16)
+
+            // With bottom padding
+            VStack(spacing: 0) {
+                Text("With Bottom Padding")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    .padding()
+
+                FSStreamingWidget(
+                    streamingProviders: ["Sky Sports", "BT Sport"],
+                    showGamblingSentence: true,
+                    showBottomPadding: true,
+                    showSeparator: false
+                )
+            }
+
+            Color.greyA200.frame(height: 16)
+
+            // Without gambling sentence
+            VStack(spacing: 0) {
+                Text("Without Gambling Sentence")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    .padding()
+
+                FSStreamingWidget(
+                    streamingProviders: ["ESPN+", "DAZN"],
+                    showGamblingSentence: false,
+                    showBottomPadding: false,
+                    showSeparator: true
+                )
+            }
+
+            Color.greyA200.frame(height: 16)
+
+            // Many providers
+            VStack(spacing: 0) {
+                Text("Many Providers (Wrap)")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    .padding()
+
+                FSStreamingWidget(
+                    streamingProviders: [
+                        "ESPN+",
+                        "DAZN",
+                        "Paramount+",
+                        "FuboTV",
+                        "Hulu",
+                        "beIN SPORTS",
+                        "Sky Sports",
+                        "BT Sport",
+                        "NBC Sports",
+                        "CBS Sports"
+                    ],
+                    showGamblingSentence: true,
+                    showBottomPadding: false,
+                    showSeparator: true
+                )
+            }
+        }
+    }
+    .background(Color(hex: "F5F5F5"))
+}
+
+#Preview("Streaming Widget - Single Provider") {
     ScrollView {
         VStack(spacing: 16) {
             FSStreamingWidget(
-                sources: [
-                    .init(title: "ESPN+") { print("ESPN+ tapped") },
-                    .init(title: "DAZN") { print("DAZN tapped") },
-                    .init(title: "Sky Sports") { print("Sky Sports tapped") }
-                ],
-                showSeparator: false,
+                streamingProviders: ["ESPN+"],
+                showGamblingSentence: true,
+                showBottomPadding: false,
+                showSeparator: false
+            )
+
+            FSStreamingWidget(
+                streamingProviders: ["Sky Sports"],
                 showGamblingSentence: false,
-                showBottomPadding: false
+                showBottomPadding: true,
+                showSeparator: true
             )
         }
     }
-    .background(Color.greyA200)
+    .background(Color(hex: "F5F5F5"))
 }
 
-#Preview("Streaming Widget - With Separator") {
+#Preview("Streaming Widget - Match Detail Context") {
     ScrollView {
-        VStack(spacing: 16) {
+        VStack(spacing: 0) {
+            // Match score box (placeholder)
+            VStack {
+                Text("Match Score Box")
+                    .font(.headline)
+                Text("Manchester United 2 - 1 Liverpool")
+                    .font(.subheadline)
+            }
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(Color.white)
+
+            Color.greyA200.frame(height: 16)
+
+            // Streaming widget
             FSStreamingWidget(
-                sources: [
-                    .init(title: "bet365") { print("bet365 tapped") },
-                    .init(title: "1xBet") { print("1xBet tapped") },
-                    .init(title: "Unibet") { print("Unibet tapped") }
-                ],
-                showSeparator: true,
+                streamingProviders: ["ESPN+", "DAZN", "Paramount+", "FuboTV"],
                 showGamblingSentence: true,
-                showBottomPadding: true
+                showBottomPadding: false,
+                showSeparator: false
             )
+
+            Color.greyA200.frame(height: 16)
+
+            // Match stats (placeholder)
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Match Statistics")
+                    .font(.headline)
+
+                HStack {
+                    Text("Possession")
+                    Spacer()
+                    Text("58% - 42%")
+                }
+                .font(.subheadline)
+
+                HStack {
+                    Text("Shots")
+                    Spacer()
+                    Text("15 - 12")
+                }
+                .font(.subheadline)
+            }
+            .padding()
+            .background(Color.white)
         }
     }
-    .background(Color.greyA200)
+    .background(Color(hex: "F5F5F5"))
 }
 
-#Preview("Streaming Widget - Many Sources") {
+#Preview("Streaming Widget - Real Providers") {
     ScrollView {
         VStack(spacing: 16) {
+            Text("Premier League Matches")
+                .font(.headline)
+                .padding()
+
             FSStreamingWidget(
-                sources: [
-                    .init(title: "bet365"),
-                    .init(title: "1xBet"),
-                    .init(title: "Unibet"),
-                    .init(title: "Betway"),
-                    .init(title: "William Hill"),
-                    .init(title: "Bwin"),
-                    .init(title: "Bet-at-home"),
-                    .init(title: "888sport")
-                ],
-                showSeparator: false,
+                streamingProviders: ["Sky Sports", "BT Sport", "Amazon Prime"],
+                showGamblingSentence: false,
+                showBottomPadding: false,
+                showSeparator: true
+            )
+
+            Text("La Liga Matches")
+                .font(.headline)
+                .padding()
+
+            FSStreamingWidget(
+                streamingProviders: ["ESPN+", "beIN SPORTS"],
+                showGamblingSentence: false,
+                showBottomPadding: false,
+                showSeparator: true
+            )
+
+            Text("Champions League")
+                .font(.headline)
+                .padding()
+
+            FSStreamingWidget(
+                streamingProviders: ["CBS Sports", "Paramount+", "DAZN"],
                 showGamblingSentence: true,
-                showBottomPadding: false
+                showBottomPadding: true,
+                showSeparator: false
             )
         }
     }
-    .background(Color.greyA200)
+    .background(Color(hex: "F5F5F5"))
 }

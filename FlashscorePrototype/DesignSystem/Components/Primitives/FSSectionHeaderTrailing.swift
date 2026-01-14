@@ -4,6 +4,21 @@
 //
 //  Component: Trailing content for section headers (icon, label, or disclosure)
 //  Category: Primitive
+//  Figma Node IDs:
+//    - Base Component: 46395:136458 🔑 (AtomsHeadersSectionRightContent)
+//    - Type=Icon: 46395:136459
+//    - Type=Disclosure: 46395:136458 (Advertisement text)
+//    - Type=Label: (Label variant)
+//  Figma Component: "Atoms/Headers/Section/Right Content"
+//  SwiftUI Name: FSSectionHeaderTrailing ✅ (Correct naming)
+//
+//  Props:
+//  - type: TrailingType - One of: icon, label(String), disclosure
+//
+//  Variants:
+//  - Icon: Info icon button (16x16 px)
+//  - Label: Custom uppercase label text (12pt bold, #555E61)
+//  - Disclosure: "Advertisement" text (8pt regular, #999)
 //
 
 import SwiftUI

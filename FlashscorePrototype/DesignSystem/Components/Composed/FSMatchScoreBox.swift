@@ -195,7 +195,7 @@ struct FSMatchScoreBox: View {
 
                         Text("-")
                             .font(.scoreXL)
-                            .foregroundColor(.brandSlateBlack500)
+                            .foregroundColor(score.isLive ? .brandRed500 : .brandSlateBlack500)
                             .frame(width: 16, alignment: .center)
 
                         Text("\(awayScore)")
