@@ -12,6 +12,12 @@ import SwiftUI
 /// News feed view displaying list of articles
 struct NewsView: View {
 
+    // MARK: - State
+
+    @State private var selectedArticle: NewsArticle?
+    @State private var showSportPicker = false
+
+
     // MARK: - Body
 
     var body: some View {
@@ -27,7 +33,7 @@ struct NewsView: View {
                         showUpdatedBadge: true,
                         showBottomSeparator: true,
                         onTap: {
-                            print("Article tapped")
+                            selectedArticle = MockNewsData.articles[0]
                         }
                     )
 
@@ -40,7 +46,7 @@ struct NewsView: View {
                         showUpdatedBadge: false,
                         showBottomSeparator: true,
                         onTap: {
-                            print("Article tapped")
+                            selectedArticle = MockNewsData.articles[1]
                         }
                     )
 
@@ -53,7 +59,7 @@ struct NewsView: View {
                         showUpdatedBadge: true,
                         showBottomSeparator: true,
                         onTap: {
-                            print("Article tapped")
+                            selectedArticle = MockNewsData.articles[2]
                         }
                     )
 
@@ -66,7 +72,7 @@ struct NewsView: View {
                         showUpdatedBadge: false,
                         showBottomSeparator: true,
                         onTap: {
-                            print("Article tapped")
+                            selectedArticle = MockNewsData.articles[3]
                         }
                     )
 
@@ -79,7 +85,7 @@ struct NewsView: View {
                         showUpdatedBadge: false,
                         showBottomSeparator: true,
                         onTap: {
-                            print("Article tapped")
+                            selectedArticle = MockNewsData.articles[4]
                         }
                     )
 
@@ -92,7 +98,7 @@ struct NewsView: View {
                         showUpdatedBadge: true,
                         showBottomSeparator: true,
                         onTap: {
-                            print("Article tapped")
+                            selectedArticle = MockNewsData.articles[5]
                         }
                     )
 
@@ -105,7 +111,7 @@ struct NewsView: View {
                         showUpdatedBadge: false,
                         showBottomSeparator: true,
                         onTap: {
-                            print("Article tapped")
+                            selectedArticle = MockNewsData.articles[6]
                         }
                     )
 
@@ -118,7 +124,7 @@ struct NewsView: View {
                         showUpdatedBadge: true,
                         showBottomSeparator: true,
                         onTap: {
-                            print("Article tapped")
+                            selectedArticle = MockNewsData.articles[7]
                         }
                     )
 
@@ -131,7 +137,7 @@ struct NewsView: View {
                         showUpdatedBadge: false,
                         showBottomSeparator: true,
                         onTap: {
-                            print("Article tapped")
+                            selectedArticle = MockNewsData.articles[8]
                         }
                     )
 
@@ -144,27 +150,30 @@ struct NewsView: View {
                         showUpdatedBadge: false,
                         showBottomSeparator: false,
                         onTap: {
-                            print("Article tapped")
+                            selectedArticle = MockNewsData.articles[9]
                         }
                     )
                 }
             }
-            .background(Color.greyA200)
             .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(item: $selectedArticle) { article in
+                ArticleDetailView(article: article)
+            }
             .toolbar {
-                ToolbarItem(placement: .principal) {
-                    Image("flashscore-default-positive")
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(height: 24)
-                }
-
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(action: {}) {
-                        Image(systemName: "square.and.arrow.up")
-                            .foregroundColor(.brandSlateBlack500)
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(action: { showSportPicker = true }) {
+                        HStack(spacing: 8) {
+                            Image("flashscore-symbol-positive")
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(height: 24)
+                            Text("News")
+                                .font(.headingL)
+                        }
                     }
                 }
+
+                
             }
         }
     }

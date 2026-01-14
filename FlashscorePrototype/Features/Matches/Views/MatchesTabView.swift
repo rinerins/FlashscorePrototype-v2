@@ -108,7 +108,6 @@ struct MatchesTabView: View {
                     }
                 }
             }
-            .background(Color.greyA200)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
