@@ -13,55 +13,57 @@ struct FavoritesTabView: View {
 
     var body: some View {
         NavigationStack {
-                ScrollView {
-                    VStack(spacing: 0){}
-                }
-                .background(Color.greyA200)
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button(action: { showSportPicker = true }) {
-                            HStack(spacing: 8) {
-                                Image("flashscore-symbol-positive")
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
-                                    .frame(height: 24)
-                                Text("Favorites")
-                                    .font(.headingL)
-                            }
-                        }
-                    }
-                    
-                    ToolbarItemGroup(placement: .topBarTrailing) {
-                        Button(action: {}) {
-                            Image(FSIconName.gift)
-                                .resizable()
-                                .frame(width: 20, height: 20)
-                                .overlay(
-                                    Circle()
-                                        .fill(Color.brandRed500)
-                                        .frame(width: 8, height: 8)
-                                        .offset(x: 6, y: -6)
-                                )
-                        }
+            VStack(spacing: FSSpacing.md32) {
+                Text("Favorite matches")
+                    .font(.displayL)
+                    .foregroundColor(.brandSlateBlack500)
 
-                        Button(action: {}) {
-                            Image(FSIconName.search)
-                                .resizable()
-                                .frame(width: 20, height: 20)
-                        }
+                Text("Favorite matches coming soon")
+                    .font(.bodyMRegular)
+                    .foregroundColor(.greyC500)
 
-                        Button(action: {}) {
-                            Image(FSIconName.profile)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color.white)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(action: { showSportPicker = true }) {
+                        HStack(spacing: 8) {
+                            Image("flashscore-symbol-positive")
                                 .resizable()
-                                .frame(width: 20, height: 20)
+                                .aspectRatio(contentMode: .fit)
+                                .frame(height: 24)
+                            Text("Favorites")
+                                .font(.headingL)
                         }
                     }
                 }
-                .sheet(isPresented: $showSportPicker) {
-                    SportPickerView(selectedSport: $selectedSport)
+
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button(action: {}) {
+                        Image(FSIconName.search)
+                            .resizable()
+                            .frame(width: 20, height: 20)
+                    }
+
+                    Button(action: {}) {
+                        Image(FSIconName.profile)
+                            .resizable()
+                            .frame(width: 20, height: 20)
+                    }
+
+                    Button(action: {}) {
+                        Image(FSIconName.menu)
+                            .resizable()
+                            .frame(width: 20, height: 20)
+                    }
                 }
             }
+            .sheet(isPresented: $showSportPicker) {
+                SportPickerView(selectedSport: $selectedSport)
+            }
+        }
     }
 }
 

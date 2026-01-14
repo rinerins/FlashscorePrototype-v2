@@ -140,39 +140,6 @@ struct MockCompetitionData {
 
     static let todaysMatches: [Match] = [
         Match(
-            homeTeam: "Liverpool",
-            homeTeamLogo: "Liverpool",
-            awayTeam: "Man United",
-            awayTeamLogo: "Man United",
-            homeScore: 2,
-            awayScore: 1,
-            time: "90'",
-            status: "Live",
-            isLive: true
-        ),
-        Match(
-            homeTeam: "Arsenal",
-            homeTeamLogo: "Arsenal",
-            awayTeam: "Chelsea",
-            awayTeamLogo: "Chelsea",
-            homeScore: 1,
-            awayScore: 1,
-            time: "45'",
-            status: "HT",
-            isLive: true
-        ),
-        Match(
-            homeTeam: "Barcelona",
-            homeTeamLogo: "Barcelona",
-            awayTeam: "Real Madrid",
-            awayTeamLogo: "Real",
-            homeScore: 3,
-            awayScore: 2,
-            time: "FT",
-            status: "Finished",
-            isLive: false
-        ),
-        Match(
             homeTeam: "Dortmund",
             homeTeamLogo: "Dortmund",
             awayTeam: "Ajax",
@@ -188,17 +155,6 @@ struct MockCompetitionData {
             awayTeamLogo: "Lazio",
             time: "21:00",
             status: "Upcoming",
-            isLive: false
-        ),
-        Match(
-            homeTeam: "Valencia",
-            homeTeamLogo: "Valencia",
-            awayTeam: "AC Milan",
-            awayTeamLogo: "AC Milan",
-            homeScore: 2,
-            awayScore: 0,
-            time: "FT",
-            status: "Finished",
             isLive: false
         )
     ]

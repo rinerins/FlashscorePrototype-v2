@@ -29,7 +29,7 @@ struct ContentView: View {
                 }
 
             // Tab 4: News
-            NewsView()
+            NewsTabView()
                 .tabItem {
                     Label("News", systemImage: "newspaper")
                 }

@@ -13,6 +13,9 @@ import SwiftUI
 struct FSMatchRow: View {
 
     // MARK: - Properties
+    
+    // Mocked component - no real/existing MatchRowComponent designed
+    // MatchRow component tbd!
 
     let homeTeam: String
     let homeTeamLogo: String?

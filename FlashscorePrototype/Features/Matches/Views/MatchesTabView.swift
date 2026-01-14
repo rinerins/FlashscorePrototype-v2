@@ -65,7 +65,7 @@ struct MatchesTabView: View {
                         title: "Today's Matches"
                     )
 
-                    // Match list
+                    // Match list simulated - no real/existing MatchRowComponent called! tbd
                     VStack(spacing: 1) {
                         ForEach(MockCompetitionData.todaysMatches) { match in
                             NavigationLink(destination: MatchDetailView()) {

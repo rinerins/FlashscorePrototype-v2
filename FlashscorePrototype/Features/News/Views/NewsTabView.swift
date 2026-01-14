@@ -1,5 +1,5 @@
 //
-//  NewsView.swift
+//  NewsTabView.swift
 //  FlashscorePrototype
 //
 //  Feature: News - News articles feed
@@ -10,7 +10,7 @@
 import SwiftUI
 
 /// News feed view displaying list of articles
-struct NewsView: View {
+struct NewsTabView: View {
 
     // MARK: - State
 
@@ -182,5 +182,5 @@ struct NewsView: View {
 // MARK: - Preview
 
 #Preview("News View") {
-    NewsView()
+    NewsTabView()
 }
