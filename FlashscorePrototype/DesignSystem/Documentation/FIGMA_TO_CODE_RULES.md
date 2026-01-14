@@ -82,11 +82,57 @@ struct FSComponentName: View {
 
 ---
 
-### Rule 1: Always Verify Icon Names from Figma
+### Rule 1: Always Search Assets for Existing Icons Before Implementing
 
 **See**: [ICON_ASSET_RULES.md](./ICON_ASSET_RULES.md) for complete icon guidelines
 
-**Quick Rule**: Icon names in Figma MCP output MUST match Assets exactly - never guess or use "similar" icons.
+**Critical Workflow**:
+```
+1. BEFORE implementing with icons:
+   → Search Assets.xcassets/Icons/ for similar existing icons
+   → Use Grep or find to search icon names by keyword
+   → Check for naming patterns: "incidents-", "action-", "icon-", etc.
+
+2. IF found matching icon:
+   → Use the EXACT asset name from Assets
+   ✅ Example: Found "incidents-whistle" → Use "incidents-whistle"
+
+3. IF icon doesn't exist:
+   → Use placeholder icon with TODO comment
+   → Document missing icon in file header
+   ❌ NEVER make up non-existent icon names like "icon-whistle"
+```
+
+**Why This Matters**:
+- ❌ **Making up names**: `"icon-whistle"` → Icon doesn't display, appears broken
+- ✅ **Searching first**: Found `"incidents-whistle"` → Icon displays correctly
+- 🎯 **Pattern recognition**: Look for similar prefixes (incidents-, action-, icon-)
+
+**Search Commands**:
+```bash
+# Search for whistle icon
+grep -r "whistle" /path/to/Assets.xcassets/Icons/
+
+# List all incidents icons
+find Assets.xcassets/Icons -name "incidents-*.imageset"
+
+# Search by keyword in codebase
+grep -r "incidents-" --include="*.swift" .
+```
+
+**Example - Match Information Widget**:
+```swift
+❌ WRONG (made up name):
+customIcon: "icon-whistle"  // Doesn't exist!
+
+✅ CORRECT (searched and found):
+customIcon: "incidents-whistle"  // Found in Assets.xcassets/Icons/
+
+🔄 PLACEHOLDER (doesn't exist yet):
+customIcon: "action-calendar"  // TODO: Replace with actual stadium icon when available
+```
+
+**Quick Rule**: Icon names in Figma MCP output MUST match Assets exactly - never guess or use "similar" icons. ALWAYS search Assets first.
 
 ### Rule 2: Follow Figma Naming + Track FS Prefix Mapping
 
@@ -122,6 +168,7 @@ Simple rule: FS + (Figma path with slashes converted to PascalCase)
 | `54148:14607` | `Rows/MatchInsights` | `FSMatchInsight` ❌ | `Widgets/FSMatchInsight.swift` | **WRONG**: Should be `FSRowsMatchInsights` |
 | `36205:72058` | `Odds/Widget` | `FSOddsWidget` ✅ | `Widgets/FSOddsWidget.swift` | Correct |
 | `30169:103982` | `Match/Streaming/Widget` | `FSStreamingWidget` ✅ | `Widgets/FSStreamingWidget.swift` | Implemented |
+| `14762:154668` | `Match/InformationRow/Widget` | `FSMatchInformationRowWidget` ✅ | `Widgets/FSMatchInformationRowWidget.swift` | Implemented |
 | `30169:101076` | `Badges/Match/Stream` | `FSStreamBadge` ❌ | `Primitives/FSStreamBadge.swift` | **WRONG**: Should be `FSBadgesMatchStream` |
 | `13:3406` | `Tabs/Secondary` | `FSSecondaryTabs` ✅ | *(to be implemented)* | To be implemented |
 | `190:11819` | `Tabs/Primary` | `FSPrimaryTabs` ✅ | *(to be implemented)* | To be implemented |
