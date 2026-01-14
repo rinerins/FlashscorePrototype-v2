@@ -106,7 +106,7 @@ struct ScheduledMatchDetailView: View {
     private var tabContent: some View {
         switch selectedTab {
         case 0: // Preview
-            VStack(spacing: 12) {
+            VStack(spacing: 0) {
                 // Match Prediction Widget (first widget below tabs)
                 FSMatchPrediction(
                     predictedGoals: .init(
