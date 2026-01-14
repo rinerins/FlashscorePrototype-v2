@@ -144,6 +144,7 @@ struct HeadersListMain: View {
                             color: .brandSlateBlack500
                         )
                     }
+                    
                 }
 
                 // Leading content (title + info icon)

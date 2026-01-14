@@ -61,10 +61,11 @@ struct FSMatchPrediction: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Header
-            HeaderView(
-                showInfoIcon: showInfoIcon,
-                showAdvertisement: showAdvertisement
+            HeadersListMain(
+                title: "Match Prediction",
+                showInfoIcon: true,
+                trailingLabel: "Advertisement",
+                showBottomDivider: true
             )
 
             // Content

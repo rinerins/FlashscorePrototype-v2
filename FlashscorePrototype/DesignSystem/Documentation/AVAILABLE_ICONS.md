@@ -34,6 +34,7 @@ Use Cmd+F to search this file for keywords:
 - action-navigation-news
 - action-navigation-settings
 - action-navigation-up
+- ai-prediction
 
 ### State
 - action-state-checkmark
