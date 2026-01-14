@@ -139,6 +139,15 @@ Simple rule: FS + (Figma path with slashes converted to PascalCase)
 | `12476:127246` | `Badges/Rating` | `FSRatingBadge` ✅ | `Primitives/FSRatingBadge.swift` | Implemented |
 | `13:2895` | `Tabs/Secondary/Item` | `FSSecondaryTabItem` ✅ | `Primitives/FSSecondaryTabItem.swift` | Implemented |
 | `13:2887` | `Tabs/Primary/Item` | `FSTabItem` ✅ | `Primitives/FSTabItem.swift` | Implemented |
+| `3512:85364` | `Buttons/Primary/Large` | `FSButton` ✅ | `Primitives/FSButton.swift` | Implemented (unified component) |
+| `28423:62479` | `Buttons/Primary/Medium` | `FSButton` ✅ | `Primitives/FSButton.swift` | Implemented (unified component) |
+| `28423:62895` | `Buttons/Primary/Small` | `FSButton` ✅ | `Primitives/FSButton.swift` | Implemented (unified component) |
+| `28438:294491` | `Buttons/BrandRed/Large` | `FSButton` ✅ | `Primitives/FSButton.swift` | Implemented (unified component) |
+| `28438:293564` | `Buttons/BrandRed/Medium` | `FSButton` ✅ | `Primitives/FSButton.swift` | Implemented (unified component) |
+| `3516:86979` | `Buttons/BrandRed/Small` | `FSButton` ✅ | `Primitives/FSButton.swift` | Implemented (unified component) |
+| `28438:295352` | `Buttons/Secondary/Large` | `FSButton` ✅ | `Primitives/FSButton.swift` | Implemented (unified component) |
+| `28442:296561` | `Buttons/Secondary/Medium` | `FSButton` ✅ | `Primitives/FSButton.swift` | Implemented (unified component) |
+| `28442:297307` | `Buttons/Secondary/Small` | `FSButton` ✅ | `Primitives/FSButton.swift` | Implemented (unified component) |
 | *(no tracking)* | *(wrapper)* | `FSIconContainer` ✅ | `Primitives/FSIconContainer.swift` | Generic wrapper - no node-id |
 | *(no tracking)* | *(wrapper)* | `FSAssetContainer` ✅ | `Primitives/FSAssetContainer.swift` | Generic wrapper - no node-id |
 | *(no tracking)* | *(internal)* | `FSSectionHeaderTrailing` ✅ | `Primitives/FSSectionHeaderTrailing.swift` | Never standalone - no node-id |
