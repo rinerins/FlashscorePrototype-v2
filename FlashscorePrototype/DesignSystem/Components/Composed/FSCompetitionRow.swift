@@ -77,7 +77,7 @@ struct FSCompetitionRow: View {
                     .frame(minWidth: 24)
             }
             .padding(.horizontal, FSSpacing.xs16)
-            .padding(.vertical, FSSpacing.xxs8)
+            .padding(.vertical, FSSpacing.xxxs4)
             .background(Color.white)
         }
         .buttonStyle(.plain)

@@ -54,7 +54,7 @@ struct MatchesTabView: View {
                         }
                     }
                     .padding(.horizontal, FSSpacing.xs16)
-                    .padding(.vertical, FSSpacing.xxs8)
+                    .padding(.vertical, FSSpacing.xxs12)
                     .background(Color.white)
                     
                     Divider()
@@ -83,6 +83,7 @@ struct MatchesTabView: View {
                             }
                             .buttonStyle(.plain)
                         }
+                      
                     }
 
                     Divider()
@@ -104,6 +105,8 @@ struct MatchesTabView: View {
                                 matchCount: competition.matchCount,
                                 hasAudio: competition.hasAudio
                             )
+                            Divider()
+                                .background(Color.greyA300)
                         }
                     }
                 }

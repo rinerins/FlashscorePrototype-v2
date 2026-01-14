@@ -52,7 +52,6 @@ struct FSDateCarousel: View {
                 }
             }
             .padding(.horizontal, FSSpacing.xs16)
-            .padding(.vertical, FSSpacing.xxs8)
         }
         .background(Color.white)
     }

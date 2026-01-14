@@ -27,6 +27,9 @@ public enum FSSpacing {
     /// 8pt - Base unit
     public static let xxs8: CGFloat = baseUnit * 1    // 8
     
+    /// 12pt - Base unit
+    public static let xxs12: CGFloat = baseUnit * 1.5    // 12
+    
     /// 16pt - 2x base unit
     public static let xs16: CGFloat = baseUnit * 2     // 16
     
