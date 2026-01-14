@@ -82,16 +82,19 @@ struct FSComponentName: View {
 
 ---
 
-### Rule 1: Always Search Assets for Existing Icons Before Implementing
+### Rule 1: Always Check AVAILABLE_ICONS.md Before Using Any Icon
 
-**See**: [ICON_ASSET_RULES.md](./ICON_ASSET_RULES.md) for complete icon guidelines
+**See**:
+- [AVAILABLE_ICONS.md](./AVAILABLE_ICONS.md) - **SEARCH THIS FIRST** for all available icons
+- [ICON_ASSET_RULES.md](./ICON_ASSET_RULES.md) - Complete icon guidelines
 
 **Critical Workflow**:
 ```
 1. BEFORE implementing with icons:
-   → Search Assets.xcassets/Icons/ for similar existing icons
-   → Use Grep or find to search icon names by keyword
-   → Check for naming patterns: "incidents-", "action-", "icon-", etc.
+   → Open AVAILABLE_ICONS.md
+   → Use Cmd+F to search for keywords (e.g., "whistle", "stadium", "card")
+   → If found: Use the EXACT name from the list
+   → If NOT found: Use placeholder icon + TODO comment
 
 2. IF found matching icon:
    → Use the EXACT asset name from Assets

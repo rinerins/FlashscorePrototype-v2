@@ -79,23 +79,17 @@ struct ArticleDetailView: View {
                         .padding(.horizontal, FSSpacing.xs16)
 
                     // 10 recommended articles
-                    VStack(spacing: FSSpacing.xs16) {
+                    VStack(spacing: 0) {
                         ForEach(MockNewsData.recommendedArticles.prefix(10)) { recommendedArticle in
                             NavigationLink(destination: ArticleDetailView(article: recommendedArticle)) {
-                                FSNewsCard(
-                                    imageName: recommendedArticle.imageName,
-                                    title: recommendedArticle.title,
-                                    isSponsored: recommendedArticle.isSponsored,
-                                    isFeatured: false
+                                FSNewsArticleMedium(
+                                    thumbnail: recommendedArticle.imageName,
+                                    topBadges: recommendedArticle.isSponsored ? ["Sponsored content"] : [],
+                                    headline: recommendedArticle.title,
+                                    showBottomSeparator: recommendedArticle.id != MockNewsData.recommendedArticles.prefix(10).last?.id
                                 )
                             }
                             .buttonStyle(.plain)
-                            .padding(.horizontal, FSSpacing.xs16)
-
-                            if recommendedArticle.id != MockNewsData.recommendedArticles.prefix(10).last?.id {
-                                Divider()
-                                    .padding(.horizontal, FSSpacing.xs16)
-                            }
                         }
                     }
                 }

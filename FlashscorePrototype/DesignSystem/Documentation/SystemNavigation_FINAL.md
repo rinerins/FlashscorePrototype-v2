@@ -54,7 +54,7 @@ The following components remain and are properly designed:
 - `FSCompetitionRow.swift` - Competition list item
 - `FSDateCarousel.swift` - Date selector carousel
 - `FSFavoriteTeamCard.swift` - Team favorite card
-- `FSNewsCard.swift` - News article card
+- `FSNewsArticleMedium.swift` - Medium-sized news article card
 - `FSOddsContainer.swift` - Odds display container
 - `FSSecondaryTabs.swift` - Secondary tab bar
 - `FSSectionHeader.swift` - Section header component

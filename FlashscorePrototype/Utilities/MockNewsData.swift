@@ -7,6 +7,44 @@
 
 import Foundation
 
+// MARK: - News Category
+
+enum NewsCategory: String, Codable {
+    case all = "ALL"
+    case football = "FOOTBALL"
+    case tennis = "TENNIS"
+    case womensWorldCup = "WOMEN'S WORLD CUP"
+}
+
+// MARK: - News Article Model
+
+struct NewsArticle: Identifiable, Codable, Hashable {
+    let id: UUID
+    let title: String
+    let imageName: String
+    let category: NewsCategory
+    let isSponsored: Bool
+    let isFeatured: Bool
+
+    init(
+        id: UUID = UUID(),
+        title: String,
+        imageName: String,
+        category: NewsCategory,
+        isSponsored: Bool = false,
+        isFeatured: Bool = false
+    ) {
+        self.id = id
+        self.title = title
+        self.imageName = imageName
+        self.category = category
+        self.isSponsored = isSponsored
+        self.isFeatured = isFeatured
+    }
+}
+
+// MARK: - Mock Data
+
 struct MockNewsData {
     static let articles: [NewsArticle] = [
         // Featured article - Women's World Cup

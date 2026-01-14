@@ -2,12 +2,47 @@
 //  MatchDetailView.swift
 //  FlashscorePrototype
 //
-//  Feature: Match Detail - Complete match information with odds, stats, lineup
+//  Feature: Match Detail - Router for different match states
+//
+//  Match States:
+//  - Scheduled: ScheduledMatchDetailView.swift (Pre-match with predictions, odds, streaming)
+//  - Live: LiveMatchDetailView.swift (In-progress with live updates) - TODO
+//  - Finished: FinishedMatchDetailView.swift (Post-match with summary, stats)
 //
 
 import SwiftUI
 
+/// Router view that displays the appropriate match detail view based on match state
 struct MatchDetailView: View {
+
+    enum MatchState {
+        case scheduled
+        case live
+        case finished
+    }
+
+    let matchState: MatchState
+
+    init(matchState: MatchState = .scheduled) {
+        self.matchState = matchState
+    }
+
+    var body: some View {
+        switch matchState {
+        case .scheduled:
+            ScheduledMatchDetailView()
+        case .live:
+            // TODO: Implement LiveMatchDetailView
+            ScheduledMatchDetailView() // Placeholder
+        case .finished:
+            FinishedMatchDetailView()
+        }
+    }
+}
+
+// MARK: - Legacy MatchDetailView (Deprecated - Use ScheduledMatchDetailView)
+
+struct MatchDetailView_Legacy: View {
 
     // MARK: - State
 
@@ -293,19 +328,19 @@ struct MatchDetailView: View {
 
 #Preview("Match Detail - Scheduled") {
     NavigationStack {
-        MatchDetailView()
+        MatchDetailView(matchState: .scheduled)
     }
 }
 
 #Preview("Match Detail - Finished") {
     NavigationStack {
-        MatchDetailViewFinished()
+        MatchDetailView(matchState: .finished)
     }
 }
 
-// MARK: - Finished Match Variant (for reference)
+// MARK: - Finished Match Detail View
 
-struct MatchDetailViewFinished: View {
+struct FinishedMatchDetailView: View {
     @State private var isHomeFavorite: Bool = false
     @State private var isAwayFavorite: Bool = false
     @State private var selectedTab = 0

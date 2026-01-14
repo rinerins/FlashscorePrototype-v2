@@ -1,6 +1,6 @@
 # FlashScore Component Catalog
 
-**Last Updated**: 2026-01-12
+**Last Updated**: 2026-01-14
 
 This is the master catalog of all available components in the FlashScore design system. **Always check this file before creating new components.**
 
@@ -319,6 +319,50 @@ FSBadge(text: "18:00", variant: .scheduled)
 
 ---
 
+### FSBadgesNewsMeta
+**Location**: `DesignSystem/Components/Primitives/FSBadgesNewsMeta.swift`
+**Figma Node ID**: 9:239
+
+**Purpose**: News meta badge for marking updated or sponsored content
+
+**Usage**:
+```swift
+// Updated badge
+FSBadgesNewsMeta.updated()
+
+// Sponsored content badge (default)
+FSBadgesNewsMeta.content()
+
+// Custom content badge
+FSBadgesNewsMeta.content("Partner content")
+```
+
+**Types**:
+- `.updated` - Pink background (#ffe6f3), red text (#ff0046), displays "Updated"
+- `.content(text: String)` - Gray background (#eee), dark text (#001e28), custom text
+
+**Props**:
+- `type: BadgeType` - Badge variant
+
+**Features**:
+- 4px border radius
+- 4px horizontal padding
+- 2px vertical padding (content) or 0px (updated)
+- 12pt Regular font
+
+**When to Use**:
+- News articles marked as updated
+- Sponsored/promoted content indicators
+- Partner content labels
+- Ad labels
+
+**When NOT to Use**:
+- Match status (use FSBadge)
+- Interactive buttons (use FSButton)
+- Streaming providers (use FSStreamBadge)
+
+---
+
 ## Widget Components (Layer 3)
 
 ### FSMatchPrediction
@@ -444,6 +488,68 @@ FSMatchInsight(
 ---
 
 ## Composed Components (Layer 2)
+
+### FSNewsArticleMedium
+**Location**: `DesignSystem/Components/Composed/FSNewsArticleMedium.swift`
+**Figma Node ID**: 10:377
+
+**Purpose**: Medium-sized news article card with thumbnail, badges, and metadata
+
+**Usage**:
+```swift
+// Full featured article card
+FSNewsArticleMedium(
+    thumbnail: "news-djokovic",
+    topBadges: ["Sponsored content"],
+    headline: "Djokovic overcomes slow start to ease past Popyrin",
+    date: "13.08.2023",
+    showUpdatedBadge: true,
+    showBottomSeparator: true,
+    onTap: { /* navigate to article */ }
+)
+
+// Minimal article card
+FSNewsArticleMedium(
+    headline: "Quick news update",
+    onTap: { /* navigate */ }
+)
+```
+
+**Props**:
+- `thumbnail: String?` - Optional thumbnail image (120x80)
+- `topBadges: [String]` - Badge texts for top of card
+- `headline: String` - Article headline (max 3 lines)
+- `date: String?` - Optional publication date
+- `showUpdatedBadge: Bool` - Show "Updated" badge
+- `showBottomSeparator: Bool` - Show bottom divider
+- `onTap: (() -> Void)?` - Optional tap handler
+
+**Features**:
+- Optional thumbnail image (8px corner radius)
+- Multiple top badges support
+- 3-line headline with ellipsis
+- Optional metadata row (date + updated badge)
+- Optional bottom separator
+- Tap handler for navigation
+
+**Composition**:
+- Uses FSBadgesNewsMeta for badges
+- 16px horizontal padding
+- 12px vertical padding
+- 16px gap between thumbnail and content
+
+**When to Use**:
+- News feeds and article lists
+- Breaking news sections
+- Editorial content cards
+- Sponsored content articles
+
+**When NOT to Use**:
+- Full article pages (use dedicated article view)
+- Very short snippets (use smaller card variant)
+- Non-news content (use appropriate card type)
+
+---
 
 Coming soon:
 - `FSMatchCard` - Standard match display card

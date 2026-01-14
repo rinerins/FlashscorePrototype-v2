@@ -13,7 +13,7 @@ This repository is a **Design System Prototype Kit** for building FlashScore iOS
 - ✅ **Brand Colors** - brandRed500 (#FF0046), brandSlateBlack500 (#001E28), complete grey scale system
 - ✅ **Typography System** - Inter font family with custom font loading helper
 - ✅ **Primitive Components** - FSButton, FSBadge, FSIcon, FSAssetContainer
-- ✅ **Composed Components** - FSNavigationBar, FSDateCarousel, FSCompetitionRow, FSCategoryTabs, FSNewsCard, FSFavoriteTeamCard
+- ✅ **Composed Components** - FSNavigationBar, FSDateCarousel, FSCompetitionRow, FSCategoryTabs, FSNewsArticleMedium, FSFavoriteTeamCard
 
 ### Navigation Structure
 - ✅ **5-Tab TabView** - Matches, Live, Favorites, News, Standings
@@ -47,7 +47,7 @@ This repository is a **Design System Prototype Kit** for building FlashScore iOS
 - ✅ FSCategoryTabs component
 - ✅ "Top News" featured article with large image overlay
 - ✅ News article list with thumbnails
-- ✅ FSNewsCard component (featured + standard layouts)
+- ✅ FSNewsArticleMedium component (medium-sized news cards)
 - ✅ MockNewsData with 10 articles
 
 #### Standings Tab ✅

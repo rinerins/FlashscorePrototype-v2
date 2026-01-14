@@ -43,7 +43,7 @@ open FlashscorePrototype.xcodeproj
 ### Design System
 - **Design Tokens** - Colors (brandRed500, brandSlateBlack500), Typography (Inter), Spacing (8pt grid)
 - **Primitive Components** - FSButton, FSBadge, FSIcon, FSAssetContainer
-- **Composed Components** - FSNavigationBar (Liquid Glass), FSNewsCard, FSFavoriteTeamCard, FSDateCarousel
+- **Composed Components** - FSNavigationBar (Liquid Glass), FSNewsArticleMedium, FSFavoriteTeamCard, FSDateCarousel
 - **Mock Data** - Realistic competition, news, and favorites data
 
 ---
@@ -217,7 +217,7 @@ FlashscorePrototype/
     │   ├── Tokens/                    # FSColor, FSTypography, FSSpacing
     │   └── Components/
     │       ├── Primitives/            # FSButton, FSBadge, FSIcon, FSAssetContainer
-    │       ├── Composed/              # FSNavigationBar, FSNewsCard, etc.
+    │       ├── Composed/              # FSNavigationBar, FSNewsArticleMedium, etc.
     │       └── ComponentCatalog/      # Usage documentation
     │
     ├── Features/
